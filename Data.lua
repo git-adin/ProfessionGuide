@@ -1,6 +1,6 @@
--- Recipe facts compiled from WoW-Professions.com, 2026-11-27. See SOURCES.md.
+-- Recipe facts compiled from WoW-Professions.com, 2026-11-28. See SOURCES.md.
 local _, ns = ...
-ns.SourceDate = "2026-11-27"
+ns.SourceDate = "2026-11-28"
 ns.ItemIDs = {
     ["Alterac Swiss"]=8932,
     ["Aquamarine"]=7909,

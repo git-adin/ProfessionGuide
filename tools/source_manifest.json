@@ -1,67 +1,116 @@
 {
   "alchemy": {
     "url": "https://www.wow-professions.com/forever/alchemy-leveling-guide",
-    "checked": "2026-11-27",
-    "sha256": "d31ec75c073cd3e8a1aeeaadf001235b89e5fdb345a04719bf65c98e10178c68"
+    "checked": "2026-11-28",
+    "sha256": "ee63e61324018d83e23f108e18ac88d3b08aaf844ddaa7427af4871adc612cbd",
+    "contentChanged": true
   },
   "blacksmithing": {
     "url": "https://www.wow-professions.com/forever/blacksmithing-leveling-guide",
-    "checked": "2026-11-27",
-    "sha256": "f53143748ebe6f045aec6ac58d9d83f91de4c6f646ba1e9650c6bf53cd56f12d"
+    "checked": "2026-11-28",
+    "sha256": "d944fa0f29dfae3bce666b2f289bf9809ace0deaa9ca5a5aa9f459a4068620c7",
+    "contentChanged": true
   },
   "enchanting": {
     "url": "https://www.wow-professions.com/forever/enchanting-leveling-guide",
-    "checked": "2026-11-27",
-    "sha256": "dbf5b7f30c7bbc4635c5f30f50c466c761177a8ee86a287f370016560109275f"
+    "checked": "2026-11-28",
+    "sha256": "305439fd5a617e84ac80c0879c6259a8f3e94755e474b75429c97101bf2959ed",
+    "contentChanged": true
   },
   "engineering": {
     "url": "https://www.wow-professions.com/forever/engineering-leveling-guide",
-    "checked": "2026-11-27",
-    "sha256": "daef85d80ee80280477459405dea1bb747c9b781dd00c6c4c4c7884305c0305e"
+    "checked": "2026-11-28",
+    "sha256": "8ac3f7834ed7b2fda3fc2c8c9c9f4b28945dee03387a45fbb82c395aadb532e1",
+    "contentChanged": true
   },
   "leatherworking": {
     "url": "https://www.wow-professions.com/forever/leatherworking-leveling-guide",
-    "checked": "2026-11-27",
-    "sha256": "193f0504829953463de3822f3effae142ae9cd8cf68f8818c6aeaf57100a8d57"
+    "checked": "2026-11-28",
+    "sha256": "ed38549f34c78852a73e17d0e608664929734533b09a30e8dbcd61845ee324a4",
+    "contentChanged": true
   },
   "tailoring": {
     "url": "https://www.wow-professions.com/forever/tailoring-leveling-guide",
-    "checked": "2026-11-27",
-    "sha256": "f17f63a35bd7414e12226469d7cebcb0984de57654334cd0558753a53fd9bdfb"
+    "checked": "2026-11-28",
+    "sha256": "2db547feead2435b4019321ea77ad2cfa6cb71c48acbaf4ee848eb978ab640fc",
+    "contentChanged": true
   },
   "first-aid": {
     "url": "https://www.wow-professions.com/forever/first-aid-leveling-guide",
-    "checked": "2026-11-27",
-    "sha256": "86c40c0214e5e1cfc2ec4d9b6b45d75c0df92b39717fd2e17b00c5118b713fda"
+    "checked": "2026-11-28",
+    "sha256": "61ccfa9ab5704780bd52a533427192b678accc81840bb39bba58a6989d18379c",
+    "contentChanged": true
   },
   "cooking": {
     "url": "https://www.wow-professions.com/forever/cooking-leveling-guide",
-    "checked": "2026-11-27",
-    "sha256": "8e6fbf6039e32f3ca7956d29e2f454459b74b25f7586f0c12214fd8de26322fe"
+    "checked": "2026-11-28",
+    "sha256": "a2d3a0d018b8f385bee34198d704de2e7debe59b9b0c210fca6e3b662cb37018",
+    "contentChanged": true
   },
   "mining": {
     "url": "https://www.wow-professions.com/forever/mining-leveling-guide",
-    "checked": "2026-11-27",
-    "sha256": "ac84f7e224410b37a68ee4163ee1963c4fa7273d519c966a43aba6b41e926840"
+    "checked": "2026-11-28",
+    "sha256": "58073182d8a0c69144c66d8f64c7dc45423b99beeb9fbdf31f8f70022c66742e",
+    "contentChanged": true
   },
   "herbalism": {
     "url": "https://www.wow-professions.com/forever/herbalism-leveling-guide",
-    "checked": "2026-11-27",
-    "sha256": "9e666598b6f2674b34b2b522792c0ce71737d499b049424ebf4a31e84b5fa473"
+    "checked": "2026-11-28",
+    "sha256": "79fa398645ab37466ef4ccfa2915096979945bb25fff591eee4e3b92fb640bd4",
+    "contentChanged": true
   },
   "skinning": {
     "url": "https://www.wow-professions.com/forever/skinning-leveling-guide",
-    "checked": "2026-11-27",
-    "sha256": "ce57ed4610fd38641ed77b474d209e40d2aa69d1b32ac404e6a1ceaff7036c72"
+    "checked": "2026-11-28",
+    "sha256": "0428ebf7d69bad05bb8d02e9d5eb3dfb0c513c5139320801d67d6b8ea9c532b9",
+    "contentChanged": true
   },
   "fishing": {
     "url": "https://www.wow-professions.com/forever/fishing-leveling-guide",
-    "checked": "2026-11-27",
-    "sha256": "22ba0fd4737d536fe865392674aef68f2048e16831d099f303955efc6f0180aa"
+    "checked": "2026-11-28",
+    "sha256": "2be554a6bf95817a6ab2898f40969a78269ee5fc330ad2dfd1bed9ddbdf41527",
+    "contentChanged": true
   },
   "lockpicking": {
     "url": "https://www.wow-professions.com/forever/lockpicking-leveling-guide",
-    "checked": "2026-11-27",
-    "sha256": "7d9e698146ed16647df0910af863b6132816b492471183ef2f43baa9c0d155d9"
+    "checked": "2026-11-28",
+    "sha256": "78fab18df51635b9f670397bdf6f1f7867f2a95d6d34c22ab2a6581b3b859989",
+    "contentChanged": true
+  },
+  "dragonscale-leatherworking": {
+    "url": "https://www.wow-professions.com/forever/dragonscale-leatherworking",
+    "checked": "2026-11-28",
+    "sha256": "5d069da69712b05a2ed1060cb2dc6c26bd0546132e0fb3732d144c093e3062b4",
+    "contentChanged": false
+  },
+  "elemental-leatherworking": {
+    "url": "https://www.wow-professions.com/forever/elemental-leatherworking",
+    "checked": "2026-11-28",
+    "sha256": "ad282c8455ff12fa897ffb5d43ceb550f734512da0ff70f41e1903699cae4a52",
+    "contentChanged": false
+  },
+  "tribal-leatherworking": {
+    "url": "https://www.wow-professions.com/forever/tribal-leatherworking",
+    "checked": "2026-11-28",
+    "sha256": "a75a859d9241f38d6a9b19c5d56fe66efa772d146b468fce618e56fe3c7f14c4",
+    "contentChanged": false
+  },
+  "armorsmith-specialization": {
+    "url": "https://www.wow-professions.com/forever/armorsmith-specialization",
+    "checked": "2026-11-28",
+    "sha256": "70c949d4edd1abd1e84dac53dc3e01a0eec845a62a784f52d017af67c02f387d",
+    "contentChanged": false
+  },
+  "weaponsmith-specialization": {
+    "url": "https://www.wow-professions.com/forever/weaponsmith-specialization",
+    "checked": "2026-11-28",
+    "sha256": "f35663fd0f312189cc8d87b3fde3879cc31c4b08e5be4a1fa15995362f0f91b1",
+    "contentChanged": false
+  },
+  "gnomish-vs-goblin-engineering": {
+    "url": "https://www.wow-professions.com/forever/gnomish-vs-goblin-engineering",
+    "checked": "2026-11-28",
+    "sha256": "66aa5f3dcf3c7199655e720dc54c79eb4e62765b564144544703c282ebad241e",
+    "contentChanged": false
   }
 }

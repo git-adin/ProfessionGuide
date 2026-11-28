@@ -6,7 +6,7 @@ sys.path.insert(0,str(ROOT.parent/'.tools'))
 sys.path.insert(0,str(ROOT/'.tools'))
 from lupa.lua51 import LuaRuntime
 
-FILES=['Data.lua','Routes.lua','Character.lua','Icons.lua','Choices.lua','Gathering.lua','Planner.lua','Favorites.lua','Pricing.lua','Trainers.lua','Integration.lua','UI.lua','Minimap.lua','ProfessionButton.lua','Core.lua']
+FILES=['Data.lua','Routes.lua','Character.lua','Icons.lua','Choices.lua','Gathering.lua','Planner.lua','Favorites.lua','Pricing.lua','Trainers.lua','Specializations.lua','Integration.lua','UI.lua','Minimap.lua','ProfessionButton.lua','Core.lua']
 
 class AddonTests(unittest.TestCase):
     def setUp(self):
@@ -478,6 +478,76 @@ class AddonTests(unittest.TestCase):
             end
             assert(checked==81)
             gatheringViewCases=checked*2''')
+
+    def test_specialization_blurbs_are_profession_specific_and_informational(self):
+        self.check('''local examples={
+                {'leatherworking',165,227,225,40,'Dragonscale','Elemental','Tribal'},
+                {'blacksmithing',164,200,200,40,'Armorsmithing','Weaponsmithing'},
+                {'engineering',202,200,200,30,'Gnomish','Goblin'}}
+            for _,example in ipairs(examples) do
+                skills={{skillID=example[2],name=ns.Professions[example[1]].name,rank=example[3],maxRank=300}}
+                level=54; ns.Refresh(); ns.Command('show'); ns.showNotes=true; ns.Render()
+                assert(ns.trainingNext.title:GetText()=='All profession ranks trained')
+                local card=ns.trainingSpecialization
+                assert(card:IsShown() and card.title:GetText():find('separate from profession rank'))
+                assert(card.body:GetText():find('skill '..example[4]) and card.body:GetText():find('level '..example[5]))
+                for i=6,#example do assert(card.body:GetText():find(example[i],1,true)) end
+                assert(card.body:GetText():find('quest supplies are not included'))
+                assert(next(ns.db.targets)==nil and next(ns.db.exports)==nil)
+                ns.showNotes=false; ns.Render(); assert(not card:IsShown())
+            end
+            skills={{skillID=171,name='Alchemy',rank=1,maxRank=75}}; ns.Refresh()
+            ns.showNotes=true; ns.Render(); assert(not ns.trainingSpecialization:IsShown())''')
+
+    def test_specialization_drilldown_trainers_quests_and_supplies(self):
+        self.check('''UnitFactionGroup=function() return 'Horde' end
+            skills={{skillID=165,name='Leatherworking',rank=227,maxRank=300}}; level=54
+            ns.Refresh(); ns.Command('show'); ns.SetTarget(235); ns.Render()
+            ns.notesButton:GetScript('OnClick')()
+            local b=ns.trainingSpecialization.buttons[3]; assert(b:GetText()=='Tribal')
+            b:GetScript('OnClick')(b)
+            local u=ns.specializationDetailUI
+            assert(u.title:GetText()=='Tribal Leatherworking' and not ns.trainingSpecialization:IsShown())
+            assert(u.trainers[1].label:GetText():find('Jangdor') and u.trainers[3].label:GetText():find("Se'Jib",1,true))
+            assert(u.quests:GetText():find('Master of the Wild Leather') and u.quests:GetText():find('Wild Leather Shoulders'))
+            assert(u.supplies[1].name:GetText():find('Wild Leather Vest') and u.supplies[1].quantity:GetText()=='1')
+            assert(not ns.exportButton:IsShown() and ns.db.targets.leatherworking==235 and next(ns.db.exports)==nil)
+            u.suppliesButton:GetScript('OnClick')()
+            assert(u.supplyTitle:GetText():find('Crafting supplies') and u.supplies[1].quantity:GetText()=='214')
+            assert(u.supplyNote:GetText():find('Full Wild Leather chain'))
+            u.turninsButton:GetScript('OnClick')(); assert(not u.supplies[3]:IsShown())
+            u.back:GetScript('OnClick')()
+            assert(ns.openSpecialization==nil and ns.trainingSpecialization:IsShown() and not u.title:IsShown())
+            assert(ns.db.targets.leatherworking==235 and next(ns.db.exports)==nil)
+            ns.player.faction='Alliance'; ns.Render()
+            b=ns.trainingSpecialization.buttons[1]; b:GetScript('OnClick')(b)
+            assert(u.trainers[1].label:GetText():find('Peter Galen') and not u.trainers[2]:IsShown())
+            ns.notesButton:GetScript('OnClick')(); assert(not u.title:IsShown() and ns.openSpecialization==nil)''')
+
+    def test_specialization_reference_faction_totals_and_all_branches(self):
+        self.check('''assert(ns.SpecializationDetail('engineering','tribal','Horde')==nil)
+            for slug,ids in pairs(ns.SpecializationOrder) do
+                for _,id in ipairs(ids) do
+                    for _,faction in ipairs({'Alliance','Horde',false}) do
+                        local spec,contacts,supplies=ns.SpecializationDetail(slug,id,faction or nil)
+                        assert(spec and #spec.turnins>0 and #spec.steps>0)
+                        for _,p in ipairs(contacts) do
+                            assert(not p.faction or p.faction==faction)
+                            if p.map then assert(p.x>0 and p.x<100 and p.y>0 and p.y<100) end
+                        end
+                        for _,item in ipairs(supplies) do assert(item[2]>0) end
+                    end
+                end
+            end
+            local function count(rows,name) for _,row in ipairs(rows) do if row[1]==name then return row[2] end end end
+            local _,_,horde=ns.SpecializationDetail('blacksmithing','armorsmith','Horde')
+            local _,_,alliance=ns.SpecializationDetail('blacksmithing','armorsmith','Alliance')
+            local _,_,unknown=ns.SpecializationDetail('blacksmithing','armorsmith',nil)
+            assert(count(horde,'Steel Bar')==120 and count(horde,'Solid Stone')==52 and count(horde,'Citrine')==8)
+            assert(count(alliance,'Steel Bar')==30 and count(alliance,'Citrine')==4 and #unknown==0)
+            local _,_,again=ns.SpecializationDetail('blacksmithing','armorsmith','Horde')
+            assert(count(again,'Steel Bar')==120)
+            assert(ns.Specializations.goblin.turnins[1][2]==20)''')
 
     def test_no_target_no_plan_or_export(self):
         self.check('''assert(ns.plan==nil and next(ns.db.targets)==nil)
@@ -1037,7 +1107,7 @@ class AddonTests(unittest.TestCase):
             assert(mats['Rune Thread']==58)''')
 
     def test_current_source_routes_and_oil_yield(self):
-        self.check('''assert(ns.SourceDate=='2026-11-27')
+        self.check('''assert(ns.SourceDate=='2026-11-28')
             skills={{skillID=171,name='Alchemy',rank=250,maxRank=300}}; ns.Refresh()
             ns.SetTarget(300); ns.Render()
             assert(ns.plan.steps[1].recipes[1].name=='Stonescale Oil')
