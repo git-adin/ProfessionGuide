@@ -2,7 +2,7 @@
 ## Title: ProfessionGuide
 ## Notes: Character-aware profession routes and opt-in material planning for Forever.
 ## Author: git-adin
-## Version: 0.6.2
+## Version: 0.7.0
 ## OptionalDeps: ItemFarmingTool, AuctionPriceLite, Auctionator, TradeSkillMaster, Auc-Advanced
 ## SavedVariablesPerCharacter: ProfessionGuideDB
 ## X-License: GPL-3.0-or-later
@@ -17,6 +17,7 @@ Planner.lua
 Favorites.lua
 Pricing.lua
 Trainers.lua
+Specializations.lua
 Integration.lua
 UI.lua
 Minimap.lua

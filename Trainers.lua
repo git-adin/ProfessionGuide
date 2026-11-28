@@ -1,5 +1,14 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 local _, ns = ...
+-- Specialization overview checked against the Forever guides on 2026-11-27.
+ns.SpecializationNotes={
+    leatherworking={skill=225,level=40,
+        choices="Dragonscale: mail gear\nElemental: resistance and agility leather\nTribal: intellect/agility leather and the Devilsaur set"},
+    blacksmithing={skill=200,level=40,
+        choices="Armorsmithing: specialized armor\nWeaponsmithing: specialized weapons\nYou can level Blacksmithing without choosing a specialization."},
+    engineering={skill=200,level=30,
+        choices="Choose Gnomish or Goblin Engineering.\nSome items require their specialization to use; others can be used by either branch."},
+}
 -- Coordinates: installed ForeverDB NPC snapshot, 2026-11-18; see SOURCES.md.
 -- Missing coordinates deliberately remain unpinned (including dungeon contacts).
 local function trainer(role,name,location,faction,map,x,y,note)

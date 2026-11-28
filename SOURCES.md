@@ -1,6 +1,6 @@
 # Source provenance
 
-Snapshot date: **2026-11-27**. Recipe names, skill ranges, estimated craft counts,
+Snapshot date: **2026-11-28**. Recipe names, skill ranges, estimated craft counts,
 ingredient quantities and location facts were checked against the pages below.
 Guide prose and maps are not bundled. UI instructions are original summaries.
 Upstream guides describe beta-derived and untested higher-level content; the
@@ -146,3 +146,27 @@ gauntlet and warhammer routes start at 126. Both alternatives take their
 skill ranges and craft counts from the source. Alchemy, Engineering,
 Leatherworking, Tailoring and First Aid also use updated skill ranges or
 counts. The source manifest records the exact fetched pages.
+
+## Specialization summaries
+
+On 2026-11-27, checked the Specializations sections of the Forever Leatherworking,
+Blacksmithing and Engineering guides listed above. The training cards summarize
+branch names, entry requirements and the distinction from profession rank. They
+do not add specialization quest costs or assume which branch a character learned.
+
+## Specialization quest references
+
+Trainer paths, quest outlines and reference quantities checked on 2026-11-27:
+
+- https://www.wow-professions.com/forever/dragonscale-leatherworking
+- https://www.wow-professions.com/forever/elemental-leatherworking
+- https://www.wow-professions.com/forever/tribal-leatherworking
+- https://www.wow-professions.com/forever/armorsmith-specialization
+- https://www.wow-professions.com/forever/weaponsmith-specialization
+- https://www.wow-professions.com/forever/gnomish-vs-goblin-engineering
+
+`Specializations.lua` contains original compact summaries and item/count facts,
+not full guide prose. Trainer map points use explicit guide coordinates where
+available and the installed ForeverDB NPC snapshot otherwise. Contacts lacking
+verified coordinates remain text only. Finished turn-ins and crafting supplies
+are separate reference views, not quantities to add together.

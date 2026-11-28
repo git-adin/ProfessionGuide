@@ -1,4 +1,4 @@
-# ProfessionGuide 0.6.2
+# ProfessionGuide 0.7.0
 
 An independent WoW Forever addon (Interface 16001) with character-aware profession
 routes and optional, explicit exports to ItemFarmingTool. No addon dependency,
@@ -89,6 +89,18 @@ coordinates stay plain text. If the map does not allow waypoints, the status lin
 gives the trainer's location instead. In combat the pin can be placed, but the map
 is not opened. No map addon or NPC database is required at runtime.
 
+Leatherworking, Blacksmithing and Engineering also show a compact specialization
+card below the rank summary: the choices, entry skill/level requirements and a
+reminder that specialization quest supplies are outside the leveling plan. These
+notes do not detect or choose your specialization and do not change your route.
+Specialization facts were checked against the Forever guides on 2026-11-27. Click a branch
+button to open faction-filtered quest contacts, mapped trainer names, a quest
+sequence, final turn-in items and optional from-scratch crafting supplies. Use
+Back to training to return. Reference quantities do not credit completed quests
+or owned materials and are not added to your leveling shopping list or exports.
+Armorsmith crafting totals include Horde extras only for Horde characters; the
+self-crafting recipe chain is optional if you obtain the finished armor elsewhere.
+
 ## Craft cost estimates
 
 Costs appear in a separate card with **Each craft** and **This step** columns.
@@ -153,7 +165,7 @@ ItemFarmingTool automatically.
 ## Estimates and limitations
 
 The bundled factual route snapshot comes from [WoW-Professions.com's Forever
-guides](https://www.wow-professions.com/forever), refreshed November 27, 2026.
+guides](https://www.wow-professions.com/forever), refreshed November 28, 2026.
 Instructions are condensed and rewritten; this is not the full website, its maps,
 or every informal recipe suggestion. See [SOURCES.md](SOURCES.md).
 

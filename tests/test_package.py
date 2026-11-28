@@ -32,6 +32,7 @@ EXPECTED = {'Character.lua',
  'UI.lua'}
 EXPECTED.add('Trainers.lua')
 EXPECTED.add('Gathering.lua')
+EXPECTED.add('Specializations.lua')
 
 sys.path.insert(0, str(ROOT / "tools"))
 from package import build

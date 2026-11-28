@@ -134,7 +134,7 @@ function ns.CreateUI()
     ns.scroll:HookScript("OnVerticalScroll",function() ns.alternateMenu:Hide() end)
     line(f,18,618,824)
     ns.notesButton=button(f,"Training & notes",162,20,631,function()
-        ns.showNotes=not ns.showNotes; ns.Render(); ns.scroll:SetVerticalScroll(0)
+        ns.showNotes=not ns.showNotes; ns.openSpecialization=nil; ns.Render(); ns.scroll:SetVerticalScroll(0)
     end)
     place(text(f,"GameFontHighlightSmall",265),MUTED.."WoW-Professions.com  /  Forever|r",206,640)
     ns.exportButton=button(f,actionIcon("INV_Misc_Bag_10","Export to ItemFarmingTool"),254,588,631,function()
@@ -526,7 +526,98 @@ function ns.RenderMaterials(y)
     return y
 end
 
+function ns.HideSpecializationDetails()
+    local u=ns.specializationDetailUI
+    if not u then return end
+    for _,key in ipairs({"back","title","intro","noFaction","trainerTitle","questTitle","quests","supplyTitle","supplyNote","footer","turninsButton","suppliesButton"}) do u[key]:Hide() end
+    for _,row in ipairs(u.trainers) do row:Hide() end
+    for _,row in ipairs(u.supplies) do row:Hide() end
+end
+
+function ns.RenderSpecializationDetail(slug,skill,id)
+    local spec,contacts,supplies=ns.SpecializationDetail(slug,id,ns.player.faction)
+    local requirement=ns.SpecializationNotes[slug]
+    local u=ns.specializationDetailUI
+    if not u then
+        u={trainers={},supplies={}}
+        ns.specializationDetailUI=u
+        u.back=button(ns.bodyFrame,"Back to training",164,0,0,function()
+            ns.openSpecialization=nil; ns.specSupplyMode=nil; ns.Render(); ns.scroll:SetVerticalScroll(0)
+        end)
+        u.title=text(ns.bodyFrame,"GameFontNormalLarge",546)
+        u.intro=text(ns.bodyFrame,"GameFontHighlight",546)
+        u.noFaction=text(ns.bodyFrame,"GameFontHighlightSmall",546)
+        for _,key in ipairs({"trainerTitle","questTitle","supplyTitle"}) do u[key]=text(ns.bodyFrame,"GameFontNormal",546) end
+        for _,key in ipairs({"quests","supplyNote","footer"}) do u[key]=text(ns.bodyFrame,"GameFontHighlightSmall",546) end
+        u.turninsButton=button(ns.bodyFrame,"Final turn-in items",180,0,0,function() ns.specSupplyMode="turnins"; ns.Render() end)
+        u.suppliesButton=button(ns.bodyFrame,"Crafting supplies",180,190,0,function() ns.specSupplyMode="supplies"; ns.Render() end)
+    end
+    u.back:Show()
+    local y=place(u.title,spec.name,0,42)+8; u.title:Show()
+    y=place(u.intro,"Requires skill "..requirement.skill.." and character level "..requirement.level..".",0,y)+18; u.intro:Show()
+    y=place(u.trainerTitle,GOLD.."Quest contacts | "..(ns.player.faction or "Faction not detected").."|r",0,y)+10; u.trainerTitle:Show()
+    for i,person in ipairs(contacts) do
+        local row=u.trainers[i]
+        if not row then
+            row=CreateFrame("Button",nil,ns.bodyFrame,"BackdropTemplate")
+            row:SetWidth(546); row:SetBackdrop({bgFile="Interface\\Buttons\\WHITE8X8"}); row:SetBackdropColor(0.10,0.12,0.15,1)
+            row.label=text(row,"GameFontHighlight",522); row.label:SetPoint("TOPLEFT",12,-8)
+            row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight")
+            row:SetScript("OnClick",function(self)
+                local _,message=ns.PinTrainer(self.person); ns.status=message; ns.statusText:SetText(message)
+            end)
+            u.trainers[i]=row
+        end
+        row.person=person; row:SetEnabled(person.map~=nil)
+        local name=person.map and ("|cff66c7ff["..person.name.."]|r") or person.name
+        row.label:SetText(name.."  "..GOLD..person.role.."|r\n"..MUTED..person.location..
+            (person.map and (" ("..person.x..", "..person.y..")") or "").."|r")
+        local height=row.label:GetStringHeight()+16
+        row:ClearAllPoints(); row:SetPoint("TOPLEFT",0,-y); row:SetSize(546,height); row:Show(); y=y+height+6
+    end
+    if #contacts==0 then
+        y=place(u.noFaction,"Faction not detected. Faction-specific contacts are hidden until it is known.",0,y)+14
+        u.noFaction:Show()
+    end
+    y=place(u.questTitle,GOLD.."Quest sequence|r",0,y+8)+8; u.questTitle:Show()
+    local steps={}
+    for i,step in ipairs(spec.steps) do steps[#steps+1]=i..". "..step end
+    y=place(u.quests,table.concat(steps,"\n"),0,y)+16; u.quests:Show()
+    for _,pair in ipairs({{u.turninsButton,0},{u.suppliesButton,190}}) do
+        pair[1]:ClearAllPoints(); pair[1]:SetPoint("TOPLEFT",pair[2],-y); pair[1]:Show()
+    end
+    local canShowSupplies=#supplies>0
+    u.suppliesButton:SetEnabled(canShowSupplies); u.suppliesButton:SetShown(spec.supplies~=nil)
+    local showSupplies=ns.specSupplyMode=="supplies" and canShowSupplies
+    local rows=showSupplies and supplies or spec.turnins
+    y=y+38
+    y=place(u.supplyTitle,GOLD..(showSupplies and "Crafting supplies (from scratch)" or "Final quest turn-ins").."|r",0,y)+10; u.supplyTitle:Show()
+    for i,item in ipairs(rows) do
+        local row=u.supplies[i]
+        if not row then
+            row=CreateFrame("Frame",nil,ns.bodyFrame); row:SetWidth(546)
+            row.name=text(row,"GameFontHighlight",440); row.name:SetPoint("TOPLEFT",6,-5)
+            row.quantity=text(row,"GameFontNormal",72,"RIGHT"); row.quantity:SetPoint("TOPLEFT",464,-5)
+            u.supplies[i]=row
+        end
+        local icon=ns.ItemIcon(ns.ItemIDs[item[1]])
+        row.name:SetText((icon and ns.IconTag(icon) or "")..item[1]); row.quantity:SetText(tostring(item[2]))
+        local height=math.max(28,row.name:GetStringHeight()+10)
+        row:ClearAllPoints(); row:SetPoint("TOPLEFT",0,-y); row:SetHeight(height); row:Show(); y=y+height
+    end
+    local note=showSupplies and spec.supplyNote or "Finished items for the final quest. Prerequisite quests may need other supplies."
+    if showSupplies and spec.hordeExtra and ns.player.faction=="Horde" then note=note.." Includes Horde-specific extras." end
+    note=note.."\nReference quantities, not credited for completed quests or owned items. Separate from your leveling shopping list."
+    y=place(u.supplyNote,MUTED..note.."|r",0,y+10)+18; u.supplyNote:Show()
+    u.footer:Show()
+    return place(u.footer,MUTED.."Source: "..spec.source.."|r",0,y)+20
+end
+
 function ns.RenderTrainingNotes(slug,skill)
+    local selection=ns.openSpecialization
+    if selection and selection.slug==slug and ns.SpecializationDetail(slug,selection.id,ns.player.faction) then
+        return ns.RenderSpecializationDetail(slug,skill,selection.id)
+    end
     local faction=ns.player.faction
     local factionLabel=(faction=="Horde" or faction=="Alliance") and faction or "Faction not detected"
     ns.trainingHeader=ns.trainingHeader or text(ns.bodyFrame,"GameFontHighlight",546)
@@ -566,6 +657,41 @@ function ns.RenderTrainingNotes(slug,skill)
     local height=detailY+card.detail:GetStringHeight()+14
     card:ClearAllPoints(); card:SetPoint("TOPLEFT",0,-y); card:SetHeight(height); card:Show()
     y=y+height+16
+    local specialization=ns.SpecializationNotes[slug]
+    if specialization then
+        if not ns.trainingSpecialization then
+            local c=panel(ns.bodyFrame,0,0,546,80)
+            c.title=text(c,"GameFontNormal",518); c.title:SetPoint("TOPLEFT",14,-12)
+            c.title:SetText("Specializations - separate from profession rank")
+            c.body=text(c,"GameFontHighlightSmall",518); c.body:SetPoint("TOPLEFT",14,-34)
+            ns.trainingSpecialization=c
+        end
+        local c=ns.trainingSpecialization
+        c.body:SetText("Requires skill "..specialization.skill.." and character level "..specialization.level..".\n"..
+            specialization.choices.."\n"..MUTED.."Specialization quest supplies are not included in your leveling plan.|r")
+        c.buttons=c.buttons or {}
+        for _,b in ipairs(c.buttons) do b:Hide() end
+        local options=ns.SpecializationOrder[slug]
+        local buttonY=34+c.body:GetStringHeight()+10
+        local width=(518-(#options-1)*8)/#options
+        for i,id in ipairs(options) do
+            local b=c.buttons[i]
+            if not b then
+                b=button(c,"",width,14+(i-1)*(width+8),buttonY,function(self)
+                    if ns.db.selected~=self.slug then return end
+                    ns.openSpecialization={slug=self.slug,id=self.specID}; ns.specSupplyMode="turnins"
+                    ns.status=nil; ns.Render(); ns.scroll:SetVerticalScroll(0)
+                end)
+                c.buttons[i]=b
+            end
+            b.slug=slug; b.specID=id; b:SetSize(width,26); b:ClearAllPoints()
+            b:SetPoint("TOPLEFT",14+(i-1)*(width+8),-buttonY)
+            b.caption:SetWidth(width-14); b:SetText(ns.Specializations[id].short); b:Show()
+        end
+        height=buttonY+38
+        c:ClearAllPoints(); c:SetPoint("TOPLEFT",0,-y); c:SetHeight(height); c:Show()
+        y=y+height+16
+    end
     ns.trainingDirectory=ns.trainingDirectory or text(ns.bodyFrame,"GameFontNormal",546)
     ns.trainingDirectory:Show()
     local directory=GOLD.."Trainer directory|r\n"..MUTED.."Click a blue name for a map pin. Neutral contacts included.|r"
@@ -644,7 +770,7 @@ function ns.Render(resetInput)
     local target=slug and ns.db.targets[slug]
     local context=(slug or "")..":"..tostring(target)
     if ns.routeContext~=context then
-        ns.routeSelection=nil; ns.showNotes=false; ns.showTrainingHelp=false; ns.showComparison=false; ns.choiceDelta=nil; ns.routeContext=context; resetInput=true
+        ns.routeSelection=nil; ns.showNotes=false; ns.openSpecialization=nil; ns.showTrainingHelp=false; ns.showComparison=false; ns.choiceDelta=nil; ns.routeContext=context; resetInput=true
     end
     ns.characterText:SetText("Level "..ns.player.level.."  |  "..(ns.player.faction or "Unknown faction"))
     ns.profButton:SetText(skill and (ns.IconTag(ns.ProfessionIcon(slug),18)..skill.name.."  "..skill.rank.." / "..skill.cap.."   >") or "No profession detected")
@@ -658,9 +784,10 @@ function ns.Render(resetInput)
     for _,v in ipairs(ns.materialRows) do v:Hide() end
     for _,card in ipairs(ns.costCards) do card:Hide() end
     for _,card in ipairs(ns.gatheringCards or {}) do card:Hide() end
+    ns.HideSpecializationDetails()
     ns.notesText:Hide()
     if ns.trainingHeader then ns.trainingHeader:Hide() end
-    for _,key in ipairs({"trainingNext","trainingDirectory","trainingHelpButton","trainingReference","trainingSource"}) do
+    for _,key in ipairs({"trainingNext","trainingSpecialization","trainingDirectory","trainingHelpButton","trainingReference","trainingSource"}) do
         if ns[key] then ns[key]:Hide() end
     end
     for _,row in ipairs(ns.trainingRows or {}) do row:Hide() end
@@ -683,7 +810,7 @@ function ns.Render(resetInput)
     ns.notesButton:SetText(actionIcon("INV_Misc_Book_09",ns.showNotes and "Back to workshop" or "Training & notes"))
     local canExport, exportStatus = ns.CanExport()
     ns.exportButton:SetEnabled(canExport and ns.plan~=nil and #ns.plan.materials>0)
-    ns.exportButton:SetShown(not ns.IsGathering(slug))
+    ns.exportButton:SetShown(not ns.IsGathering(slug) and not (ns.showNotes and ns.openSpecialization))
     ns.statusText:SetText(ns.status or (ns.IsGathering(slug) and "Follow the selected gathering band. Zone maps do not mark exact nodes."
         or (canExport and "ItemFarmingTool connected. Export only when you click. Existing higher goals are preserved." or exportStatus)))
     if ns.db.hidden then ns.frame:Hide() else ns.frame:Show() end
