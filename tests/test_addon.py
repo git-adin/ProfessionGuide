@@ -1107,7 +1107,7 @@ class AddonTests(unittest.TestCase):
             assert(mats['Rune Thread']==58)''')
 
     def test_current_source_routes_and_oil_yield(self):
-        self.check('''assert(ns.SourceDate=='2026-11-29')
+        self.check('''assert(ns.SourceDate=='2026-11-30')
             skills={{skillID=171,name='Alchemy',rank=250,maxRank=300}}; ns.Refresh()
             ns.SetTarget(300); ns.Render()
             assert(ns.plan.steps[1].recipes[1].name=='Stonescale Oil')
@@ -1150,11 +1150,12 @@ class AddonTests(unittest.TestCase):
                 local result=ns.Plan('blacksmithing',ns.player,140,{bronze=choice})
                 local materials={}
                 for _,item in ipairs(result.materials) do materials[item.name]=item.quantity end
-                return result.steps[1].recipes[1],materials
+                return result.steps[1].recipes[1],materials,result.steps
             end
-            local recipe,materials=plan('default')
-            assert(recipe.name=='Silvered Bronze Gauntlets' and recipe.crafts==14)
-            assert(materials['Bronze Bar']==112 and materials['Silver Bar']==14 and materials['Coarse Stone']==56)
+            local recipe,materials,steps=plan('default')
+            assert(recipe.name=='Silvered Bronze Boots' and recipe.crafts==10)
+            assert(steps[2].recipes[1].name=='Silvered Bronze Gauntlets' and steps[2].recipes[1].crafts==4)
+            assert(materials['Bronze Bar']==92 and materials['Silver Bar']==14 and materials['Coarse Stone']==56)
             recipe,materials=plan('warhammer')
             assert(recipe.name=='Bronze Warhammer' and recipe.crafts==14)
             assert(materials['Bronze Bar']==112 and materials['Strong Flux']==14 and materials['Medium Leather']==14)
