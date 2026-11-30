@@ -1,6 +1,6 @@
--- Recipe facts compiled from WoW-Professions.com, 2026-11-28. See SOURCES.md.
+-- Recipe facts compiled from WoW-Professions.com, 2026-11-29. See SOURCES.md.
 local _, ns = ...
-ns.SourceDate = "2026-11-28"
+ns.SourceDate = "2026-11-29"
 ns.ItemIDs = {
     ["Alterac Swiss"]=8932,
     ["Aquamarine"]=7909,
@@ -225,18 +225,18 @@ ns.Guides = {
     ["alchemy"]={cap=300,source="https://www.wow-professions.com/forever/alchemy-leveling-guide",steps={
         {["from"]=1,["to"]=11,["recipes"]={{["name"]="Elixir of Minor Force",["spell"]=1245250,["crafts"]=10,["materials"]={{["name"]="Silverleaf",["quantity"]=1.0},{["name"]="Empty Vial",["quantity"]=1.0}},["yield"]=1}}},
         {["from"]=11,["to"]=56,["recipes"]={{["name"]="Elixir of Minor Defense",["spell"]=7183,["crafts"]=45,["materials"]={{["name"]="Silverleaf",["quantity"]=1.0},{["name"]="Peacebloom",["quantity"]=1.0},{["name"]="Empty Vial",["quantity"]=1.0}},["yield"]=1}}},
-        {["from"]=56,["to"]=66,["recipes"]={{["name"]="Minor Mana Potion",["spell"]=2331,["crafts"]=10,["materials"]={{["name"]="Mageroyal",["quantity"]=1.0},{["name"]="Peacebloom",["quantity"]=1.0},{["name"]="Empty Vial",["quantity"]=1.0}},["yield"]=1}}},
-        {["from"]=66,["to"]=90,["recipes"]={{["name"]="Elixir of Minor Fortitude",["spell"]=2334,["crafts"]=27,["materials"]={{["name"]="Earthroot",["quantity"]=2.0},{["name"]="Peacebloom",["quantity"]=1.0},{["name"]="Empty Vial",["quantity"]=1.0}},["yield"]=1}}},
+        {["from"]=56,["to"]=70,["recipes"]={{["name"]="Minor Mana Potion",["spell"]=2331,["crafts"]=15,["materials"]={{["name"]="Mageroyal",["quantity"]=1.0},{["name"]="Peacebloom",["quantity"]=1.0},{["name"]="Empty Vial",["quantity"]=1.0}},["yield"]=1}}},
+        {["from"]=70,["to"]=90,["recipes"]={{["name"]="Elixir of Minor Fortitude",["spell"]=2334,["crafts"]=23,["materials"]={{["name"]="Earthroot",["quantity"]=2.0},{["name"]="Peacebloom",["quantity"]=1.0},{["name"]="Empty Vial",["quantity"]=1.0}},["yield"]=1}}},
         {["from"]=90,["to"]=120,["recipes"]={{["name"]="Elixir of Wisdom",["spell"]=3171,["crafts"]=30,["materials"]={{["name"]="Mageroyal",["quantity"]=1.0},{["name"]="Briarthorn",["quantity"]=2.0},{["name"]="Empty Vial",["quantity"]=1.0}},["yield"]=1}}},
         {["from"]=120,["to"]=130,["recipes"]={{["name"]="Lesser Mana Potion",["spell"]=3173,["crafts"]=10,["materials"]={{["name"]="Mageroyal",["quantity"]=1.0},{["name"]="Stranglekelp",["quantity"]=1.0},{["name"]="Empty Vial",["quantity"]=1.0}},["yield"]=1}}},
         {["from"]=130,["to"]=150,["recipes"]={{["name"]="Fire Oil",["spell"]=7837,["crafts"]=20,["materials"]={{["name"]="Firefin Snapper",["quantity"]=2.0},{["name"]="Empty Vial",["quantity"]=1.0}},["yield"]=2}}},
         {["from"]=150,["to"]=166,["recipes"]={{["name"]="Elixir of Fire Power",["spell"]=7845,["crafts"]=16,["materials"]={{["name"]="Fire Oil",["quantity"]=2.0},{["name"]="Kingsblood",["quantity"]=1.0},{["name"]="Leaded Vial",["quantity"]=1.0}},["yield"]=1}}},
         {["from"]=166,["to"]=195,["recipes"]={{["name"]="Mana Potion",["spell"]=3452,["crafts"]=35,["materials"]={{["name"]="Stranglekelp",["quantity"]=1.0},{["name"]="Kingsblood",["quantity"]=1.0},{["name"]="Leaded Vial",["quantity"]=1.0}},["yield"]=1}}},
         {["from"]=195,["to"]=225,["recipes"]={{["name"]="Nature Protection Potion",["spell"]=7259,["crafts"]=36,["materials"]={{["name"]="Liferoot",["quantity"]=1.0},{["name"]="Stranglekelp",["quantity"]=1.0},{["name"]="Leaded Vial",["quantity"]=1.0}},["yield"]=1}}},
-        {["from"]=225,["to"]=235,["recipes"]={{["name"]="Nature Protection Potion",["spell"]=7259,["crafts"]=26,["materials"]={{["name"]="Liferoot",["quantity"]=1.0},{["name"]="Stranglekelp",["quantity"]=1.0},{["name"]="Leaded Vial",["quantity"]=1.0}},["yield"]=1}}},
+        {["from"]=225,["to"]=235,["recipes"]={{["name"]="Nature Protection Potion",["spell"]=7259,["crafts"]=31,["materials"]={{["name"]="Liferoot",["quantity"]=1.0},{["name"]="Stranglekelp",["quantity"]=1.0},{["name"]="Leaded Vial",["quantity"]=1.0}},["yield"]=1}}},
         {["from"]=235,["to"]=250,["recipes"]={{["name"]="Elixir of Greater Intellect",["spell"]=11465,["crafts"]=15,["materials"]={{["name"]="Blindweed",["quantity"]=1.0},{["name"]="Khadgar's Whisker",["quantity"]=1.0},{["name"]="Crystal Vial",["quantity"]=1.0}},["yield"]=1}}},
         {["from"]=250,["to"]=260,["recipes"]={{["name"]="Stonescale Oil",["spell"]=17551,["crafts"]=47,["materials"]={{["name"]="Stonescale Eel",["quantity"]=1.0},{["name"]="Leaded Vial",["quantity"]=1.0}},["yield"]=2}}},
-        {["from"]=260,["to"]=265,["recipes"]={{["name"]="Elixir of Greater Intellect",["spell"]=11465,["crafts"]=10,["materials"]={{["name"]="Blindweed",["quantity"]=1.0},{["name"]="Khadgar's Whisker",["quantity"]=1.0},{["name"]="Crystal Vial",["quantity"]=1.0}},["yield"]=1}}},
+        {["from"]=260,["to"]=265,["recipes"]={{["name"]="Elixir of Greater Intellect",["spell"]=11465,["crafts"]=12,["materials"]={{["name"]="Blindweed",["quantity"]=1.0},{["name"]="Khadgar's Whisker",["quantity"]=1.0},{["name"]="Crystal Vial",["quantity"]=1.0}},["yield"]=1}}},
         {["from"]=265,["to"]=300,["recipes"]={{["name"]="Elixir of Greater Defense",["spell"]=17554,["crafts"]=44,["materials"]={{["name"]="Stonescale Oil",["quantity"]=2.0},{["name"]="Sungrass",["quantity"]=1.0},{["name"]="Crystal Vial",["quantity"]=1.0}},["yield"]=1}}},
     }},
     ["blacksmithing"]={cap=300,source="https://www.wow-professions.com/forever/blacksmithing-leveling-guide",steps={
