@@ -170,3 +170,10 @@ not full guide prose. Trainer map points use explicit guide coordinates where
 available and the installed ForeverDB NPC snapshot otherwise. Contacts lacking
 verified coordinates remain text only. Finished turn-ins and crafting supplies
 are separate reference views, not quantities to add together.
+
+## November 29 Alchemy review
+
+Minor Mana Potion now runs through 70, followed by 23 Elixirs of Minor
+Fortitude through 90. The guide estimates 31 Nature Protection Potions at
+225–235 and 12 Elixirs of Greater Intellect at 260–265. Other bundled
+crafting routes use the November 28 review.

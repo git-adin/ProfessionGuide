@@ -720,7 +720,7 @@ class AddonTests(unittest.TestCase):
             assert(#ift.db.items==total and ift.Find(2447).goal==100)''')
 
     def test_workshop_recipe_selection_keeps_full_route_totals(self):
-        self.check('''skills[1].rank=66; ns.Refresh(); ns.SetTarget(120); ns.Render()
+        self.check('''skills[1].rank=70; ns.Refresh(); ns.SetTarget(120); ns.Render()
             assert(#ns.route==2 and ns.recipeText:GetText()=='Elixir of Minor Fortitude')
             local count=#ns.plan.materials
             ns.routeButtons[2]:GetScript('OnClick')(ns.routeButtons[2])
@@ -835,7 +835,7 @@ class AddonTests(unittest.TestCase):
             assert(ns.ValidIcon(0)==nil and ns.ValidIcon('')==nil and ns.ValidIcon({})==nil)''')
 
     def test_workshop_icons_follow_recipe_and_profession(self):
-        self.check('''skills[1].rank=66; ns.Refresh(); ns.SetTarget(120); ns.Render()
+        self.check('''skills[1].rank=70; ns.Refresh(); ns.SetTarget(120); ns.Render()
             assert(ns.recipeIcon.texture==ns.RecipeIcons[2334])
             assert(ns.routeButtons[1].icon.texture==ns.recipeIcon.texture)
             ns.routeButtons[2]:GetScript('OnClick')(ns.routeButtons[2])
@@ -982,7 +982,7 @@ class AddonTests(unittest.TestCase):
         self.check('''skills[1].rank=250; ns.Refresh(); ns.SetTarget(300); ns.Render()
             local group=ns.GroupForStep('alchemy',ns.selectedStep)
             local comparison=ns.CompareChoice('alchemy',group,group.options[2])
-            assert(comparison:find('Adds 121 Blindweed') and ns.ActiveChoices('alchemy')['finish']==nil)
+            assert(comparison:find('Adds 119 Blindweed') and ns.ActiveChoices('alchemy')['finish']==nil)
             ns.SetChoice('alchemy','finish','mana'); ns.Render()
             Fire('BAG_UPDATE_DELAYED'); Fire('SKILL_LINES_CHANGED'); Tick()
             assert(#batches==0 and next(ns.db.exports)==nil)''')
@@ -1107,14 +1107,14 @@ class AddonTests(unittest.TestCase):
             assert(mats['Rune Thread']==58)''')
 
     def test_current_source_routes_and_oil_yield(self):
-        self.check('''assert(ns.SourceDate=='2026-11-28')
+        self.check('''assert(ns.SourceDate=='2026-11-29')
             skills={{skillID=171,name='Alchemy',rank=250,maxRank=300}}; ns.Refresh()
             ns.SetTarget(300); ns.Render()
             assert(ns.plan.steps[1].recipes[1].name=='Stonescale Oil')
             assert(ns.plan.steps[1].recipes[1].crafts==47)
             local mats={}; for _,m in ipairs(ns.plan.materials) do mats[m.name]=m.quantity end
             assert(mats['Stonescale Eel']==47 and mats['Leaded Vial']==47 and mats['Stonescale Oil']==nil)
-            assert(mats.Blindweed==10 and mats['Crystal Vial']==54)
+            assert(mats.Blindweed==12 and mats['Crystal Vial']==56)
             ns.SetChoice('alchemy','finish','mana'); ns.Render()
             mats={}; for _,m in ipairs(ns.plan.materials) do mats[m.name]=m.quantity end
             assert(mats['Stonescale Eel']==nil and mats['Leaded Vial']==nil)
@@ -1223,11 +1223,11 @@ class AddonTests(unittest.TestCase):
             assert(ns.status:find('Retired'))''')
 
     def test_alchemy_and_engineering_craft_counts(self):
-        self.check('''skills={{skillID=171,name='Alchemy',rank=66,maxRank=150}}; ns.Refresh()
+        self.check('''skills={{skillID=171,name='Alchemy',rank=70,maxRank=150}}; ns.Refresh()
             ns.SetTarget(90); ns.Render()
-            assert(ns.plan.steps[1].recipes[1].crafts==27)
+            assert(ns.plan.steps[1].recipes[1].crafts==23)
             local mats={}; for _,m in ipairs(ns.plan.materials) do mats[m.name]=m.quantity end
-            assert(mats.Earthroot==54 and mats.Peacebloom==27)
+            assert(mats.Earthroot==46 and mats.Peacebloom==23)
             skills={{skillID=202,name='Engineering',rank=1,maxRank=150}}; ns.Refresh()
             ns.SetTarget(75); ns.Render()
             mats={}; for _,m in ipairs(ns.plan.materials) do mats[m.name]=m.quantity end
