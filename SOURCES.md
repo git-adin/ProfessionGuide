@@ -1,6 +1,6 @@
 # Source provenance
 
-Snapshot date: **2026-11-28**. Recipe names, skill ranges, estimated craft counts,
+Snapshot date: **2026-11-30**. Recipe names, skill ranges, estimated craft counts,
 ingredient quantities and location facts were checked against the pages below.
 Guide prose and maps are not bundled. UI instructions are original summaries.
 Upstream guides describe beta-derived and untested higher-level content; the
@@ -177,3 +177,14 @@ Minor Mana Potion now runs through 70, followed by 23 Elixirs of Minor
 Fortitude through 90. The guide estimates 31 Nature Protection Potions at
 225–235 and 12 Elixirs of Greater Intellect at 260–265. Other bundled
 crafting routes use the November 28 review.
+
+## November 30 Blacksmithing and Leatherworking review
+
+Blacksmithing uses Silvered Bronze Boots from 126–136 and Gauntlets
+from 136–140. The Bronze Warhammer alternative still covers both bands.
+The 235–240 default uses Big Black Mace. The continuous Imperial Plate
+path and reviewed alternatives remain available.
+
+Leatherworking adds Tooled Leather Boots and Bracers, Blue Suede
+Shoulders and Wicked Leather alternatives. The Blue Suede Bracers and
+Hat routes use the source's updated opening headband counts.

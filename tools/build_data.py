@@ -12,7 +12,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--cache-dir',type=Path,default=ROOT/'tools/.source-cache')
-parser.add_argument('--source-date',default='2026-11-29')
+parser.add_argument('--source-date',default='2026-11-30')
 args=parser.parse_args()
 SLUGS = ['alchemy','blacksmithing','enchanting','engineering','leatherworking','tailoring','first-aid','cooking']
 items, spells, recipe_icons = {}, {}, {}
@@ -74,6 +74,9 @@ for slug,soup in soups.items():
         m=re.fullmatch(r'(\d+)\s*[-–]\s*(\d+)',label.get_text(strip=True))
         if not m: continue
         lo,hi=map(int,m.groups())
+        # The 245–255 table belongs to the optional cheaper branch. The
+        # continuous default below follows the guide's Imperial Plate branch.
+        if slug=='blacksmithing' and (lo,hi)==(245,255): continue
         if (lo,hi) in seen: continue  # first branch is the selected default route
         # First Aid defaults to bandages, not the alternative potion tab.
         if slug=='first-aid' and lo==1 and hi==75: continue
@@ -173,7 +176,7 @@ for slug,soup in soups.items():
 from alternate_routes import build as build_alternates
 alternates=build_alternates(guides,soups,recipe,items)
 reviewed_notes={
-    ('blacksmithing',126):'Silvered Bronze Gauntlets require 28 Coarse Grinding Stones. Use the stones kept from 75–84, or make any you are missing.',
+    ('blacksmithing',126):'Keep 28 Coarse Grinding Stones for the boots and gauntlets. Make only the stones still needed.',
     ('blacksmithing',270):'Radiant Boots and Radiant Leggings require world-drop plans. Compare the other finishing routes if the plans are unavailable or expensive.',
     ('engineering',260):'Buy Schematic: Thorium Widget from Sovik (Orgrimmar) or Gearcutter Cogspinner (Ironforge).',
     ('engineering',286):'Buy the bind-on-pickup Thorium Tube schematic from Xizzer Fizzbolt in Everlook or Kor\'gar in Riverglades on this character.',

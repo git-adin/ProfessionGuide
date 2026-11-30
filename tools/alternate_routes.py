@@ -40,18 +40,21 @@ def build(guides, soups, recipe, items):
             s(250,265,'21x Elixir of Greater Intellect - 21 Blindweed, 21 Khadgar\'s Whisker, 21 Crystal Vial'),
             s(265,300,'55x Superior Mana Potion - 110 Sungrass, 110 Blindweed, 55 Crystal Vial'))],
           'Changes 250-300 together. Skip Stonescale Oil. Superior Mana recipe: Algernon (Undercity) or Ulthir (Darnassus).'))
-    bronze,warhammer=source_alternate('blacksmithing','Silvered Bronze Gauntlets','Bronze Warhammer')
-    bronze_start,bronze_end=bronze['from'],bronze['to']
-    add('blacksmithing','bronze','Bronze recipe',[[bronze_start,bronze_end]],'Silvered Bronze Gauntlets',
-        o('warhammer','Bronze Warhammer',[b(bronze_start,bronze_end,warhammer)],
+    bronze,warhammer=source_alternate('blacksmithing','Silvered Bronze Boots','Bronze Warhammer')
+    bronze_start=bronze['from']
+    add('blacksmithing','bronze','Bronze recipe',[[bronze_start,140]],'Silvered Bronze Boots, then Gauntlets',
+        o('warhammer','Bronze Warhammer',[b(bronze_start,140,dict(warhammer,to=140))],
           'Buy Strong Flux from a Blacksmithing supply vendor.'))
+    add('blacksmithing','heavy-boots','Mace or boots',[[235,240]],'Big Black Mace',
+        o('boots','Heavy Mithril Boots',[b(235,240,s(235,240,'11x Heavy Mithril Boots - 154 Mithril Bar, 44 Thick Leather'))],
+          'Useful when Black Pearls or Shadowgems are expensive. Keep two boots if you need them for Armorsmithing.'))
     add('blacksmithing','spurs','Mithril path',[[210,245]],'Heavy Mithril path',
         o('spurs','Mithril Spurs path (210-245)',[b(210,245,
             s(210,225,'15x Mithril Spurs - 60 Mithril Bar, 45 Solid Grinding Stone'),
             s(225,235,'16x Dense Sharpening Stone - 16 Dense Stone'),
             s(235,245,'28x Mithril Spurs - 112 Mithril Bar, 84 Solid Grinding Stone'))],
           'Requires world-drop Plans: Mithril Spurs. Skips Imperial Plate Belt. Replaces any selected 240-270 alternate path.'))
-    groups['blacksmithing'][-1]['conflicts']=['imperial']
+    groups['blacksmithing'][-1]['conflicts']=['imperial','heavy-boots']
     bracers=s(255,270,'17x Imperial Plate Bracers - 340 Thorium Bar, 17 Star Ruby')
     add('blacksmithing','imperial','Imperial Plate alternative path',[[240,270]],'Imperial Plate quests',
         o('rapier','Dazzling Mithril Rapier, then Imperial Plate Bracers',[b(240,270,
@@ -129,16 +132,40 @@ def build(guides, soups, recipe, items):
           'Start the harness early if you lack cured hides.'))
     add('leatherworking','shoes','Gauntlets or shoes',[[235,265]],'Wicked Leather Gauntlets',
         o('shoes','Blue Suede Shoes',[b(235,265,s(235,265,'36x Blue Suede Shoes - 288 Rugged Leather, 36 Blue Dye, 36 Rune Thread'))],
-          'Requires the Blue Suede Shoes pattern. Source compares vendor resale value; no live auction price is assumed.'))
+          'Requires the Blue Suede Shoes pattern.'),
+        o('tooled-boots','Gauntlets, then Tooled Leather Boots',[b(235,265,
+            s(235,240,'5x Wicked Leather Gauntlets - 40 Rugged Leather, 5 Black Dye, 5 Rune Thread'),
+            s(240,265,'27x Tooled Leather Boots - 216 Rugged Leather, 27 Orange Dye, 27 Rune Thread'))],
+          'Requires the Tooled Leather Boots pattern.'),
+        o('headband','Gauntlets, then Wicked Leather Headband',[b(235,265,
+            s(235,255,'20x Wicked Leather Gauntlets - 160 Rugged Leather, 20 Black Dye, 20 Rune Thread'),
+            s(255,265,'10x Wicked Leather Headband - 120 Rugged Leather, 10 Black Dye, 10 Rune Thread'))],
+          'Requires the Wicked Leather Headband pattern.'))
     add('leatherworking','finish','Finishing leatherwork',[[265,300]],'Runic Leather Headband',
         o('bracers','Headbands to 275, then Blue Suede Bracers',[b(265,300,
-            s(265,275,'16x Runic Leather Headband - 224 Rugged Leather, 160 Runecloth, 16 Rune Thread'),
+            s(265,275,'10x Runic Leather Headband - 140 Rugged Leather, 100 Runecloth, 10 Rune Thread'),
             s(275,300,'27x Blue Suede Bracers - 270 Rugged Leather, 27 Blue Dye, 27 Rune Thread'))],
-          'Requires the bracers pattern. Opening headband count is scaled from the source 265-300 estimate.'),
+          'Requires the Blue Suede Bracers pattern.'),
         o('hat','Headbands to 280, then Blue Suede Hat',[b(265,300,
-            s(265,280,'23x Runic Leather Headband - 322 Rugged Leather, 230 Runecloth, 23 Rune Thread'),
+            s(265,280,'15x Runic Leather Headband - 210 Rugged Leather, 150 Runecloth, 15 Rune Thread'),
             s(280,300,'20x Blue Suede Hat - 320 Rugged Leather, 80 Blue Dye, 20 Rune Thread'))],
-          'Requires the hat pattern and a Sewing Machine placed by someone with Leatherworking 300. Buying a machine does not let you place it before 300. Opening headband count is scaled.'))
+          'Requires the hat pattern and a Sewing Machine placed by someone with Leatherworking 300. Buying a machine does not let you place it before 300.'),
+        o('tooled-bracers','Headbands, then Tooled Leather Bracers',[b(265,300,
+            s(265,270,'5x Runic Leather Headband - 70 Rugged Leather, 50 Runecloth, 5 Rune Thread'),
+            s(270,300,'36x Tooled Leather Bracers - 360 Rugged Leather, 36 Orange Dye, 36 Rune Thread'))],
+          'Requires the Tooled Leather Bracers pattern.'),
+        o('shoulders','Blue Suede Shoulders, then Headbands',[b(265,300,
+            s(265,290,'31x Blue Suede Shoulders - 310 Rugged Leather, 62 Blue Dye, 31 Rune Thread'),
+            s(290,300,'27x Runic Leather Headband - 378 Rugged Leather, 270 Runecloth, 27 Rune Thread'))],
+          'Requires the Blue Suede Shoulders pattern.'),
+        o('wicked-belt','Headbands, then Wicked Leather Belt',[b(265,300,
+            s(265,295,'36x Runic Leather Headband - 504 Rugged Leather, 360 Runecloth, 36 Rune Thread'),
+            s(295,300,'7x Wicked Leather Belt - 98 Rugged Leather, 14 Black Dye, 14 Rune Thread'))],
+          'Requires the Wicked Leather Belt pattern.'),
+        o('wicked-headband','Wicked Leather Headbands, then Runic Headbands',[b(265,300,
+            s(265,275,'10x Wicked Leather Headband - 120 Rugged Leather, 10 Black Dye, 10 Rune Thread'),
+            s(275,300,'39x Runic Leather Headband - 546 Rugged Leather, 390 Runecloth, 39 Rune Thread'))],
+          'Requires the Wicked Leather Headband pattern.'))
     add('tailoring','bags','Bags or belts',[[215,225]],'Mageweave Bag',
         o('belts','Runecloth Belt',[b(215,225,s(215,225,'10x Runecloth Belt - 30 Bolt of Runecloth, 10 Rune Thread'))],
           'Requires Artisan Tailoring, even though this step is below 225.',35))
