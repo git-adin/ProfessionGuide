@@ -13,7 +13,7 @@ local bands={
         [230]={"Sungrass & Purple Lotus",8838,245,"Ghost Mushroom"},[270]={"Dreamfoil & Plaguebloom",13463}},
     skinning={
         [1]={"Starter beasts"},[75]={"Level 16-18 beasts"},[150]={"Bears & mountain lions"},
-        [160]={"Yetis & worgen"},[225]={"Feral Scar Vale yetis"},[280]={"Un'Goro dinosaurs"}},
+        [160]={"Yetis & worgen"},[225]={"Feral Scar Vale yetis and hippogryphs"},[250]={"Un'Goro ravasaurs"}},
     fishing={
         [1]={"Starting-zone fishing"},[75]={"Capital-city fishing"},
         [150]={"Dustwallow fishing"},[225]={"Artisan quest & fishing"}},

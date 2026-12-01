@@ -1,4 +1,4 @@
-# ProfessionGuide 0.7.2
+# ProfessionGuide 0.7.3
 
 An independent WoW Forever addon (Interface 16001) with character-aware profession
 routes and optional, explicit exports to ItemFarmingTool. No addon dependency,
@@ -61,6 +61,10 @@ generic logo for legacy recipe spell IDs.
 | `/pg minimap` | Toggle minimap button visibility |
 | `/pg minimap show` / `/pg minimap hide` | Show / hide minimap button |
 | `/pg minimap reset` | Restore minimap button position and show it |
+
+The Working Overtime Legacy Perk can reduce the crafts needed in yellow
+and green recipe bands. The planner uses the standard route estimates, so
+buy materials in smaller batches if your character has the perk.
 
 ## Gathering routes
 

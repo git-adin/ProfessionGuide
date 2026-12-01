@@ -188,3 +188,10 @@ path and reviewed alternatives remain available.
 Leatherworking adds Tooled Leather Boots and Bracers, Blue Suede
 Shoulders and Wicked Leather alternatives. The Blue Suede Bracers and
 Hat routes use the source's updated opening headband counts.
+
+## December 1 guide review
+
+Skinning uses Feralas at 225–250 and eastern Un'Goro from 250. The
+Armorsmith self-crafting introduction starts at Blacksmithing 185.
+The six crafting guides added Working Overtime advice. Crafting route
+estimates continue to use the standard skill-up rates.
