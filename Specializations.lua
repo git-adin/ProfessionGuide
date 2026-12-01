@@ -39,7 +39,7 @@ ns.Specializations={
             t("Krathok Moltenfist","Orgrimmar","Horde",nil,nil,nil,"Declare your choice"),t("Okothos Ironrager","Orgrimmar","Horde",1454,79.8,24.1)},
         steps={"Declare Armorsmithing with the choice NPC, then accept The Art of the Armorsmith from the nearby trainer.",
             "Deliver the finished armor below. Buying it or using another crafter is allowed.",
-            "Self-crafting recipes: faction intro, McGavan (Booty Bay), Galvan (Stranglethorn), then Trenton (Gadgetzan). Final recipe crafts need skill 235; this optional chain is not required if you obtain the armor elsewhere."},
+            "Self-crafting recipes: start the faction intro at skill 185, then visit McGavan (Booty Bay), Galvan (Stranglethorn) and Trenton (Gadgetzan). Final recipe crafts need skill 235; this optional chain is not required if you obtain the armor elsewhere."},
         turnins={{"Ornate Mithril Helm",4},{"Ornate Mithril Boots",2},{"Ornate Mithril Breastplate",1}},
         supplies={{"Mithril Bar",342},{"Truesilver Bar",26},{"Solid Stone",36},{"Iron Bar",40},{"Steel Bar",30},{"Heavy Stone",36},{"Mageweave Cloth",18},{"Thick Leather",22},{"Heart of Fire",1},{"Citrine",4},{"Aquamarine",3},{"Black Pearl",4}},
         hordeExtra={{"Steel Bar",90},{"Solid Stone",16},{"Citrine",4}},
