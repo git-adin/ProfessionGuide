@@ -25,14 +25,14 @@
   },
   "leatherworking": {
     "url": "https://www.wow-professions.com/forever/leatherworking-leveling-guide",
-    "checked": "2026-12-01",
-    "sha256": "fc499a214e7e016780524aec1ad2149ea4861dcd9de6eab967b2a9b8e55c983f",
+    "checked": "2026-12-02",
+    "sha256": "9de723555ae38de313e7b92487eb906d190333714ce2875233ccde5f556b059e",
     "contentChanged": true
   },
   "tailoring": {
     "url": "https://www.wow-professions.com/forever/tailoring-leveling-guide",
-    "checked": "2026-12-01",
-    "sha256": "b5912820fb99743da669178f8c7255faa88d42afe1a54d057c77feeaed516bce",
+    "checked": "2026-12-02",
+    "sha256": "fd81fc7f7aa9b3a1aea479db7e9bff699d3719c304558da2c80da0db5925ecbf",
     "contentChanged": true
   },
   "first-aid": {
@@ -43,9 +43,9 @@
   },
   "cooking": {
     "url": "https://www.wow-professions.com/forever/cooking-leveling-guide",
-    "checked": "2026-12-01",
-    "sha256": "a9ffe036666f1a487299edca98f05da9a7788a092df43150a6f381cca6616a96",
-    "contentChanged": false
+    "checked": "2026-12-02",
+    "sha256": "7d9005b769eb2ae50c0a090012cf66a7f8a7cea38e95e7a5628e06a91c8abed3",
+    "contentChanged": true
   },
   "mining": {
     "url": "https://www.wow-professions.com/forever/mining-leveling-guide",
@@ -61,8 +61,8 @@
   },
   "skinning": {
     "url": "https://www.wow-professions.com/forever/skinning-leveling-guide",
-    "checked": "2026-12-01",
-    "sha256": "b00fdcad78686c264b5166cda9d7ad4159de3d7e88c2a9158d49078fce58bc52",
+    "checked": "2026-12-02",
+    "sha256": "2157af43dc0cdb828884e2c1137fecf8cb4f92e544949a6e8b07623a77d5c3fa",
     "contentChanged": true
   },
   "fishing": {

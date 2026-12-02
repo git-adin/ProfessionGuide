@@ -60,7 +60,7 @@ route("herbalism", {
 route("skinning", {
     {1,75,"Skin starter beasts. Keep a Skinning Knife in your bags.","Northshire Valley", "Valley of Trials"},
     {75,150,"Skin beasts appropriate to your skill: level 16-17 until 80, then level 18.","Loch Modan, then Wetlands at 130", "The Barrens"},
-    {150,160,"In Hillsbrad, skin bears and mountain lions outside Foothill Caverns before moving to higher-level yetis.","Hillsbrad Foothills", "Hillsbrad Foothills"},
+    {150,160,"Skin bears and mountain lions near Foothill Caverns, or wyverns at Highperch in western Thousand Needles. Start with level 28–29 wyverns and try level 31 patriarchs at skill 155.","Hillsbrad Foothills or Thousand Needles", "Hillsbrad Foothills or Thousand Needles"},
     {160,225,"Skin yetis or worgen. For beasts level 20+, required skill is five times their level.","Hillsbrad Foothills or Duskwood", "Hillsbrad Foothills or Duskwood"},
     {225,250,"Train Artisan Skinning, then skin yetis at Feral Scar Vale. Try nearby hippogryphs if the cave is empty. Level 46 beasts require 230 skill and level 47 beasts require 235.", "Feralas", "Feralas"},
     {250,300,"Start with ravasaurs in eastern Un'Goro. Venomhide Ravasaurs require 255 skill. Follow the beast's level when moving to higher-level dinosaurs.", "Un'Goro Crater", "Un'Goro Crater"},

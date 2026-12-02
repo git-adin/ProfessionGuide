@@ -12,7 +12,7 @@ local bands={
         [170]={"Kingsblood to Goldthorn",3356},[205]={"Purple Lotus & Firebloom",8831},
         [230]={"Sungrass & Purple Lotus",8838,245,"Ghost Mushroom"},[270]={"Dreamfoil & Plaguebloom",13463}},
     skinning={
-        [1]={"Starter beasts"},[75]={"Level 16-18 beasts"},[150]={"Bears & mountain lions"},
+        [1]={"Starter beasts"},[75]={"Level 16-18 beasts"},[150]={"Bears, mountain lions & wyverns",nil,155,"Highperch Patriarchs"},
         [160]={"Yetis & worgen"},[225]={"Feral Scar Vale yetis and hippogryphs"},[250]={"Un'Goro ravasaurs"}},
     fishing={
         [1]={"Starting-zone fishing"},[75]={"Capital-city fishing"},
