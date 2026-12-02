@@ -195,3 +195,9 @@ Skinning uses Feralas at 225–250 and eastern Un'Goro from 250. The
 Armorsmith self-crafting introduction starts at Blacksmithing 185.
 The six crafting guides added Working Overtime advice. Crafting route
 estimates continue to use the standard skill-up rates.
+
+## December 2 guide review
+
+Highperch in western Thousand Needles is an alternate Skinning route at 150.
+Qia sells the optional Mooncloth pattern and the Runecloth Gloves pattern.
+The Barbaric Shoulders step now reminds players to obtain any missing Cured Heavy Hide.

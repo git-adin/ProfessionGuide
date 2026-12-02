@@ -1,4 +1,4 @@
-# ProfessionGuide 0.7.3
+# ProfessionGuide 0.7.4
 
 An independent WoW Forever addon (Interface 16001) with character-aware profession
 routes and optional, explicit exports to ItemFarmingTool. No addon dependency,
