@@ -1,0 +1,80 @@
+{
+  "alchemy": {
+    "Nature Protection Potion": {"kind":"Vendor","note":"Recipe: Nature Protection Potion. Binds when picked up; buy on your alchemist.","people":[{"name":"Alchemist Pestlezugg","location":"Gadgetzan, Tanaris"},{"name":"Glyx Brewright","location":"Booty Bay, Stranglethorn Vale"},{"name":"Logannas","location":"Feathermoon Stronghold, Feralas","faction":"Alliance"},{"name":"Bronk","location":"Camp Mojache, Feralas","faction":"Horde"}]},
+    "Rage Potion": {"kind":"Vendor","note":"Recipe: Rage Potion. Limited stock; wait for restock or check the Auction House.","people":[{"name":"Hagrus","location":"Orgrimmar","faction":"Horde"},{"name":"Ranik","location":"Ratchet, The Barrens"},{"name":"Xandar Goodbeard","location":"Loch Modan","faction":"Alliance"}]},
+    "Elixir of Greater Defense": {"kind":"Vendor","note":"Buy Recipe: Elixir of Superior Defense; it teaches Elixir of Greater Defense in Forever.","people":[{"name":"Kor'geld","location":"Orgrimmar","faction":"Horde"},{"name":"Soolie Berryfizz","location":"Ironforge","faction":"Alliance"}]},
+    "Superior Mana Potion": {"kind":"Vendor","note":"Recipe: Superior Mana Potion.","people":[{"name":"Algernon","location":"Undercity","faction":"Horde"},{"name":"Ulthir","location":"Darnassus","faction":"Alliance"}]},
+    "Philosopher's Stone": {"kind":"Vendor","note":"Recipe: Philosopher's Stone. Keep the stone for transmutes.","people":[{"name":"Alchemist Pestlezugg","location":"Gadgetzan, Tanaris"}]},
+    "Transmute: Iron to Gold": {"kind":"Vendor","note":"Recipe: Transmute Iron to Gold.","people":[{"name":"Alchemist Pestlezugg","location":"Gadgetzan, Tanaris"}]},
+    "Transmute: Mithril to Truesilver": {"kind":"Vendor","note":"Recipe: Transmute Mithril to Truesilver.","people":[{"name":"Alchemist Pestlezugg","location":"Gadgetzan, Tanaris"}]}
+  },
+  "blacksmithing": {
+    "Mithril Spurs":{"kind":"World drop","note":"Plans: Mithril Spurs. Check the Auction House; no guaranteed vendor."},
+    "Dazzling Mithril Rapier":{"kind":"World drop","note":"Plans: Dazzling Mithril Rapier. Check the Auction House."},
+    "Runed Mithril Hammer":{"kind":"World drop","note":"Plans: Runed Mithril Hammer. Check the Auction House."},
+    "Thorium Bracers":{"kind":"World drop","note":"Plans: Thorium Bracers. Check the Auction House."},
+    "Thorium Belt":{"kind":"World drop","note":"Plans: Thorium Belt. Check the Auction House."},
+    "Thorium Leggings":{"kind":"World drop","note":"Plans: Thorium Leggings. Check the Auction House."},
+    "Radiant Boots":{"kind":"World drop","note":"Plans: Radiant Boots. Check the Auction House."},
+    "Radiant Leggings":{"kind":"World drop","note":"Plans: Radiant Leggings. Check the Auction House."},
+    "Imperial Plate Belt":{"kind":"Quest","note":"Imperial Plate Belt: level 50; complete A Blue Light Bargain first. Recipe quest costs 20 Thorium Bars, separate from crafting.","people":[{"name":"Derotain Mudsipper","location":"Gadgetzan, Tanaris"}]},
+    "Imperial Plate Bracers":{"kind":"Quest","note":"Imperial Plate Bracer: level 50; complete A Blue Light Bargain first. Recipe quest costs 20 Thorium Bars, separate from crafting.","people":[{"name":"Derotain Mudsipper","location":"Gadgetzan, Tanaris"}]},
+    "Imperial Plate Boots":{"kind":"Quest","note":"Imperial Plate Boots: level 50; complete A Blue Light Bargain first. Bring recipe quest supplies in addition to crafting materials.","people":[{"name":"Derotain Mudsipper","location":"Gadgetzan, Tanaris"}]},
+    "Imperial Plate Leggings":{"kind":"Quest","note":"Imperial Plate Leggings: level 50; complete A Blue Light Bargain first. Bring recipe quest supplies in addition to crafting materials.","people":[{"name":"Derotain Mudsipper","location":"Gadgetzan, Tanaris"}]}
+  },
+  "enchanting": {
+    "Enchant 2H Weapon - Lesser Intellect":{"kind":"Vendor","note":"Formula: Enchant 2H Weapon - Lesser Intellect.","people":[{"name":"Kithas","location":"Orgrimmar","faction":"Horde"},{"name":"Nata Dawnstrider","location":"Thunder Bluff","faction":"Horde"},{"name":"Leo Sarn","location":"Silverpine Forest","faction":"Horde"},{"name":"Tilli Thistlefuzz","location":"Ironforge","faction":"Alliance"}]},
+    "Minor Mana Oil":{"kind":"Vendor","note":"Formula: Minor Mana Oil. Enchanting supplies vendors beside capital trainers.","people":[{"name":"Kithas","location":"Orgrimmar","faction":"Horde"},{"name":"Nata Dawnstrider","location":"Thunder Bluff","faction":"Horde"},{"name":"Thaddeus Webb","location":"Undercity","faction":"Horde"},{"name":"Vaean","location":"Darnassus","faction":"Alliance"},{"name":"Tilli Thistlefuzz","location":"Ironforge","faction":"Alliance"},{"name":"Jessara Cordell","location":"Stormwind City","faction":"Alliance"}]},
+    "Lesser Wizard Oil":{"kind":"Vendor","note":"Formula: Lesser Wizard Oil. Enchanting supplies vendors beside capital trainers.","people":[{"name":"Kithas","location":"Orgrimmar","faction":"Horde"},{"name":"Nata Dawnstrider","location":"Thunder Bluff","faction":"Horde"},{"name":"Thaddeus Webb","location":"Undercity","faction":"Horde"},{"name":"Vaean","location":"Darnassus","faction":"Alliance"},{"name":"Tilli Thistlefuzz","location":"Ironforge","faction":"Alliance"},{"name":"Jessara Cordell","location":"Stormwind City","faction":"Alliance"}]},
+    "Lesser Mana Oil":{"kind":"Vendor","note":"Formula: Lesser Mana Oil.","people":[{"name":"Kania","location":"Upstairs in the inn, Cenarion Hold, Silithus"}]},
+    "Wizard Oil":{"kind":"Vendor","note":"Formula: Wizard Oil.","people":[{"name":"Kania","location":"Upstairs in the inn, Cenarion Hold, Silithus"}]},
+    "Enchant Shield - Greater Stamina":{"kind":"Vendor","note":"Formula: Enchant Shield - Greater Stamina. Binds when picked up; buy on your enchanter.","people":[{"name":"Daniel Bartlett","location":"Undercity","faction":"Horde"},{"name":"Mythrin'dir","location":"Darnassus","faction":"Alliance"}]},
+    "Runed Arcanite Rod":{"kind":"Vendor","note":"Formula: Runed Arcanite Rod. Binds when picked up.","people":[{"name":"Lorelae Wintersong","location":"Nighthaven, Moonglade"}]}
+  },
+  "engineering": {
+    "Thorium Widget":{"kind":"Vendor","note":"Schematic: Thorium Widget.","people":[{"name":"Sovik","location":"Orgrimmar","faction":"Horde"},{"name":"Gearcutter Cogspinner","location":"Ironforge","faction":"Alliance"}]},
+    "Thorium Grenade":{"kind":"Vendor","note":"Schematic: Thorium Grenade.","people":[{"name":"Sovik","location":"Orgrimmar","faction":"Horde"},{"name":"Gearcutter Cogspinner","location":"Ironforge","faction":"Alliance"}]},
+    "Thorium Tube":{"kind":"Vendor","note":"Schematic: Thorium Tube. Binds when picked up; buy on your engineer.","people":[{"name":"Xizzer Fizzbolt","location":"Everlook, Winterspring"},{"name":"Kor'gar","location":"Riverglades"}]},
+    "Thorium Shells":{"kind":"World drop","note":"Schematic: Thorium Shells. Check the Auction House."}
+  },
+  "leatherworking": {
+    "Tooled Leather Boots":{"kind":"Drop","note":"Pattern: Tooled Leather Boots. Recorded drop: Deadwood Shaman in Felwood."},
+    "Tooled Leather Bracers":{"kind":"Drop","note":"Pattern: Tooled Leather Bracers. Recorded drop: Putrid Gargoyle."},
+    "Blue Suede Shoulders":{"kind":"Drop","note":"Pattern: Blue Suede Shoulders. Recorded drop: Scarlet Hunter in Western Plaguelands."},
+    "Wicked Leather Headband":{"kind":"Drop","note":"Pattern: Wicked Leather Headband. Recorded drop: Jadefire Trickster in Felwood."},
+    "Wicked Leather Belt":{"kind":"Drop","note":"Pattern: Wicked Leather Belt. Recorded drop: Ghoul Ravener in Stratholme."},
+    "Blue Suede Shoes":{"kind":"Drop","note":"Pattern: Blue Suede Shoes. Recorded drop: Dark Iron Taskmaster. Check the Auction House as an alternative."},
+    "Blue Suede Hat":{"kind":"Drop","note":"Pattern: Blue Suede Hat. Recorded drop: Winterfall Den Watcher. Crafting also requires access to someone else's Sewing Machine before Leatherworking 300."},
+    "Blue Suede Bracers":{"kind":"Drop","note":"Pattern: Blue Suede Bracers. Recorded drop: Blackrock Soldier in Burning Steppes. Check the Auction House as an alternative."},
+    "Barbaric Leggings":{"kind":"Vendor","note":"Pattern: Barbaric Leggings. Binds when picked up.","people":[{"name":"Jandia","location":"Freewind Post, Thousand Needles","faction":"Horde"},{"name":"Lardan","location":"Astranaar, Ashenvale","faction":"Alliance"}]},
+    "Wicked Leather Gauntlets":{"kind":"Vendor","note":"Pattern: Wicked Leather Gauntlets. Binds when picked up; buy on your leatherworker.","people":[{"name":"Werg Thickblade","location":"Tirisfal Glades","faction":"Horde"},{"name":"Leonard Porter","location":"Chillwind Camp, Western Plaguelands","faction":"Alliance"}]},
+    "Runic Leather Headband":{"kind":"Vendor","note":"Pattern: Runic Leather Headband. Binds when picked up; buy on your leatherworker.","people":[{"name":"Jase Farlane","location":"Light's Hope Chapel, Eastern Plaguelands"}]}
+  },
+  "tailoring": {
+    "Runecloth Gloves":{"kind":"Vendor","note":"Pattern: Runecloth Gloves. Binds when picked up; buy on your tailor.","people":[{"name":"Qia","location":"Everlook, Winterspring"}]},
+    "Runecloth Cuffs":{"kind":"Vendor / Quest","note":"Pattern: Runecloth Cuffs. Vendor copy binds when picked up.","hordeNote":"Quest alternative: Threading a Solution, from Kal'tinzan in Elderwild, Mount Hyjal. Level 54, Tailoring, 6 Bolt of Runecloth; complete Final Death and Blight No More first.","people":[{"name":"Pexmit","location":"Mount Hyjal"},{"name":"Kal'tinzan","location":"Elderwild, Mount Hyjal","faction":"Horde"}]},
+    "Mooncloth":{"kind":"Vendor","note":"Pattern: Mooncloth. Crafting requires a moonwell.","people":[{"name":"Qia","location":"Everlook, Winterspring"}]},
+    "Runecloth Shoulders":{"kind":"World drop","note":"Pattern: Runecloth Shoulders. Check the Auction House."},
+    "Wizardweave Turban":{"kind":"Drop","note":"Pattern: Wizardweave Turban. Dark Caster drop (Classic source in ForeverDB; not confirmed in Forever). Check the Auction House."}
+  },
+  "first-aid": {
+    "Heavy Silk Bandage":{"kind":"Vendor","note":"Manual: Heavy Silk Bandage; learn at skill 180.","people":[{"name":"Balai Lok'Wein","location":"Brackenwall Village, Dustwallow Marsh","faction":"Horde"},{"name":"Deneb Walker","location":"Stromgarde, Arathi Highlands","faction":"Alliance"}]},
+    "Mageweave Bandage":{"kind":"Vendor","note":"Manual: Mageweave Bandage; learn at skill 210.","people":[{"name":"Balai Lok'Wein","location":"Brackenwall Village, Dustwallow Marsh","faction":"Horde"},{"name":"Deneb Walker","location":"Stromgarde, Arathi Highlands","faction":"Alliance"}]},
+    "Major Healing Potion":{"kind":"Vendor / Quest","note":"Manual: Major Healing Potion. Pexmit sells it for 8 gold; compare the Auction House.","hordeNote":"Quest alternative: A Rest Without Pain, after Herbs for the Bruised and Weary, from Ortak Lomgok in Elderwild, Mount Hyjal.","people":[{"name":"Pexmit","location":"Mount Hyjal"},{"name":"Ortak Lomgok","location":"Elderwild, Mount Hyjal","faction":"Horde"}]},
+    "Heavy Mageweave Bandage":{"kind":"Trainer","note":"Learn at skill 240 from the Triage doctor.","people":[{"name":"Doctor Gregory Victor","location":"Hammerfall, Arathi Highlands","faction":"Horde"},{"name":"Doctor Gustaf VanHowzen","location":"Theramore, Dustwallow Marsh","faction":"Alliance"}]},
+    "Runecloth Bandage":{"kind":"Trainer","note":"Learn at skill 260 from the Triage doctor.","people":[{"name":"Doctor Gregory Victor","location":"Hammerfall, Arathi Highlands","faction":"Horde"},{"name":"Doctor Gustaf VanHowzen","location":"Theramore, Dustwallow Marsh","faction":"Alliance"}]},
+    "Heavy Runecloth Bandage":{"kind":"Trainer","note":"Learn at skill 290 from the Triage doctor.","people":[{"name":"Doctor Gregory Victor","location":"Hammerfall, Arathi Highlands","faction":"Horde"},{"name":"Doctor Gustaf VanHowzen","location":"Theramore, Dustwallow Marsh","faction":"Alliance"}]}
+  },
+  "cooking": {
+    "Brilliant Smallfish":{"kind":"Vendor","note":"Recipe: Brilliant Smallfish.","people":[{"name":"Sewa Mistrunner","location":"Thunder Bluff","faction":"Horde"},{"name":"Naal Mistrunner","location":"Thunder Bluff","faction":"Horde"},{"name":"Lizbeth Cromwell","location":"Undercity","faction":"Horde"},{"name":"Ronald Burch","location":"Undercity","faction":"Horde"},{"name":"Catherine Leland","location":"Stormwind City","faction":"Alliance"}]},
+    "Longjaw Mud Snapper":{"kind":"Vendor","note":"Recipe: Longjaw Mud Snapper.","people":[{"name":"Harn Longcast","location":"Mulgore","faction":"Horde"},{"name":"Naal Mistrunner","location":"Thunder Bluff","faction":"Horde"},{"name":"Lizbeth Cromwell","location":"Undercity","faction":"Horde"},{"name":"Tharynn Bouden","location":"Goldshire, Elwynn Forest","faction":"Alliance"},{"name":"Tansy Puddlefizz","location":"Ironforge","faction":"Alliance"}]},
+    "Rainbow Fin Albacore":{"kind":"Vendor","note":"Recipe: Rainbow Fin Albacore.","people":[{"name":"Shankys","location":"Orgrimmar","faction":"Horde"},{"name":"Ronald Burch","location":"Undercity","faction":"Horde"},{"name":"Catherine Leland","location":"Stormwind City","faction":"Alliance"},{"name":"Heldan Galesong","location":"Darkshore","faction":"Alliance"},{"name":"Kilxx","location":"Ratchet, The Barrens"}]},
+    "Bristle Whisker Catfish":{"kind":"Vendor","note":"Recipe: Bristle Whisker Catfish.","people":[{"name":"Naal Mistrunner","location":"Thunder Bluff","faction":"Horde"},{"name":"Ronald Burch","location":"Undercity","faction":"Horde"},{"name":"Catherine Leland","location":"Stormwind City","faction":"Alliance"},{"name":"Lindea Rabonne","location":"Hillsbrad Foothills","faction":"Alliance"},{"name":"Kilxx","location":"Ratchet, The Barrens"}]},
+    "Roast Raptor":{"kind":"Vendor","note":"Recipe: Roast Raptor. Binds when picked up.","people":[{"name":"Keena","location":"Hammerfall, Arathi Highlands","faction":"Horde"},{"name":"Ogg'marr","location":"Brackenwall Village, Dustwallow Marsh","faction":"Horde"},{"name":"Nerrist","location":"Grom'gol, Stranglethorn Vale","faction":"Horde"},{"name":"Hammon Karwn","location":"Refuge Pointe, Arathi Highlands","faction":"Alliance"},{"name":"Helenia Olden","location":"Theramore, Dustwallow Marsh","faction":"Alliance"}]},
+    "Mithril Headed Trout":{"kind":"Vendor","note":"Recipe: Mithril Head Trout.","people":[{"name":"Wulan","location":"Shadowprey Village, Desolace","faction":"Horde"},{"name":"Shankys","location":"Orgrimmar","faction":"Horde"},{"name":"Heldan Galesong","location":"Darkshore","faction":"Alliance"},{"name":"Tansy Puddlefizz","location":"Ironforge","faction":"Alliance"},{"name":"Kelsey Yance","location":"Booty Bay, Stranglethorn Vale"}]},
+    "Spotted Yellowtail":{"kind":"Vendor","note":"Recipe: Spotted Yellowtail.","people":[{"name":"Gikkix","location":"Steamwheedle Port, Tanaris"}]},
+    "Filet of Redgill":{"kind":"Vendor","note":"Recipe: Filet of Redgill.","people":[{"name":"Kelsey Yance","location":"Booty Bay, Stranglethorn Vale"}]},
+    "Nightfin Soup":{"kind":"Vendor","note":"Recipe: Nightfin Soup.","people":[{"name":"Gikkix","location":"Steamwheedle Port, Tanaris"}]},
+    "Slitherskin Mackerel":{"kind":"Vendor","note":"Recipe: Slitherskin Mackerel. A verified vendor is listed here; other vendors may also sell it.","people":[{"name":"Kriggon Talsone","location":"Westfall","faction":"Alliance"}]}
+  }
+}

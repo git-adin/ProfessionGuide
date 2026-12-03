@@ -33,6 +33,7 @@ EXPECTED = {'Character.lua',
 EXPECTED.add('Trainers.lua')
 EXPECTED.add('Gathering.lua')
 EXPECTED.add('Specializations.lua')
+EXPECTED.update({'RecipeSourcesData.lua', 'RecipeSources.lua', 'FOREVERDB_LICENSE.txt'})
 
 sys.path.insert(0, str(ROOT / "tools"))
 from package import build

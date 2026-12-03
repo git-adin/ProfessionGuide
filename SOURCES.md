@@ -1,5 +1,38 @@
 # Source provenance
 
+## Recipe acquisition catalog (2026-12-02)
+
+`RecipeSourcesData.lua` contains a static subset of acquisition facts for the
+eight crafting guides' recipes and alternates. Reviewed vendor/quest overrides
+are in `tools/recipe_sources.json`; regenerate with `tools/build_recipe_sources.py`.
+Vendor, quest, binding and prerequisite facts were checked against the current
+Forever Alchemy, Blacksmithing, Enchanting, Engineering, Leatherworking, Tailoring,
+First Aid and Cooking guides linked below. These checks update acquisition
+information only; they do not claim a new verification date for route quantities.
+
+Data from ForeverDB.net (https://foreverdb.net), build 1.60.1.71139. Its installed
+`Recipes.lua` provides trainer/automatic/recipe-item classifications, including
+observed Forever trainer records that supersede Classic recipe-item assumptions.
+`NPCs.lua` supplies faction and map coordinate facts; pins are included only for
+NPC locations marked seen in Forever. These static facts do not require ForeverDB
+or any other addon at runtime. See [the ForeverDB license](FOREVERDB_LICENSE.txt) for its attribution terms.
+Map points are approximate; unverified locations remain text only.
+
+Blue Suede pattern drops were also checked against Wowhead's Forever records:
+- https://www.wowhead.com/forever/item=252859/pattern-blue-suede-shoes
+- https://www.wowhead.com/forever/item=252888/pattern-blue-suede-bracers
+- https://www.wowhead.com/forever/item=252890/pattern-blue-suede-hat
+
+Drop records for leatherworking alternatives in the refreshed routes:
+- https://www.wowhead.com/forever/item=252865/pattern-tooled-leather-boots
+- https://www.wowhead.com/forever/item=252885/pattern-tooled-leather-bracers
+- https://www.wowhead.com/forever/item=252881/pattern-blue-suede-shoulders
+- https://www.wowhead.com/forever/item=15744/pattern-wicked-leather-headband
+- https://www.wowhead.com/forever/item=15768/pattern-wicked-leather-belt
+
+Trainer observation cross-check: https://foreverdb.net/profession/enchanting
+Recipe pages are data references; no full guide prose or maps are bundled.
+
 Snapshot date: **2026-11-30**. Recipe names, skill ranges, estimated craft counts,
 ingredient quantities and location facts were checked against the pages below.
 Guide prose and maps are not bundled. UI instructions are original summaries.

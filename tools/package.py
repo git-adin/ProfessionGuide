@@ -14,7 +14,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ADDON_NAME = "ProfessionGuide"
 SOURCE_DIR = "."
 # Archive paths mapped to paths relative to the checkout.
-EXTRAS = {'README.md': 'README.md', 'SOURCES.md': 'SOURCES.md', 'LICENSE': 'LICENSE'}
+EXTRAS = {'README.md': 'README.md', 'SOURCES.md': 'SOURCES.md', 'LICENSE': 'LICENSE', 'FOREVERDB_LICENSE.txt': 'FOREVERDB_LICENSE.txt'}
 
 
 def relative_path(value):
