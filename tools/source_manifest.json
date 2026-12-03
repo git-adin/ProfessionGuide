@@ -55,9 +55,9 @@
   },
   "herbalism": {
     "url": "https://www.wow-professions.com/forever/herbalism-leveling-guide",
-    "checked": "2026-12-01",
-    "sha256": "a7e5d3e88440b5f1343ca61902a37765d43692773312531589e56ee960cba2e0",
-    "contentChanged": false
+    "checked": "2026-12-03",
+    "sha256": "6b53a36c277cf84f45809ab62b0f89cf2b67871ed8b5ad767da80a8de9b49e90",
+    "contentChanged": true
   },
   "skinning": {
     "url": "https://www.wow-professions.com/forever/skinning-leveling-guide",
@@ -112,5 +112,11 @@
     "checked": "2026-12-01",
     "sha256": "0d7c7e1f6d31842d795be02c38f57b47fa2c7e8472f114a4923bafa11b22e381",
     "contentChanged": false
+  },
+  "herbalism-trainers": {
+    "url": "https://www.wow-professions.com/forever/herbalism-trainers",
+    "checked": "2026-12-03",
+    "sha256": "60079fb69d34e43d2ef4505fc0a511436afb8e6ad7066fbd578d4f896a4a4bf8",
+    "contentChanged": true
   }
 }

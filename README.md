@@ -1,4 +1,4 @@
-# ProfessionGuide 0.8.0
+# ProfessionGuide 0.8.1
 
 Every crafting step now has a **Recipe source** card, available before planning a
 target. It identifies trainer, starting, vendor, quest and drop recipes across all

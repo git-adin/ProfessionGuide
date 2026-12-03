@@ -50,6 +50,7 @@ addon exposes this limitation and does not silently fill missing routes.
 - https://www.wow-professions.com/forever/cooking-leveling-guide
 - https://www.wow-professions.com/forever/mining-leveling-guide
 - https://www.wow-professions.com/forever/herbalism-leveling-guide
+- https://www.wow-professions.com/forever/herbalism-trainers
 - https://www.wow-professions.com/forever/skinning-leveling-guide
 - https://www.wow-professions.com/forever/fishing-leveling-guide
 - https://www.wow-professions.com/forever/lockpicking-leveling-guide
@@ -234,3 +235,10 @@ estimates continue to use the standard skill-up rates.
 Highperch in western Thousand Needles is an alternate Skinning route at 150.
 Qia sells the optional Mooncloth pattern and the Runecloth Gloves pattern.
 The Barbaric Shoulders step now reminds players to obtain any missing Cured Heavy Hide.
+
+## December 3 Herbalism trainer review
+
+The Herbalism guide and trainer directory distinguish Junior trainers (through
+75) from full trainers (through 300). Capital-city contacts for both factions
+use the directory’s map locations. Reyna Stonebranch retains the prior
+ForeverDB coordinate.
