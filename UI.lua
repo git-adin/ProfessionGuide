@@ -425,6 +425,61 @@ function ns.RenderGathering(slug,skill,y)
     return y
 end
 
+function ns.RenderRecipeSource(slug,recipe,index,y,multiple)
+    ns.recipeSourceCards=ns.recipeSourceCards or {}
+    local card=ns.recipeSourceCards[index]
+    if not card then
+        card=panel(ns.bodyFrame,0,y,546,80)
+        card.heading=text(card,"GameFontNormal",510)
+        card.note=text(card,"GameFontHighlight",510)
+        card.people={}
+        card.directory=button(card,"Trainer directory",180,12,0,function()
+            ns.showNotes=true; ns.openSpecialization=nil; ns.Render(); ns.scroll:SetVerticalScroll(0)
+        end)
+        card.item=CreateFrame("Frame",nil,card); card.item:SetSize(180,22); card.item:EnableMouse(true)
+        card.item.label=text(card.item,"GameFontHighlightSmall",180)
+        card.item.label:SetPoint("TOPLEFT",0,-4); card.item.label:SetText("|cff66ccffRecipe item (hover)|r")
+        card.item:SetScript("OnEnter",function(self)
+            if self.itemID and GameTooltip then
+                GameTooltip:SetOwner(self,"ANCHOR_LEFT"); GameTooltip:SetHyperlink("item:"..self.itemID); GameTooltip:Show()
+            end
+        end)
+        card.item:SetScript("OnLeave",function() if GameTooltip then GameTooltip:Hide() end end)
+        ns.recipeSourceCards[index]=card
+    end
+    for _,person in ipairs(card.people) do person:Hide(); person.location:Hide() end
+    card.directory:Hide(); card.item:Hide()
+    local source=ns.RecipeSource(slug,recipe)
+    local cy=place(card.heading,"Recipe source  "..MUTED..source.kind.."|r"..(multiple and " - "..recipe.name or ""),12,10)+8
+    cy=place(card.note,source.note,12,cy)+8
+    for i,entry in ipairs(source.contacts) do
+        local person=card.people[i]
+        if not person then
+            person=button(card,"",510,12,cy,function(self)
+                local _,message=ns.PinTrainer(self.entry); ns.status=message; ns.statusText:SetText(message)
+            end)
+            person.location=text(card,"GameFontHighlightSmall",510)
+            card.people[i]=person
+        end
+        person.entry=entry
+        person:ClearAllPoints(); person:SetPoint("TOPLEFT",12,-cy)
+        local canPin=entry.map and entry.x and entry.y
+        person.caption:SetText((canPin and "|cff66ccff" or MUTED)..entry.name..(canPin and "  - Map pin" or "").."|r")
+        person:SetEnabled(canPin and true or false); person:Show()
+        cy=cy+26
+        local location=entry.location..(canPin and (" ("..entry.x..", "..entry.y..")") or " - pin unavailable")
+        cy=place(person.location,MUTED..location.."|r",16,cy)+10; person.location:Show()
+    end
+    if source.kind=="Trainer" then
+        card.directory:ClearAllPoints(); card.directory:SetPoint("TOPLEFT",12,-cy); card.directory:Show(); cy=cy+30
+    elseif source.itemID then
+        card.item.itemID=source.itemID
+        card.item:ClearAllPoints(); card.item:SetPoint("TOPLEFT",12,-cy); card.item:Show(); cy=cy+30
+    end
+    card:SetHeight(cy+4); card:ClearAllPoints(); card:SetPoint("TOPLEFT",0,-y); card:Show()
+    return y+cy+16
+end
+
 function ns.RenderRecipe(slug,skill)
     local step=ns.selectedStep
     local label=step and (math.max(skill.rank,step.from).."-"..step.to) or "Route complete"
@@ -463,6 +518,7 @@ function ns.RenderRecipe(slug,skill)
     ns.recipeIcon:SetTexture(icon); ns.recipeIcon:Show()
     y=math.max(y+46,place(ns.recipeText,table.concat(title,"\n"),56,y))+12
     y=place(ns.detailText,table.concat(details,"\n"),0,y)+12
+    for i,cost in ipairs(costs) do y=ns.RenderRecipeSource(slug,cost.recipe,i,y,#costs>1) end
     for i,cost in ipairs(costs) do y=ns.RenderCostCard(cost.recipe,cost.crafts,i,y,#costs>1) end
     local warnings={}
     if ns.plan then for _,w in ipairs(ns.plan.warnings) do warnings[#warnings+1]=w end end
@@ -783,6 +839,7 @@ function ns.Render(resetInput)
     for _,v in ipairs(ns.tableHead) do v.label:Hide() end
     for _,v in ipairs(ns.materialRows) do v:Hide() end
     for _,card in ipairs(ns.costCards) do card:Hide() end
+    for _,card in ipairs(ns.recipeSourceCards or {}) do card:Hide() end
     for _,card in ipairs(ns.gatheringCards or {}) do card:Hide() end
     ns.HideSpecializationDetails()
     ns.notesText:Hide()

@@ -1,4 +1,13 @@
-# ProfessionGuide 0.7.4
+# ProfessionGuide 0.8.0
+
+Every crafting step now has a **Recipe source** card, available before planning a
+target. It identifies trainer, starting, vendor, quest and drop recipes across all
+eight crafting professions, including alternate recipes. Vendor and quest contacts
+are filtered by faction. Click a blue contact name for a native map pin, or
+**Trainer directory** for the profession's training contacts. Recipe item labels
+show the client item tooltip on hover. Unknown locations stay explicitly unpinned.
+The catalog covers the recipes used by this addon's routes, not every recipe in
+the game. No database addon is required. Reading sources never exports goals.
 
 An independent WoW Forever addon (Interface 16001) with character-aware profession
 routes and optional, explicit exports to ItemFarmingTool. No addon dependency,
@@ -104,6 +113,7 @@ Back to training to return. Reference quantities do not credit completed quests
 or owned materials and are not added to your leveling shopping list or exports.
 Armorsmith crafting totals include Horde extras only for Horde characters; the
 self-crafting recipe chain is optional if you obtain the finished armor elsewhere.
+
 
 ## Craft cost estimates
 

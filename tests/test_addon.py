@@ -6,7 +6,7 @@ sys.path.insert(0,str(ROOT.parent/'.tools'))
 sys.path.insert(0,str(ROOT/'.tools'))
 from lupa.lua51 import LuaRuntime
 
-FILES=['Data.lua','Routes.lua','Character.lua','Icons.lua','Choices.lua','Gathering.lua','Planner.lua','Favorites.lua','Pricing.lua','Trainers.lua','Specializations.lua','Integration.lua','UI.lua','Minimap.lua','ProfessionButton.lua','Core.lua']
+FILES=['Data.lua','Routes.lua','Character.lua','Icons.lua','Choices.lua','Gathering.lua','Planner.lua','Favorites.lua','Pricing.lua','Trainers.lua','Specializations.lua','RecipeSourcesData.lua','RecipeSources.lua','Integration.lua','UI.lua','Minimap.lua','ProfessionButton.lua','Core.lua']
 
 class AddonTests(unittest.TestCase):
     def setUp(self):
@@ -548,6 +548,109 @@ class AddonTests(unittest.TestCase):
             local _,_,again=ns.SpecializationDetail('blacksmithing','armorsmith','Horde')
             assert(count(again,'Steel Bar')==120)
             assert(ns.Specializations.goblin.turnins[1][2]==20)''')
+
+    def test_recipe_sources_cover_all_crafting_routes_and_alternates(self):
+        self.check('''local count=0
+            local function walk(slug,t)
+                if t.materials and t.spell then
+                    local s=ns.RecipeSource(slug,t)
+                    assert(s.name==t.name and s.kind~='Unknown' and s.kind~='Recipe item',t.name)
+                    assert(#s.note>0)
+                end
+                for _,v in pairs(t) do if type(v)=='table' then walk(slug,v) end end
+            end
+            for slug,catalog in pairs(ns.RecipeSources) do
+                count=count+1; walk(slug,ns.Guides[slug]); walk(slug,ns.Alternates[slug] or {})
+                for _,faction in ipairs({'Alliance','Horde','Unknown'}) do
+                    ns.player.faction=faction
+                    for spell,s in pairs(catalog) do
+                        for _,p in ipairs(ns.RecipeSource(slug,{spell=spell,name=s.name}).contacts) do
+                            assert(not p.faction or p.faction==faction)
+                            if p.map then assert(p.x>=0 and p.x<=100 and p.y>=0 and p.y<=100) end
+                        end
+                    end
+                end
+            end
+            assert(count==8)
+            assert(ns.RecipeSource('alchemy',{name='Unknown',spell=-1}).kind=='Unknown')''')
+
+    def test_recipe_vendor_source_without_target_and_switch_to_drop(self):
+        self.check('''skills={{skillID=165,name='Leatherworking',rank=235,maxRank=300}}
+            UnitFactionGroup=function() return 'Horde' end
+            ns.Refresh(); ns.Command('show'); ns.Render()
+            assert(ns.plan==nil)
+            local card=ns.recipeSourceCards[1]
+            assert(card:IsShown() and card.heading:GetText():find('Vendor'))
+            assert(card.people[1].entry.name=='Werg Thickblade')
+            assert(card.note:GetText():find('Binds when picked up'))
+            local _,message=ns.PinTrainer(card.people[1].entry); assert(type(message)=='string')
+            assert(ns.SetChoice('leatherworking','shoes','shoes')); ns.Render()
+            assert(card.heading:GetText():find('Drop'))
+            assert(card.note:GetText():find('Dark Iron Taskmaster'))
+            assert(not card.people[1]:IsShown())
+            assert(ns.plan==nil and ns.db.targets.leatherworking==nil)
+            assert(card.item.itemID==252859)
+            card.item:GetScript('OnEnter')(card.item); card.item:GetScript('OnLeave')()
+            ns.showNotes=true; ns.Render(); assert(not card:IsShown())
+            ns.showNotes=false; skills={{skillID=186,name='Mining',rank=208,maxRank=300}}
+            ns.Refresh(); ns.Render(); assert(not card:IsShown())''')
+
+    def test_recipe_quest_sources_filter_horde_prerequisites(self):
+        self.check('''local recipe={name='Runecloth Cuffs',spell=1257487}
+            ns.player.faction='Horde'
+            local h=ns.RecipeSource('tailoring',recipe)
+            assert(h.note:find('Final Death') and h.note:find('6 Bolt'))
+            assert(#h.contacts==2)
+            ns.player.faction='Alliance'
+            local a=ns.RecipeSource('tailoring',recipe)
+            assert(a.kind=='Vendor' and not a.note:find('Final Death') and #a.contacts==1)
+            assert(ns.RecipeSources.tailoring[recipe.spell].kind=='Vendor / Quest')
+            local q=ns.RecipeSource('blacksmithing',{spell=16649,name='Imperial Plate Bracers'})
+            assert(q.kind=='Quest' and q.note:find('A Blue Light Bargain') and q.note:find('20 Thorium'))
+            -- Observed Forever trainers supersede the old formula item assumption.
+            assert(ns.RecipeSource('enchanting',{spell=7771,name='Enchant Cloak - Minor Protection'}).kind=='Trainer')''')
+
+    def test_recipe_source_directory_does_not_create_plan_or_goals(self):
+        self.check('''ns.Command('show'); ns.Render()
+            local card=ns.recipeSourceCards[1]
+            ns.RenderRecipeSource('alchemy',{spell=2331,name='Minor Mana Potion'},1,0,false)
+            assert(card.directory:IsShown())
+            card.directory:GetScript('OnClick')(card.directory)
+            assert(ns.showNotes and ns.plan==nil and not card:IsShown())
+            assert(ns.db.targets.alchemy==nil)''')
+
+    def test_recipe_source_cards_render_every_recipe_for_both_factions(self):
+        self.check('''ns.Command('show')
+            local before=ns.plan
+            for _,faction in ipairs({'Alliance','Horde'}) do
+                ns.player.faction=faction
+                for slug,catalog in pairs(ns.RecipeSources) do
+                    for spell,s in pairs(catalog) do
+                        local bottom=ns.RenderRecipeSource(slug,{spell=spell,name=s.name},1,100,false)
+                        local card=ns.recipeSourceCards[1]
+                        assert(card:IsShown() and bottom>100+card:GetHeight())
+                        for i,p in ipairs(ns.RecipeSource(slug,{spell=spell,name=s.name}).contacts) do
+                            assert(card.people[i].entry.name==p.name)
+                        end
+                    end
+                end
+            end
+            assert(ns.plan==before)''')
+
+    def test_vendor_pin_only_on_explicit_click_and_rebinds_on_faction_change(self):
+        self.check('''ns.Command('show'); local called
+            ns.PinTrainer=function(p) called=p.name; return true,'Pinned '..p.name end
+            ns.player.faction='Horde'
+            local recipe={spell=19049,name='Wicked Leather Gauntlets'}
+            ns.RenderRecipeSource('leatherworking',recipe,1,0,false)
+            local row=ns.recipeSourceCards[1].people[1]
+            assert(called==nil and row.entry.name=='Werg Thickblade')
+            row:GetScript('OnClick')(row); assert(called=='Werg Thickblade')
+            ns.player.faction='Alliance'
+            ns.RenderRecipeSource('leatherworking',recipe,1,0,false)
+            assert(row.entry.name=='Leonard Porter')
+            row:GetScript('OnClick')(row); assert(called=='Leonard Porter')
+            assert(ns.statusText:GetText()=='Pinned Leonard Porter')''')
 
     def test_no_target_no_plan_or_export(self):
         self.check('''assert(ns.plan==nil and next(ns.db.targets)==nil)
