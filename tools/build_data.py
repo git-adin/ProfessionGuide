@@ -12,7 +12,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--cache-dir',type=Path,default=ROOT/'tools/.source-cache')
-parser.add_argument('--source-date',default='2026-11-30')
+parser.add_argument('--source-date',default='2026-12-04')
 args=parser.parse_args()
 SLUGS = ['alchemy','blacksmithing','enchanting','engineering','leatherworking','tailoring','first-aid','cooking']
 items, spells, recipe_icons = {}, {}, {}
@@ -181,7 +181,7 @@ reviewed_notes={
     ('engineering',260):'Buy Schematic: Thorium Widget from Sovik (Orgrimmar) or Gearcutter Cogspinner (Ironforge).',
     ('engineering',286):'Buy the bind-on-pickup Thorium Tube schematic from Xizzer Fizzbolt in Everlook or Kor\'gar in Riverglades on this character.',
     ('tailoring',200):'These shoulders require an Artisan trainer; the Expert trainers do not teach them.',
-    ('leatherworking',150):'Keep enough Cured Heavy Hide for Barbaric Shoulders and Guardian Gloves. Make or buy any you still need if you skipped curing at skill 130–143.',
+    ('leatherworking',150):'Keep enough Cured Heavy Hide for Barbaric Shoulders and Guardian Gloves. Make or buy any you still need if you skipped curing at skill 130-143.',
     ('tailoring',240):'Buy the Runecloth Gloves pattern from Qia in Everlook. She also sells the optional Mooncloth pattern, learnable at 230. Craft Mooncloth at a Moonwell on a four-day cooldown.',
     ('tailoring',250):'Runecloth Cuffs pattern: Pexmit, Mount Hyjal (bind on pickup). Optional Horde quest source: Threading a Solution from Kal\'tinzan, Elderwild, Mount Hyjal; level 54 and 6 Bolt of Runecloth. Quest skill requirement is unverified.',
     ('tailoring',280):'Requires the world-drop Runecloth Shoulders pattern. Check availability before buying. Wizardweave Turban is an alternate; Loom recipes require another tailor\'s Loom and Cenarion Circle reputation (see source).',

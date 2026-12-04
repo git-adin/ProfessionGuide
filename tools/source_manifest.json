@@ -1,14 +1,14 @@
 {
   "alchemy": {
     "url": "https://www.wow-professions.com/forever/alchemy-leveling-guide",
-    "checked": "2026-12-01",
-    "sha256": "1163f75d8e2ed622d80f9f96c6ce474a147d19d7a44eb6171d8002986da28703",
+    "checked": "2026-12-04",
+    "sha256": "5a358500fac7800adf49a622b2b3e2d937398755cbab96b89a8c17fc1bec0d42",
     "contentChanged": true
   },
   "blacksmithing": {
     "url": "https://www.wow-professions.com/forever/blacksmithing-leveling-guide",
-    "checked": "2026-12-01",
-    "sha256": "1f2783dad45d4205682ca73a4d2bce4d57e10df919fd149b57e39ac7f518f1aa",
+    "checked": "2026-12-04",
+    "sha256": "dd8b997b127c91af51e424feb8f1bf9085939afa7da6e1ede8f6af40989faa52",
     "contentChanged": true
   },
   "enchanting": {
@@ -19,8 +19,8 @@
   },
   "engineering": {
     "url": "https://www.wow-professions.com/forever/engineering-leveling-guide",
-    "checked": "2026-12-01",
-    "sha256": "d86c652a9333f5d7c2a3b1a4c72490697afe2ad0ffc0bf39e4d0916704e9d52a",
+    "checked": "2026-12-04",
+    "sha256": "7e041e9692f9719fdb6ddc64e794f2d3d4c540d1e69172b66da1fd610449fc33",
     "contentChanged": true
   },
   "leatherworking": {
@@ -55,8 +55,8 @@
   },
   "herbalism": {
     "url": "https://www.wow-professions.com/forever/herbalism-leveling-guide",
-    "checked": "2026-12-03",
-    "sha256": "6b53a36c277cf84f45809ab62b0f89cf2b67871ed8b5ad767da80a8de9b49e90",
+    "checked": "2026-12-04",
+    "sha256": "80919746d92f4fab74e0340dc83c5d250f3ebf6c8d4e853fe1077045ffe16770",
     "contentChanged": true
   },
   "skinning": {

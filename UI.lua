@@ -669,6 +669,77 @@ function ns.RenderSpecializationDetail(slug,skill,id)
     return place(u.footer,MUTED.."Source: "..spec.source.."|r",0,y)+20
 end
 
+function ns.RenderTrainingQuest(slug,skill,y)
+    local quest=ns.TrainingQuestFor(slug,skill,ns.showTrainingHelp)
+    if not quest then return y end
+    local card=ns.trainingQuestCard
+    if not card then
+        card=panel(ns.bodyFrame,0,0,546,100)
+        card.title=text(card,"GameFontNormalLarge",518)
+        card.requirements=text(card,"GameFontHighlightSmall",518)
+        card.objective=text(card,"GameFontHighlight",518)
+        card.head=CreateFrame("Frame",nil,card); card.head:SetSize(518,18)
+        for _,col in ipairs({{"name","Bring these supplies",0,292},{"have","In bags",302,60},
+            {"need","Required",374,60},{"missing","To get",446,60}}) do
+            local label=text(card.head,"GameFontHighlightSmall",col[4],col[1]=="name" and "LEFT" or "RIGHT")
+            label:SetPoint("TOPLEFT",col[3],0); label:SetText(MUTED..col[2].."|r")
+        end
+        card.notes=text(card,"GameFontHighlightSmall",518)
+        card.rows={}
+        card.pin=button(card,"Map pin: quest giver",518,14,0,function(self)
+            local _,message=ns.PinTrainer(self.entry); ns.status=message; ns.statusText:SetText(message)
+        end)
+        ns.trainingQuestCard=card
+    end
+    for _,row in ipairs(card.rows) do row:Hide() end
+    card.head:Hide(); card.pin:Hide()
+    local cy=place(card.title,"Rank unlock quest: "..quest.name,14,12)+8
+    cy=place(card.requirements,MUTED.."Requires skill "..quest.skill.." and character level "..quest.level..".|r",14,cy)+10
+    cy=place(card.objective,quest.objective,14,cy)+12
+    if #quest.items>0 then
+        card.head:ClearAllPoints(); card.head:SetPoint("TOPLEFT",14,-cy); card.head:Show(); cy=cy+26
+        for i,item in ipairs(quest.items) do
+            local row=card.rows[i]
+            if not row then
+                row=CreateFrame("Frame",nil,card); row:SetWidth(518); row:EnableMouse(true)
+                row.name=text(row,"GameFontHighlight",292)
+                row.name:SetPoint("TOPLEFT",0,0)
+                row.have=text(row,"GameFontHighlight",60,"RIGHT"); row.have:SetPoint("TOPLEFT",302,0)
+                row.need=text(row,"GameFontHighlight",60,"RIGHT"); row.need:SetPoint("TOPLEFT",374,0)
+                row.missing=text(row,"GameFontNormal",60,"RIGHT"); row.missing:SetPoint("TOPLEFT",446,0)
+                row.hint=text(row,"GameFontHighlightSmall",518)
+                row:SetScript("OnEnter",function(self)
+                    if GameTooltip then GameTooltip:SetOwner(self,"ANCHOR_LEFT"); GameTooltip:SetHyperlink("item:"..self.itemID); GameTooltip:Show() end
+                end)
+                row:SetScript("OnLeave",function() if GameTooltip then GameTooltip:Hide() end end)
+                card.rows[i]=row
+            end
+            row.itemID=item.id
+            local icon=ns.ItemIcon(item.id)
+            row.name:SetText((icon and ns.IconTag(icon,18) or "")..item.name)
+            local have,missing=ns.TrainingQuestCount(item)
+            row.have:SetText(tostring(have)); row.need:SetText(tostring(item.quantity)); row.missing:SetText(tostring(missing))
+            row.missing:SetTextColor(unpack(missing==0 and {0.58,0.77,0.62} or {0.86,0.74,0.46}))
+            local height=math.max(22,row.name:GetStringHeight()+4)
+            row.hint:Hide()
+            if item.hint then height=place(row.hint,MUTED..item.hint.."|r",0,height)+6; row.hint:Show() end
+            row:ClearAllPoints(); row:SetPoint("TOPLEFT",14,-cy); row:SetHeight(height); row:Show(); cy=cy+height+6
+        end
+    end
+    local notes={quest.notes}
+    if quest[ns.player.faction] then notes[#notes+1]=quest[ns.player.faction] end
+    notes[#notes+1]=quest.planning
+    notes[#notes+1]="Counts show bags only; quest completion is not tracked here."
+    cy=place(card.notes,MUTED..table.concat(notes,"\n").."|r",14,cy+4)+10
+    local contact=ns.TrainingQuestContact(slug)
+    if contact and contact.map and contact.x and contact.y then
+        card.pin.entry=contact; card.pin:SetText("Map pin: "..contact.name)
+        card.pin:ClearAllPoints(); card.pin:SetPoint("TOPLEFT",14,-cy); card.pin:Show(); cy=cy+34
+    end
+    card:ClearAllPoints(); card:SetPoint("TOPLEFT",0,-y); card:SetHeight(cy+4); card:Show()
+    return y+cy+20
+end
+
 function ns.RenderTrainingNotes(slug,skill)
     local selection=ns.openSpecialization
     if selection and selection.slug==slug and ns.SpecializationDetail(slug,selection.id,ns.player.faction) then
@@ -700,6 +771,10 @@ function ns.RenderTrainingNotes(slug,skill)
         detail=(#needs==0 and (GREEN.."Ready to train|r") or ("Need "..table.concat(needs," and ")))..
             "\nRequires skill "..nextRank.skill.." and character level "..nextRank.level.."."
         if nextRank.name=="Journeyman" then detail=detail.." Visit a full trainer in a friendly capital." end
+        if nextRank.name=="Artisan" and ns.TrainingQuests[slug] then
+            detail=(#needs==0 and (GREEN.."Eligible for the rank quest|r") or ("Need "..table.concat(needs," and ")))..
+                "\nRequires skill "..nextRank.skill.." and character level "..nextRank.level..". Complete the quest below to unlock Artisan."
+        end
     elseif slug=="lockpicking" then
         title="Training follows your level"
         detail="Your skill cap is "..math.min(300,ns.player.level*5)..". Practice on suitable locks to improve."
@@ -713,6 +788,7 @@ function ns.RenderTrainingNotes(slug,skill)
     local height=detailY+card.detail:GetStringHeight()+14
     card:ClearAllPoints(); card:SetPoint("TOPLEFT",0,-y); card:SetHeight(height); card:Show()
     y=y+height+16
+    y=ns.RenderTrainingQuest(slug,skill,y)
     local specialization=ns.SpecializationNotes[slug]
     if specialization then
         if not ns.trainingSpecialization then
@@ -753,6 +829,41 @@ function ns.RenderTrainingNotes(slug,skill)
     local directory=GOLD.."Trainer directory|r\n"..MUTED.."Click a blue name for a map pin. Neutral contacts included.|r"
     if factionLabel=="Faction not detected" then directory=directory.."\nOnly neutral contacts shown until your faction is known." end
     y=place(ns.trainingDirectory,directory,0,y)+12
+    ns.earlyTrainingRows=ns.earlyTrainingRows or {}
+    local early=ns.EarlyTrainersFor(slug,skill)
+    if #early>0 then
+        ns.earlyTrainingTitle=ns.earlyTrainingTitle or text(ns.bodyFrame,"GameFontNormal",546)
+        ns.earlyTrainingTitle:Show()
+        y=place(ns.earlyTrainingTitle,GOLD.."Current trainers|r\n"..MUTED..
+            "Learn early recipes and profession ranks here. Books and advanced training are below.|r",0,y)+10
+        for i,entry in ipairs(early) do
+            local row=ns.earlyTrainingRows[i]
+            if not row then
+                row=CreateFrame("Button",nil,ns.bodyFrame,"BackdropTemplate")
+                row:SetWidth(546); row:SetBackdrop({bgFile="Interface\\Buttons\\WHITE8X8"})
+                row:SetBackdropColor(0.10,0.12,0.15,1)
+                row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight")
+                row.label=text(row,"GameFontHighlight",522); row.label:SetPoint("TOPLEFT",12,-10)
+                row:SetScript("OnClick",function(self)
+                    local _,message=ns.PinTrainer(self.entry)
+                    ns.status=message; ns.statusText:SetText(message)
+                end)
+                ns.earlyTrainingRows[i]=row
+            end
+            row.entry=entry
+            local pin=entry.map and entry.x and entry.y
+            row:SetEnabled(not not pin)
+            local name=pin and ("|cff66c7ff["..entry.name.."]|r") or entry.name
+            row.label:SetText(name.."  "..GOLD..entry.role.."|r\n"..MUTED..entry.location..
+                (pin and (" ("..entry.x..", "..entry.y..")") or " - pin unavailable").."|r")
+            height=row.label:GetStringHeight()+20
+            row:ClearAllPoints(); row:SetPoint("TOPLEFT",0,-y); row:SetHeight(height); row:Show()
+            y=y+height+8
+        end
+        ns.advancedTrainingTitle=ns.advancedTrainingTitle or text(ns.bodyFrame,"GameFontNormal",546)
+        ns.advancedTrainingTitle:Show()
+        y=place(ns.advancedTrainingTitle,"Advanced trainers, books & quests",0,y+8)+12
+    end
     ns.trainingRows=ns.trainingRows or {}
     local trainers=ns.TrainersFor(slug)
     for i,entry in ipairs(trainers) do
@@ -840,6 +951,10 @@ function ns.Render(resetInput)
     for _,v in ipairs(ns.materialRows) do v:Hide() end
     for _,card in ipairs(ns.costCards) do card:Hide() end
     for _,card in ipairs(ns.recipeSourceCards or {}) do card:Hide() end
+    for _,row in ipairs(ns.earlyTrainingRows or {}) do row:Hide() end
+    if ns.earlyTrainingTitle then ns.earlyTrainingTitle:Hide() end
+    if ns.advancedTrainingTitle then ns.advancedTrainingTitle:Hide() end
+    if ns.trainingQuestCard then ns.trainingQuestCard:Hide() end
     for _,card in ipairs(ns.gatheringCards or {}) do card:Hide() end
     ns.HideSpecializationDetails()
     ns.notesText:Hide()

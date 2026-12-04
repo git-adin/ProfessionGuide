@@ -70,9 +70,14 @@ ns.Trainers={
         t("Full trainer","Firodren Mooncaller","Darnassus","Alliance",1457,47.9,68.6),
         t("Full trainer","Jandi","The Drag, Orgrimmar","Horde",1454,55.5,39.7),
         t("Full trainer","Komin Winterhoof","Thunder Bluff","Horde",1456,50,40.1),
-        t("Full trainer","Martha Alliestar","The Apothecarium, Undercity","Horde",1458,54.1,49.7)},
+        t("Full trainer","Martha Alliestar","The Apothecarium, Undercity","Horde",1458,54.1,49.7),
+        t("Full trainer","Kali Healtouch","Thelsamar, Loch Modan","Alliance",1432,36.5,48.3),
+        t("Full trainer","Aranae Venomblood","Tarren Mill, Hillsbrad Foothills","Horde",1424,61.7,19.6),
+        t("Full trainer","Flora Silverwind","Booty Bay, Stranglethorn Vale",nil,1434,27.7,77.8),
+        t("Full trainer","Angrun","Grom'gol Base Camp, Stranglethorn Vale","Horde",1434,32.2,27.5)},
 }
 ns.TrainingTips={
+    alchemy={common="Transmute: Iron to Gold and Transmute: Mithril to Truesilver each have a separate one-hour cooldown. Both require a Philosopher's Stone."},
     engineering={common="Keep a Blacksmith Hammer for crafting."},
     tailoring={common="Artisan recipes begin at skill 200. Check rare pattern availability before buying materials for the route past 280."},
     ["first-aid"]={common="Buy the Heavy Silk and Mageweave manuals too. Triage requires skill 225 and level 35 despite the quest's level 45 label.",Horde="The Major Healing Potion manual is also a reward from A Rest Without Pain after Herbs for the Bruised and Weary."},

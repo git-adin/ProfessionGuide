@@ -1,5 +1,29 @@
 # Source provenance
 
+Rank quest requirements checked 2026-12-03 against the Forever Cooking, First Aid
+and Fishing guides. `TrainingQuests.lua` contains original summaries of Clamlette
+Surprise (12 Giant Egg, 10 Zesty Clam Meat, 20 Alterac Swiss), Triage (save 15
+patients with provided bandages), and Nat Pagle, Angler Extreme (one quest fish
+from each of four zones). All three require skill 225 and character level 35.
+Quest items are compared against carried bag contents, not quest-log completion.
+References:
+- https://www.wow-professions.com/forever/cooking-leveling-guide
+- https://www.wow-professions.com/forever/first-aid-leveling-guide
+- https://www.wow-professions.com/forever/fishing-leveling-guide
+
+Early training directory, 2026-12-03: `EarlyTrainers.lua` adds capital-city
+Apprentice and Journeyman trainer facts from the eight Forever crafting guides
+linked below. First Aid and Cooking use the same early trainers for both ranks.
+Locations and factions are cross-checked with the installed ForeverDB NPC snapshot
+(build 1.60.1.71139); only locations marked seen in Forever receive map pins.
+Data from ForeverDB.net (https://foreverdb.net). This is a capital-city directory,
+not a claim to list every trainer or every recipe taught by each NPC.
+
+Player correction, 2026-12-03: Recipe: Brilliant Smallfish is sold in Undercity
+by Lizbeth Cromwell, not Ronald Burch. The reviewed acquisition override retains
+this in-game observation even if the upstream vendor table still groups them.
+Other recipes sold by Ronald Burch are unchanged.
+
 ## Recipe acquisition catalog (2026-12-02)
 
 `RecipeSourcesData.lua` contains a static subset of acquisition facts for the
@@ -29,6 +53,11 @@ Drop records for leatherworking alternatives in the refreshed routes:
 - https://www.wowhead.com/forever/item=252881/pattern-blue-suede-shoulders
 - https://www.wowhead.com/forever/item=15744/pattern-wicked-leather-headband
 - https://www.wowhead.com/forever/item=15768/pattern-wicked-leather-belt
+
+Trainer observation cross-check: https://foreverdb.net/profession/enchanting
+Recipe pages are data references; no full guide prose or maps are bundled.
+
+Snapshot date: **2026-11-30**. Recipe names, skill ranges, estimated craft counts,
 
 Trainer observation cross-check: https://foreverdb.net/profession/enchanting
 Recipe pages are data references; no full guide prose or maps are bundled.
@@ -242,3 +271,13 @@ The Herbalism guide and trainer directory distinguish Junior trainers (through
 75) from full trainers (through 300). Capital-city contacts for both factions
 use the directory’s map locations. Reyna Stonebranch retains the prior
 ForeverDB coordinate.
+
+## December 4 route and trainer review
+
+Engineering uses 27 Coarse Blasting Powder through 93, nine Coarse Dynamite
+through 97, and eight Silver Contact through 105. The goggles alternative
+makes three Silver Contact before switching at 100. Blacksmithing has two
+Thorium finishing alternatives for 255–270 without Imperial Plate quests.
+The two early Alchemy transmutes have independent one-hour cooldowns.
+Additional Herbalism trainer pins follow the Forever trainer directory.
+The recipe acquisition catalog was refreshed against ForeverDB 0.84.0.

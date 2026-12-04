@@ -65,7 +65,7 @@ def build(database,extra_roots=()):
         if isinstance(value,(int,float)): return str(value)
         if isinstance(value,list): return '{'+','.join(encode(v) for v in value)+'}'
         return '{'+','.join('['+encode(k)+']='+encode(v) for k,v in value.items())+'}'
-    header='-- SPDX-License-Identifier: GPL-3.0-only\n-- Generated acquisition facts, checked 2026-12-02. See SOURCES.md.\n-- Data: ForeverDB.net (https://foreverdb.net), build 1.60.1.71139.\nlocal _, ns = ...\n'
+    header='-- SPDX-License-Identifier: GPL-3.0-only\n-- Generated acquisition facts, checked 2026-12-04. See SOURCES.md.\n-- Data: ForeverDB.net (https://foreverdb.net), build 1.60.1.71139.\nlocal _, ns = ...\n'
     lines=[header,'ns.RecipeSources={']
     for slug,entries in result.items():
         lines.append('['+encode(slug)+']={')
