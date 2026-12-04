@@ -64,7 +64,15 @@ def build(guides, soups, recipe, items):
             s(240,255,'20x Runed Mithril Hammer - 360 Mithril Bar, 40 Core of Earth, 20 Solid Grinding Stone, 80 Thick Leather'),bracers)],
           'Requires world-drop hammer plans. After 255, resumes Imperial Plate Bracers (scaled estimate); that quest still needs level 50.'),
         o('thorium','Thorium Bracers, then Imperial Plate Bracers',[b(240,270,s(240,255,'17x Thorium Bracers - 204 Thorium Bar, 68 Blue Power Crystal'),bracers)],
-          'Requires world-drop Thorium Bracers plans. After 255, resumes Imperial Plate Bracers (scaled estimate); that quest still needs level 50.'))
+          'Requires world-drop Thorium Bracers plans. After 255, resumes Imperial Plate Bracers (scaled estimate); that quest still needs level 50.'),
+        o('thorium-boots','Thorium Bracers, then Thorium Boots',[b(240,270,
+            s(240,255,'17x Thorium Bracers - 204 Thorium Bar, 68 Blue Power Crystal'),
+            s(255,270,'15x Thorium Boots - 300 Thorium Bar, 120 Rugged Leather, 60 Green Power Crystal'))],
+          'Buy or obtain both plans. This route has no Imperial Plate quest requirement.'),
+        o('thorium-helm','Thorium Bracers, then Thorium Helm',[b(240,270,
+            s(240,255,'17x Thorium Bracers - 204 Thorium Bar, 68 Blue Power Crystal'),
+            s(255,270,'15x Thorium Helm - 360 Thorium Bar, 15 Star Ruby, 60 Yellow Power Crystal'))],
+          'Buy or obtain both plans. This route has no Imperial Plate quest requirement.'))
     groups['blacksmithing'][-1]['options'][0].update(level=50,
         note='Imperial Plate recipe quests: Derotain Mudsipper, Tanaris. Complete A Blue Light Bargain first; level 50 required.')
     groups['blacksmithing'][-1]['conflicts']=['spurs']
@@ -112,8 +120,10 @@ def build(guides, soups, recipe, items):
     add('enchanting','finish','Final skill point',[[299,300]],'Runed Arcanite Rod',
         o('shield','One more Greater Stamina shield enchant',[b(299,300,s(299,300,'1x Enchant Shield - Greater Stamina - 6 Dream Dust',True))],
           'Source suggests one more shield instead if you do not need the rod yet. Minimum estimate; skill-up is not guaranteed.'))
-    add('engineering','silver','Contacts or goggles',[[100,105]],'Silver Contact',
-        o('goggles','Flying Tiger Goggles',[b(100,105,s(100,105,'5x Flying Tiger Goggles - 30 Light Leather, 10 Tigerseye'))]))
+    add('engineering','silver','Contacts or goggles',[[97,105]],'Silver Contact',
+        o('goggles','Silver Contact, then Flying Tiger Goggles',[b(97,105,
+            s(97,100,'3x Silver Contact - 3 Silver Bar'),
+            s(100,105,'5x Flying Tiger Goggles - 30 Light Leather, 10 Tigerseye'))]))
     add('engineering','scope','Scope or powder',[[125,135]],'Standard Scope',
         o('powder','Heavy Blasting Powder',[b(125,135,s(125,135,'10x Heavy Blasting Powder - 10 Heavy Stone',True))],
           'Minimum craft count only: source gives no estimate for this alternate. Save the powder for later steps.'))

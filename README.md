@@ -1,4 +1,17 @@
-# ProfessionGuide 0.8.1
+# ProfessionGuide 0.8.3
+
+Training shows the Artisan rank quest objectives for Cooking, First Aid and
+Fishing. Supply tables show **In bags**, **Required** and **To get**, with item
+tooltips, acquisition notes and an explicit quest-giver map button. Quest details
+appear before the trainer directory when Artisan is next, and are also available
+through **All ranks & guide help**. Eligibility means you can take the quest;
+completing it unlocks the rank. Cooking quest supplies remain part of plans past
+225; reading the quest card does not set a target or export farming goals.
+
+Training now starts with **Current trainers** for early recipes and Apprentice or
+Journeyman training. This includes faction-specific capital trainers across all
+eight crafting professions, with clickable verified locations. Books, quests and
+advanced trainers follow below. The section updates as your skill increases.
 
 Every crafting step now has a **Recipe source** card, available before planning a
 target. It identifies trainer, starting, vendor, quest and drop recipes across all
@@ -179,7 +192,7 @@ ItemFarmingTool automatically.
 ## Estimates and limitations
 
 The bundled factual route snapshot comes from [WoW-Professions.com's Forever
-guides](https://www.wow-professions.com/forever), refreshed November 30, 2026.
+guides](https://www.wow-professions.com/forever), refreshed December 4, 2026.
 Instructions are condensed and rewritten; this is not the full website, its maps,
 or every informal recipe suggestion. See [SOURCES.md](SOURCES.md).
 

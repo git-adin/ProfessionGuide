@@ -5,13 +5,15 @@
     "Elixir of Greater Defense": {"kind":"Vendor","note":"Buy Recipe: Elixir of Superior Defense; it teaches Elixir of Greater Defense in Forever.","people":[{"name":"Kor'geld","location":"Orgrimmar","faction":"Horde"},{"name":"Soolie Berryfizz","location":"Ironforge","faction":"Alliance"}]},
     "Superior Mana Potion": {"kind":"Vendor","note":"Recipe: Superior Mana Potion.","people":[{"name":"Algernon","location":"Undercity","faction":"Horde"},{"name":"Ulthir","location":"Darnassus","faction":"Alliance"}]},
     "Philosopher's Stone": {"kind":"Vendor","note":"Recipe: Philosopher's Stone. Keep the stone for transmutes.","people":[{"name":"Alchemist Pestlezugg","location":"Gadgetzan, Tanaris"}]},
-    "Transmute: Iron to Gold": {"kind":"Vendor","note":"Recipe: Transmute Iron to Gold.","people":[{"name":"Alchemist Pestlezugg","location":"Gadgetzan, Tanaris"}]},
-    "Transmute: Mithril to Truesilver": {"kind":"Vendor","note":"Recipe: Transmute Mithril to Truesilver.","people":[{"name":"Alchemist Pestlezugg","location":"Gadgetzan, Tanaris"}]}
+    "Transmute: Iron to Gold": {"kind":"Vendor","note":"Recipe: Transmute Iron to Gold. This transmute has its own one-hour cooldown.","people":[{"name":"Alchemist Pestlezugg","location":"Gadgetzan, Tanaris"}]},
+    "Transmute: Mithril to Truesilver": {"kind":"Vendor","note":"Recipe: Transmute Mithril to Truesilver. This transmute has its own one-hour cooldown.","people":[{"name":"Alchemist Pestlezugg","location":"Gadgetzan, Tanaris"}]}
   },
   "blacksmithing": {
     "Mithril Spurs":{"kind":"World drop","note":"Plans: Mithril Spurs. Check the Auction House; no guaranteed vendor."},
     "Dazzling Mithril Rapier":{"kind":"World drop","note":"Plans: Dazzling Mithril Rapier. Check the Auction House."},
     "Runed Mithril Hammer":{"kind":"World drop","note":"Plans: Runed Mithril Hammer. Check the Auction House."},
+    "Thorium Boots":{"kind":"World drop","itemID":12693,"note":"Plans: Thorium Boots. Check the Auction House."},
+    "Thorium Helm":{"kind":"World drop","itemID":12694,"note":"Plans: Thorium Helm. Check the Auction House."},
     "Thorium Bracers":{"kind":"World drop","note":"Plans: Thorium Bracers. Check the Auction House."},
     "Thorium Belt":{"kind":"World drop","note":"Plans: Thorium Belt. Check the Auction House."},
     "Thorium Leggings":{"kind":"World drop","note":"Plans: Thorium Leggings. Check the Auction House."},

@@ -6,7 +6,7 @@ sys.path.insert(0,str(ROOT.parent/'.tools'))
 sys.path.insert(0,str(ROOT/'.tools'))
 from lupa.lua51 import LuaRuntime
 
-FILES=['Data.lua','Routes.lua','Character.lua','Icons.lua','Choices.lua','Gathering.lua','Planner.lua','Favorites.lua','Pricing.lua','Trainers.lua','Specializations.lua','RecipeSourcesData.lua','RecipeSources.lua','Integration.lua','UI.lua','Minimap.lua','ProfessionButton.lua','Core.lua']
+FILES=['Data.lua','Routes.lua','Character.lua','Icons.lua','Choices.lua','Gathering.lua','Planner.lua','Favorites.lua','Pricing.lua','Trainers.lua','EarlyTrainers.lua','TrainingQuests.lua','Specializations.lua','RecipeSourcesData.lua','RecipeSources.lua','Integration.lua','UI.lua','Minimap.lua','ProfessionButton.lua','Core.lua']
 
 class AddonTests(unittest.TestCase):
     def setUp(self):
@@ -652,6 +652,110 @@ class AddonTests(unittest.TestCase):
             row:GetScript('OnClick')(row); assert(called=='Leonard Porter')
             assert(ns.statusText:GetText()=='Pinned Leonard Porter')''')
 
+    def test_early_training_contacts_cover_every_crafting_profession_and_faction(self):
+        self.check('''for slug,entries in pairs(ns.EarlyTrainers) do
+                for _,faction in ipairs({'Horde','Alliance'}) do
+                    ns.player.faction=faction
+                    for _,skill in ipairs({{rank=1,cap=75},{rank=50,cap=75},{rank=82,cap=150}}) do
+                        local contacts=ns.EarlyTrainersFor(slug,skill)
+                        assert(#contacts>0,slug..faction)
+                        for _,p in ipairs(contacts) do
+                            assert(p.faction==faction)
+                            if skill.rank==82 then assert(p.stage~='apprentice') end
+                            if p.map then assert(p.x>=0 and p.x<=100 and p.y>=0 and p.y<=100) end
+                        end
+                    end
+                    assert(#ns.EarlyTrainersFor(slug,{rank=150,cap=225})==0)
+                end
+                ns.player.faction='Unknown'
+                assert(#ns.EarlyTrainersFor(slug,{rank=82,cap=150})==0)
+            end
+            ns.player.faction='Horde'
+            local found=false
+            for _,p in ipairs(ns.EarlyTrainersFor('first-aid',{rank=82,cap=150})) do
+                if p.name=='Mary Edras' then
+                    assert(p.map==1458 and p.x==73.5 and p.y==55.7); found=true
+                end
+            end
+            assert(found)''')
+
+    def test_early_trainer_directory_navigation_pin_click_and_cleanup(self):
+        self.check('''skills={{skillID=129,name='First Aid',rank=82,maxRank=150}}
+            UnitFactionGroup=function() return 'Horde' end
+            ns.Refresh(); ns.Command('show'); ns.showNotes=true; ns.Render()
+            assert(ns.earlyTrainingTitle:IsShown() and ns.advancedTrainingTitle:IsShown())
+            local mary
+            for _,row in ipairs(ns.earlyTrainingRows) do
+                if row.entry.name=='Mary Edras' then mary=row end
+            end
+            assert(mary and mary:IsShown() and mary:IsEnabled())
+            assert(-mary.point[3] < -ns.trainingRows[1].point[3])
+            local called
+            ns.PinTrainer=function(p) called=p.name; return true,'Pinned '..p.name end
+            mary:GetScript('OnClick')(mary)
+            assert(called=='Mary Edras' and ns.plan==nil and ns.db.targets['first-aid']==nil)
+            ns.showNotes=false; ns.Render()
+            assert(not mary:IsShown() and not ns.earlyTrainingTitle:IsShown())
+            skills[1].rank=180; skills[1].maxRank=225; ns.Refresh()
+            ns.showNotes=true; ns.Render(); assert(not ns.earlyTrainingTitle:IsShown())''')
+
+    def test_cooking_training_quest_shows_supplies_without_target_and_updates_bags(self):
+        self.check('''skills={{skillID=185,name='Cooking',rank=225,maxRank=225}}; level=41
+            UnitFactionGroup=function() return 'Horde' end
+            owned={[12207]=5,[7974]=12,[8932]=0}
+            C_Item.GetItemCount=function(id,bank) assert(bank==false); return owned[id] or 0 end
+            ns.Refresh(); ns.Command('show'); ns.showNotes=true; ns.Render()
+            local card=ns.trainingQuestCard
+            assert(card:IsShown() and card.title:GetText():find('Clamlette Surprise'))
+            assert(ns.trainingNext.detail:GetText():find('Eligible for the rank quest'))
+            assert(not ns.trainingNext.detail:GetText():find('Ready to train'))
+            assert(card.rows[1].need:GetText()=='12' and card.rows[1].have:GetText()=='5' and card.rows[1].missing:GetText()=='7')
+            assert(card.rows[2].need:GetText()=='10' and card.rows[2].missing:GetText()=='0')
+            assert(card.rows[3].need:GetText()=='20' and card.rows[3].missing:GetText()=='20')
+            assert(card.notes:GetText():find('Innkeeper Abeqwa') and not card.notes:GetText():find('Ben Trias'))
+            assert(ns.plan==nil and next(ns.db.targets)==nil and next(ns.db.exports)==nil)
+            owned[12207]=12; Fire('BAG_UPDATE_DELAYED'); Tick()
+            assert(card.rows[1].missing:GetText()=='0')
+            local called
+            ns.PinTrainer=function(p) called=p.name; return true,'Pinned '..p.name end
+            card.pin:GetScript('OnClick')(card.pin); assert(called=='Dirge Quikcleave')
+            assert(ns.plan==nil and next(ns.db.exports)==nil)
+            ns.SetTarget(230); ns.Render()
+            local quantities={}; for _,m in ipairs(ns.plan.materials) do quantities[m.name]=m.quantity end
+            for _,item in ipairs(ns.TrainingQuests.cooking.items) do assert(quantities[item.name]==item.quantity) end
+            ns.showNotes=false; ns.Render(); assert(not card:IsShown())''')
+
+    def test_training_quest_reference_triage_and_fishing_faction_and_cleanup(self):
+        self.check('''skills={{skillID=356,name='Fishing',rank=225,maxRank=225}}; level=41
+            ns.Refresh(); ns.Command('show'); ns.showNotes=true; ns.Render()
+            local card=ns.trainingQuestCard
+            assert(card:IsShown() and card.title:GetText():find('Angler Extreme'))
+            assert(card.rows[4]:IsShown() and card.rows[4].need:GetText()=='1')
+            assert(card.rows[1].hint:GetText():find('Stranglethorn') and card.rows[4].hint:GetText():find('Verdantis'))
+            assert(card.pin.entry.name=='Nat Pagle')
+            skills={{skillID=129,name='First Aid',rank=225,maxRank=225}}
+            UnitFactionGroup=function() return 'Horde' end
+            ns.Refresh(); ns.showNotes=true; ns.Render()
+            assert(card.title:GetText():find('Triage') and card.objective:GetText():find('15 patients'))
+            assert(not card.head:IsShown() and not card.rows[1]:IsShown())
+            assert(card.pin.entry.name=='Doctor Gregory Victor')
+            assert(not card.notes:GetText():find('Gustaf'))
+            UnitFactionGroup=function() return 'Alliance' end; ns.Refresh()
+            assert(card.pin.entry.name=='Doctor Gustaf VanHowzen' and not card.notes:GetText():find('Gregory'))
+            skills[1].maxRank=300; ns.Refresh(); assert(not card:IsShown())
+            ns.trainingHelpButton:GetScript('OnClick')(); assert(card:IsShown())
+            ns.showNotes=false; ns.Render(); assert(not card:IsShown())''')
+
+    def test_training_quest_eligibility_and_reference_do_not_appear_for_other_ranks(self):
+        self.check('''skills={{skillID=185,name='Cooking',rank=200,maxRank=225}}; level=30
+            ns.Refresh(); ns.Command('show'); ns.showNotes=true; ns.Render()
+            assert(ns.trainingNext.detail:GetText():find('25 more skill') and ns.trainingNext.detail:GetText():find('5 more character levels'))
+            assert(ns.trainingQuestCard.requirements:GetText():find('225'))
+            assert(ns.TrainingQuestFor('cooking',{rank=82,cap=150},false)==nil)
+            assert(ns.TrainingQuestFor('cooking',{rank=82,cap=150},true))
+            assert(ns.TrainingQuestFor('alchemy',{rank=225,cap=225},true)==nil)
+            assert(next(ns.db.targets)==nil and next(ns.db.exports)==nil)''')
+
     def test_no_target_no_plan_or_export(self):
         self.check('''assert(ns.plan==nil and next(ns.db.targets)==nil)
             assert(not ns.frame:IsShown()); ns.Command('show'); assert(ns.frame:IsShown())
@@ -1210,7 +1314,7 @@ class AddonTests(unittest.TestCase):
             assert(mats['Rune Thread']==58)''')
 
     def test_current_source_routes_and_oil_yield(self):
-        self.check('''assert(ns.SourceDate=='2026-11-30')
+        self.check('''assert(ns.SourceDate=='2026-12-04')
             skills={{skillID=171,name='Alchemy',rank=250,maxRank=300}}; ns.Refresh()
             ns.SetTarget(300); ns.Render()
             assert(ns.plan.steps[1].recipes[1].name=='Stonescale Oil')
