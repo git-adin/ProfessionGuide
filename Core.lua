@@ -38,6 +38,8 @@ function ns.LoadSettings()
         end
     end
     ns.db.exports=exports
+    ns.db.disenchantMacro=ns.db.disenchantMacro==true
+    ns.db.disenchantMacros=nil -- legacy body ownership is no longer used
     if retiredChoices>0 then ns.status="Source guides updated. Retired recipe choices were reset; review your route and farming goals."
     elseif ns.db.sourceDate~=ns.SourceDate and next(targets) then ns.status="Source guides updated to "..ns.SourceDate..". Review the new route and any previously exported goals." end
     ns.db.sourceDate=ns.SourceDate

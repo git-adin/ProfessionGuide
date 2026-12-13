@@ -20,7 +20,8 @@ ns.Trainers={
         t("Expert","Ainethil","Darnassus","Alliance",1457,55,24),
         t("Expert","Doctor Herbert Halsey","Undercity","Horde",1458,47.8,72.8),
         t("Artisan","Kylanna Windwhisper","Feathermoon Stronghold, Feralas","Alliance",1444,32.6,43.8),
-        t("Artisan","Rogvar","Stonard, Swamp of Sorrows","Horde",1435,48.5,55.8)},
+        t("Artisan","Rogvar","Stonard, Swamp of Sorrows","Horde",1435,48.5,55.8),
+        t("Expert / Artisan","Master Mycologist Shurome","Felwood",nil,1448,51.4,82,"The guide lists this trainer for both Expert and Artisan Alchemy.")},
     blacksmithing={
         t("Expert","Bengus Deepforge","Ironforge","Alliance",1455,52.1,41.7),
         t("Expert","Saru Steelfury","Orgrimmar","Horde",1454,82.3,22.8),
@@ -33,12 +34,13 @@ ns.Trainers={
     engineering={
         t("Expert","Springspindle Fizzlegear","Ironforge","Alliance",1455,68.5,43.9),
         t("Expert","Roxxik","Orgrimmar","Horde",1454,76.1,25.1),
-        t("Artisan","Buzzek Bracketswing","Gadgetzan, Tanaris",nil,1446,52.3,27.7,"Visit at skill 200; level 35 required.")},
+        t("Artisan","Buzzek Bracketswing","Gadgetzan, Tanaris",nil,1446,52.3,27.7,"The guide recommends this trainer for recipes from Engineering 200."),
+        t("Artisan","Kaylaena Springwhisper","Mount Hyjal",nil,2482,60.2,61.4,"The guide lists the same Artisan recipes as Buzzek.")},
     leatherworking={
         t("Expert","Telonis","Darnassus","Alliance",1457,64.2,21.6),
         t("Expert","Una","Thunder Bluff","Horde",1456,41.8,42.8),
-        t("Artisan","Drakk Stonehand","Aerie Peak, The Hinterlands","Alliance",1425,13.4,43.5,"Nightscape Pants at 205 require Artisan; level 35."),
-        t("Artisan","Hahrana Ironhide","Camp Mojache, Feralas","Horde",1444,74.4,43.1,"Nightscape Pants at 205 require Artisan; level 35.")},
+        t("Artisan","Drakk Stonehand","Aerie Peak, The Hinterlands","Alliance",1425,13.4,43.5,"The guide recommends this trainer for Nightscape Pants."),
+        t("Artisan","Hahrana Ironhide","Camp Mojache, Feralas","Horde",1444,74.4,43.1,"The guide recommends this trainer for Nightscape Pants.")},
     tailoring={
         t("Expert","Georgio Bolero","Stormwind","Alliance",1453,53.2,81.4),
         t("Expert","Josef Gregorian","Undercity","Horde",1458,70.4,30.3),
@@ -79,7 +81,7 @@ ns.Trainers={
 ns.TrainingTips={
     alchemy={common="Transmute: Iron to Gold and Transmute: Mithril to Truesilver each have a separate one-hour cooldown. Both require a Philosopher's Stone."},
     engineering={common="Keep a Blacksmith Hammer for crafting."},
-    tailoring={common="Artisan recipes begin at skill 200. Check rare pattern availability before buying materials for the route past 280."},
+    tailoring={common="Check rare pattern availability before buying materials for the route past 280."},
     ["first-aid"]={common="Buy the Heavy Silk and Mageweave manuals too. Triage requires skill 225 and level 35 despite the quest's level 45 label.",Horde="The Major Healing Potion manual is also a reward from A Rest Without Pain after Herbs for the Bruised and Weary."},
     cooking={common="Buy fish recipes from vendors and cook beside a fire."},
     mining={common="Junior starting-area trainers stop at 75; visit a full trainer or a capital for Journeyman.",Alliance="Optional bonus: Twilight Mine Light (+4 Mining), from A Miner Problem in Riverglades."},

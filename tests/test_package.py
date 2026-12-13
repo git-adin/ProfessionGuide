@@ -36,6 +36,8 @@ EXPECTED.add('Specializations.lua')
 EXPECTED.update({'RecipeSourcesData.lua', 'RecipeSources.lua', 'FOREVERDB_LICENSE.txt'})
 EXPECTED.add('EarlyTrainers.lua')
 EXPECTED.add('TrainingQuests.lua')
+EXPECTED.update({'DisenchantData.lua','Disenchant.lua'})
+EXPECTED.update({'RouteAlternates.lua','MarketRoutes.lua'})
 
 sys.path.insert(0, str(ROOT / "tools"))
 from package import build

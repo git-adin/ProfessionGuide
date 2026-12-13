@@ -1,5 +1,60 @@
 # Source provenance
 
+Disenchant macro update, 2026-12-06: character slots are resolved by name for
+each write. Explicit Plan/enable actions overwrite numbered PG Disenchant pages
+without saved-body ownership checks. Pending item-data updates cancel when plans
+change. Offline regression coverage includes account/character name collisions,
+resorted indices, asynchronous loading, combat and macro capacity. Live QA pending.
+
+Blacksmithing teacher-list follow-up, 2026-12-04: the published Runed Copper Belt
+and Silver Rod records list Saru Steelfury (Horde) and Bengus Deepforge (Alliance).
+These are named published teacher records, not a live check on the user's
+character, and are labeled separately from guide recommendations. Minimum skill
+thresholds differ between datasets and are deliberately not asserted. References:
+- https://foreverdb.net/item/2857
+- https://www.foreverdb.app/en/forever/items/6338/silver-rod
+
+Full recipe trainer audit, 2026-12-04: the eight current Forever crafting guides
+were cached and reviewed against all 159 acquisition records in the combined
+checkout and installed route snapshots. `tools/audit_recipe_trainers.py` produces
+`tools/recipe_trainer_overrides.json` and the internal `TRAINER_AUDIT.md` inventory.
+Guide-section recommendations are distinguished from explicit recipe exceptions
+and are not exhaustive per-NPC proof. Hand-maintained recipe corrections always
+override generated recommendations. Existing non-trainer acquisitions are retained.
+The two teacher gaps in the source guide were filled by the separate published
+teacher records described above; live character verification remains pending.
+
+The First Aid and Cooking book-versus-recipe distinctions follow explicit guide
+instructions. Expert/Artisan recipe transitions are treated separately from rank
+unlock requirements. New directory contacts, Shurome and Kaylaena Springwhisper,
+are listed in the current Alchemy and Engineering guides. Static coordinates and
+faction facts use the same installed ForeverDB snapshot, with no outdoor pin for
+Annora. Data from ForeverDB.net (https://foreverdb.net), build 1.60.1.71139.
+
+Bolt of Mageweave recipe trainers, 2026-12-04: user confirmed in game that Magar
+does not teach the recipe. The Forever Tailoring guide's 140-150 section directs
+players to the Expert trainers Josef Gregorian (Horde) and Georgio Bolero
+(Alliance), rather than Journeyman trainers. The reviewed recipe-source override
+preserves this distinction across data rebuilds. This does not equate the recipe
+trainer tier with the character's learned profession rank.
+
+Azure Silk Hood alternate, 2026-12-04: the source guide keeps Small Silk Pack as
+the default 125-140 route. `RouteAlternates.lua` adds an original optional path
+using the existing hood recipe facts. Installed ForeverDB recipe 8760 lists
+yellow 130, green 135, gray 140. Data from ForeverDB.net (https://foreverdb.net),
+build 1.60.1.71139. Allowances of 5, 8 and 25 crafts are conservative addon planning
+estimates for those bands, not measured odds or guaranteed quantities. The path
+does not claim to optimize auction cost per skill point or disenchant returns.
+
+Disenchant output IDs, 2026-12-04: `DisenchantData.lua` includes only the crafted
+equipment product IDs for guide recipes from the installed ForeverDB Recipes.lua
+and Gear.lua snapshot. Data from ForeverDB.net (https://foreverdb.net), build
+1.60.1.71139. The live client supplies quality and item class; missing data is not
+treated as eligibility. No database addon is required. API behavior cross-checked
+against Blizzard's Macro UI and Item API documentation source:
+- https://github.com/Gethe/wow-ui-source/blob/live/Interface/AddOns/Blizzard_MacroUI/Blizzard_MacroUI.lua
+- https://github.com/Gethe/wow-ui-source/blob/live/Interface/AddOns/Blizzard_APIDocumentationGenerated/ItemDocumentation.lua
+
 Rank quest requirements checked 2026-12-03 against the Forever Cooking, First Aid
 and Fishing guides. `TrainingQuests.lua` contains original summaries of Clamlette
 Surprise (12 Giant Egg, 10 Zesty Clam Meat, 20 Alterac Swiss), Triage (save 15
@@ -39,7 +94,7 @@ Data from ForeverDB.net (https://foreverdb.net), build 1.60.1.71139. Its install
 observed Forever trainer records that supersede Classic recipe-item assumptions.
 `NPCs.lua` supplies faction and map coordinate facts; pins are included only for
 NPC locations marked seen in Forever. These static facts do not require ForeverDB
-or any other addon at runtime. See [the ForeverDB license](FOREVERDB_LICENSE.txt) for its attribution terms.
+or any other addon at runtime. Attribution retained as required by its notice.
 Map points are approximate; unverified locations remain text only.
 
 Blue Suede pattern drops were also checked against Wowhead's Forever records:
@@ -47,22 +102,10 @@ Blue Suede pattern drops were also checked against Wowhead's Forever records:
 - https://www.wowhead.com/forever/item=252888/pattern-blue-suede-bracers
 - https://www.wowhead.com/forever/item=252890/pattern-blue-suede-hat
 
-Drop records for leatherworking alternatives in the refreshed routes:
-- https://www.wowhead.com/forever/item=252865/pattern-tooled-leather-boots
-- https://www.wowhead.com/forever/item=252885/pattern-tooled-leather-bracers
-- https://www.wowhead.com/forever/item=252881/pattern-blue-suede-shoulders
-- https://www.wowhead.com/forever/item=15744/pattern-wicked-leather-headband
-- https://www.wowhead.com/forever/item=15768/pattern-wicked-leather-belt
-
 Trainer observation cross-check: https://foreverdb.net/profession/enchanting
 Recipe pages are data references; no full guide prose or maps are bundled.
 
-Snapshot date: **2026-11-30**. Recipe names, skill ranges, estimated craft counts,
-
-Trainer observation cross-check: https://foreverdb.net/profession/enchanting
-Recipe pages are data references; no full guide prose or maps are bundled.
-
-Snapshot date: **2026-11-30**. Recipe names, skill ranges, estimated craft counts,
+Snapshot date: **2026-11-24**. Recipe names, skill ranges, estimated craft counts,
 ingredient quantities and location facts were checked against the pages below.
 Guide prose and maps are not bundled. UI instructions are original summaries.
 Upstream guides describe beta-derived and untested higher-level content; the
@@ -79,7 +122,6 @@ addon exposes this limitation and does not silently fill missing routes.
 - https://www.wow-professions.com/forever/cooking-leveling-guide
 - https://www.wow-professions.com/forever/mining-leveling-guide
 - https://www.wow-professions.com/forever/herbalism-leveling-guide
-- https://www.wow-professions.com/forever/herbalism-trainers
 - https://www.wow-professions.com/forever/skinning-leveling-guide
 - https://www.wow-professions.com/forever/fishing-leveling-guide
 - https://www.wow-professions.com/forever/lockpicking-leveling-guide
@@ -91,7 +133,7 @@ requirements are calculated from the remaining steps and chosen target.
 
 Default branch policy: first continuous recipe branch, the active Strange Dust
 Enchanting tab, First Aid bandages at low skill and the first cooking-table option;
-both Engineering 135–150 and 193–195 crafts are required. Reviewed alternate branches
+both Engineering 135-150 and 190-195 crafts are required. Reviewed alternate branches
 are defined in `tools/alternate_routes.py`, including linked replacements. Cooking
 table options retain ingredient facts and vendor/quest locations, not guide prose.
 Sparse suggestions without verifiable ingredients are not compiled as recipes.
@@ -146,35 +188,6 @@ Coarse Grinding Stones needed for the gauntlets. The source also lists rare
 Blessed Plate plans without complete per-step craft estimates. The Enchanting
 page removed a character-level claim and its compiled recipe route is unchanged.
 
-## November 27 guide review
-
-Blacksmithing uses Rough Grinding Stone through 75, then Coarse Grinding
-Stone through 84. Its bracers and gauntlets use the coarse stones made
-earlier, and Golden Scale Bracers use the heavy stones made at 100–115.
-Cooking adds Filet of Redgill as an alternative to Nightfin Soup at 285–300.
-Five Skinning trainer locations were cross-checked in installed ForeverDB
-0.77.3. The installed snapshot labels Malux a Druid Trainer; both the guide
-and [Wowhead Forever](https://www.wowhead.com/forever/npc=12030/malux) list him
-as a Skinning Trainer. [Kelsey Yance](https://www.wowhead.com/forever/npc=2664/kelsey-yance)
-sells the Redgill recipe.
-
-## November 26 guide review
-
-The Engineering route now uses 61 Solid Blasting Powder crafts from 175–193,
-followed by the Gyromatic Micro-Adjustor and three Iron Grenades. The
-[Forever client recipe for spell 12585](https://kfcguild.online/tools/forever/encyclopedia/recipes/12585)
-records one powder from two Solid Stone. Thorium Widget and Thorium Tube
-have separate skill ranges. Blacksmithing revises grinding stone estimates
-and adds Golden Scale Bracers from 185–195. First Aid updates its Runecloth
-Bandage estimate.
-
-## November 25 recipe review
-
-Kor'gar in Riverglades also
-sells the Thorium Tube schematic. Leatherworking can use all Guardian
-Gloves or all Barbaric Harnesses through 165-185. The Wizardweave Turban
-alternate now includes its Rune Thread.
-
 ## November 24 Engineering review
 
 Updated the early bomb counts, revised the 175-195 bands, and included both
@@ -201,15 +214,6 @@ points, not walking routes. Contacts without coordinates, including Annora insid
 Uldaman and newer recipe vendors, remain text only. Map pins use the client's
 native `C_Map` waypoint API and are created only by clicking a trainer name.
 
-## Later November 27 source refresh
-
-Seven crafting guides changed their default steps or material counts. The
-Enchanting dust and essence routes now start at 21, and the Blacksmithing
-gauntlet and warhammer routes start at 126. Both alternatives take their
-skill ranges and craft counts from the source. Alchemy, Engineering,
-Leatherworking, Tailoring and First Aid also use updated skill ranges or
-counts. The source manifest records the exact fetched pages.
-
 ## Specialization summaries
 
 On 2026-11-27, checked the Specializations sections of the Forever Leatherworking,
@@ -233,51 +237,21 @@ not full guide prose. Trainer map points use explicit guide coordinates where
 available and the installed ForeverDB NPC snapshot otherwise. Contacts lacking
 verified coordinates remain text only. Finished turn-ins and crafting supplies
 are separate reference views, not quantities to add together.
+## December 2026 profession review
 
-## November 29 Alchemy review
+[Blizzard’s December 8 and 11 hotfix notes](https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-11-2026/2403040/)
+confirm reduced recipe costs and the new Superior Mana Potion recipe. The
+December 11 change is applied directly because the installed December 8
+recipe snapshot still lists two of each herb.
 
-Minor Mana Potion now runs through 70, followed by 23 Elixirs of Minor
-Fortitude through 90. The guide estimates 31 Nature Protection Potions at
-225–235 and 12 Elixirs of Greater Intellect at 260–265. Other bundled
-crafting routes use the November 28 review.
+Data from ForeverDB.net (https://foreverdb.net), build 1.60.1.71346, was used
+to check existing route reagents, fixed output quantities, skill colors, and
+the three added alternatives. The
+[December 8 recipe diff](https://wowfdb.com/news/post/31244767/) confirms the
+Runecloth Bag dye removal. The
+[pattern’s acquisition record](https://foreverdb.net/item/14468-pattern-runecloth-bag)
+lists Everlook and Ice Thistle Yetis. The
+[Forever Engineering guide](https://www.wow-professions.com/forever/engineering-leveling-guide)
+confirms Thorium Shells at 285 and the world-drop schematic.
 
-## November 30 Blacksmithing and Leatherworking review
-
-Blacksmithing uses Silvered Bronze Boots from 126–136 and Gauntlets
-from 136–140. The Bronze Warhammer alternative still covers both bands.
-The 235–240 default uses Big Black Mace. The continuous Imperial Plate
-path and reviewed alternatives remain available.
-
-Leatherworking adds Tooled Leather Boots and Bracers, Blue Suede
-Shoulders and Wicked Leather alternatives. The Blue Suede Bracers and
-Hat routes use the source's updated opening headband counts.
-
-## December 1 guide review
-
-Skinning uses Feralas at 225–250 and eastern Un'Goro from 250. The
-Armorsmith self-crafting introduction starts at Blacksmithing 185.
-The six crafting guides added Working Overtime advice. Crafting route
-estimates continue to use the standard skill-up rates.
-
-## December 2 guide review
-
-Highperch in western Thousand Needles is an alternate Skinning route at 150.
-Qia sells the optional Mooncloth pattern and the Runecloth Gloves pattern.
-The Barbaric Shoulders step now reminds players to obtain any missing Cured Heavy Hide.
-
-## December 3 Herbalism trainer review
-
-The Herbalism guide and trainer directory distinguish Junior trainers (through
-75) from full trainers (through 300). Capital-city contacts for both factions
-use the directory’s map locations. Reyna Stonebranch retains the prior
-ForeverDB coordinate.
-
-## December 4 route and trainer review
-
-Engineering uses 27 Coarse Blasting Powder through 93, nine Coarse Dynamite
-through 97, and eight Silver Contact through 105. The goggles alternative
-makes three Silver Contact before switching at 100. Blacksmithing has two
-Thorium finishing alternatives for 255–270 without Imperial Plate quests.
-The two early Alchemy transmutes have independent one-hour cooldowns.
-Additional Herbalism trainer pins follow the Forever trainer directory.
-The recipe acquisition catalog was refreshed against ForeverDB 0.84.0.
+See [the ForeverDB license](FOREVERDB_LICENSE.txt) for its attribution terms.

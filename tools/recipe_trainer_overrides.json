@@ -1,0 +1,2809 @@
+{
+  "alchemy": {
+    "Minor Mana Potion": {
+      "trainerTier": "Apprentice",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Apprentice Alchemy trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Whuut",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Doctor Martin Felben",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Kray",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Tel'Athir",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Vosur Brakthel",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Milla Fairancora",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Elixir of Minor Fortitude": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Alchemy trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Yelmak",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Doctor Marsh",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Bena Winterhoof",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lilyssia Nightbreeze",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Tally Berryfizz",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Sylvanna Forestmoon",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Elixir of Wisdom": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Alchemy trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Yelmak",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Doctor Marsh",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Bena Winterhoof",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lilyssia Nightbreeze",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Tally Berryfizz",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Sylvanna Forestmoon",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Lesser Mana Potion": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Alchemy trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Yelmak",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Doctor Marsh",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Bena Winterhoof",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lilyssia Nightbreeze",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Tally Berryfizz",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Sylvanna Forestmoon",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Mana Potion": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Alchemy trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Ainethil",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Doctor Herbert Halsey",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Master Mycologist Shurome",
+          "location": "Felwood"
+        }
+      ]
+    },
+    "Fire Oil": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Alchemy trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Yelmak",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Doctor Marsh",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Bena Winterhoof",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lilyssia Nightbreeze",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Tally Berryfizz",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Sylvanna Forestmoon",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Elixir of Fire Power": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Alchemy trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Ainethil",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Doctor Herbert Halsey",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Master Mycologist Shurome",
+          "location": "Felwood"
+        }
+      ]
+    },
+    "Elixir of Greater Intellect": {
+      "trainerTier": "Artisan",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Artisan Alchemy trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Kylanna Windwhisper",
+          "location": "Feathermoon Stronghold, Feralas",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Rogvar",
+          "location": "Stonard, Swamp of Sorrows",
+          "faction": "Horde"
+        },
+        {
+          "name": "Master Mycologist Shurome",
+          "location": "Felwood"
+        }
+      ]
+    },
+    "Stonescale Oil": {
+      "trainerTier": "Artisan",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Artisan Alchemy trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Kylanna Windwhisper",
+          "location": "Feathermoon Stronghold, Feralas",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Rogvar",
+          "location": "Stonard, Swamp of Sorrows",
+          "faction": "Horde"
+        },
+        {
+          "name": "Master Mycologist Shurome",
+          "location": "Felwood"
+        }
+      ]
+    }
+  },
+  "blacksmithing": {
+    "Runed Copper Belt": {
+      "kind": "Trainer",
+      "trainerTier": "Recipe",
+      "trainerRecommended": false,
+      "trainerUnverified": false,
+      "trainerEvidenceType": "published-record",
+      "trainerEvidence": "ForeverDB's Runed Copper Belt teacher list, checked 2026-12-04; listed teachers, not a live character test.",
+      "trainerEvidenceURL": "https://foreverdb.net/item/2857",
+      "note": "Published recipe-teacher records list Saru Steelfury (Horde) and Bengus Deepforge (Alliance). These contacts identify teachers, not a required profession rank. Sources disagree on minimum skill; check the lesson's requirements with the trainer. Other teachers may also offer it.",
+      "people": [
+        {
+          "name": "Saru Steelfury",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Bengus Deepforge",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Rough Bronze Leggings": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Blacksmithing trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Snarl",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "James Van Brunt",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Karn Stonehoof",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Therum Deepforge",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Rotgath Stonebeard",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Patterned Bronze Bracers": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Blacksmithing trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Snarl",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "James Van Brunt",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Karn Stonehoof",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Therum Deepforge",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Rotgath Stonebeard",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Rough Grinding Stone": {
+      "trainerTier": "Apprentice",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Apprentice Blacksmithing trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Ug'thok",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Basil Frye",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Thrag Stonehoof",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Dane Lindgren",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Groum Stonebeard",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Coarse Grinding Stone": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Blacksmithing trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Snarl",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "James Van Brunt",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Karn Stonehoof",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Therum Deepforge",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Rotgath Stonebeard",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Silvered Bronze Gauntlets": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Blacksmithing trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Snarl",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "James Van Brunt",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Karn Stonehoof",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Therum Deepforge",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Rotgath Stonebeard",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Heavy Grinding Stone": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Blacksmithing trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Snarl",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "James Van Brunt",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Karn Stonehoof",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Therum Deepforge",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Rotgath Stonebeard",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Green Iron Bracers": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Blacksmithing trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Bengus Deepforge",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Saru Steelfury",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Golden Scale Bracers": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Blacksmithing trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Bengus Deepforge",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Saru Steelfury",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Silver Rod": {
+      "kind": "Trainer",
+      "trainerTier": "Recipe",
+      "trainerRecommended": false,
+      "trainerUnverified": false,
+      "trainerEvidenceType": "published-record",
+      "trainerEvidence": "ForeverDB's Silver Rod teacher list, checked 2026-12-04; listed teachers, not a live character test.",
+      "trainerEvidenceURL": "https://www.foreverdb.app/en/forever/items/6338/silver-rod",
+      "note": "Published recipe-teacher records list Saru Steelfury (Horde) and Bengus Deepforge (Alliance). These contacts identify teachers, not a required profession rank. Sources disagree on minimum skill; check the lesson's requirements with the trainer. Other teachers may also offer it.",
+      "people": [
+        {
+          "name": "Saru Steelfury",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Bengus Deepforge",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Solid Sharpening Stone": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Blacksmithing trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Bengus Deepforge",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Saru Steelfury",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Solid Grinding Stone": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Blacksmithing trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Bengus Deepforge",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Saru Steelfury",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Mithril Plate Pants": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Blacksmithing trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Bengus Deepforge",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Saru Steelfury",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Mithril Coif": {
+      "trainerTier": "Artisan",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Artisan Blacksmithing trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Brikk Keencraft",
+          "location": "Booty Bay, Stranglethorn Vale"
+        }
+      ]
+    },
+    "Heavy Mithril Boots": {
+      "trainerTier": "Artisan",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Artisan Blacksmithing trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Brikk Keencraft",
+          "location": "Booty Bay, Stranglethorn Vale"
+        }
+      ]
+    },
+    "Bronze Warhammer": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Blacksmithing trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Snarl",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "James Van Brunt",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Karn Stonehoof",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Therum Deepforge",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Rotgath Stonebeard",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Heavy Mithril Axe": {
+      "trainerTier": "Artisan",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Artisan Blacksmithing trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Brikk Keencraft",
+          "location": "Booty Bay, Stranglethorn Vale"
+        }
+      ]
+    },
+    "Dense Sharpening Stone": {
+      "trainerTier": "Artisan",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Artisan Blacksmithing trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Brikk Keencraft",
+          "location": "Booty Bay, Stranglethorn Vale"
+        }
+      ]
+    }
+  },
+  "cooking": {
+    "Goblin Deviled Clams": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Explicit guide instruction: learn from a Cooking trainer; Expert Cookbook is the rank upgrade",
+      "trainerRecommended": 1,
+      "note": "Learn Goblin Deviled Clams from a regular Cooking trainer. The Expert Cookbook raises your skill cap; its seller is not the recipe teacher.",
+      "people": [
+        {
+          "name": "Zamja",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Eunice Burch",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Aska Mistrunner",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Stephen Ryback",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Daryl Riknussun",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Alegorn",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    }
+  },
+  "enchanting": {
+    "Enchant Chest - Inferior Stamina": {
+      "trainerTier": "Apprentice",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Apprentice Enchanting trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Jhag",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Malcomb Wynn",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Mot Dawnstrider",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Betty Quin",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Thonys Pillarstone",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Lalina Summermoon",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Enchant Chest - Minor Absorption": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Enchanting trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Godan",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lavinia Crowe",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Teg Dawnstrider",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lucan Cordell",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Gimble Thistlefuzz",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Taladan",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Enchant Bracer - Minor Stamina": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Enchanting trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Godan",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lavinia Crowe",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Teg Dawnstrider",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lucan Cordell",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Gimble Thistlefuzz",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Taladan",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Enchant Cloak - Minor Protection": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Enchanting trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Godan",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lavinia Crowe",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Teg Dawnstrider",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lucan Cordell",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Gimble Thistlefuzz",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Taladan",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Runed Silver Rod": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Enchanting trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Godan",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lavinia Crowe",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Teg Dawnstrider",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lucan Cordell",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Gimble Thistlefuzz",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Taladan",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Enchant Boots - Minor Stamina": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Enchanting trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Godan",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lavinia Crowe",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Teg Dawnstrider",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lucan Cordell",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Gimble Thistlefuzz",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Taladan",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Enchant Bracer - Lesser Stamina": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Enchanting trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Godan",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lavinia Crowe",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Teg Dawnstrider",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lucan Cordell",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Gimble Thistlefuzz",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Taladan",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Runed Golden Rod": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Enchanting trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Kitta Firewind",
+          "location": "Tower of Azora, Elwynn Forest",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Hgarth",
+          "location": "Sun Rock Retreat, Stonetalon Mountains",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Enchant Boots - Lesser Agility": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Enchanting trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Kitta Firewind",
+          "location": "Tower of Azora, Elwynn Forest",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Hgarth",
+          "location": "Sun Rock Retreat, Stonetalon Mountains",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Enchant Bracer - Strength": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Enchanting trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Kitta Firewind",
+          "location": "Tower of Azora, Elwynn Forest",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Hgarth",
+          "location": "Sun Rock Retreat, Stonetalon Mountains",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Runed Truesilver Rod": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Enchanting trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Kitta Firewind",
+          "location": "Tower of Azora, Elwynn Forest",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Hgarth",
+          "location": "Sun Rock Retreat, Stonetalon Mountains",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Enchant Cloak - Greater Defense": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Enchanting trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Kitta Firewind",
+          "location": "Tower of Azora, Elwynn Forest",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Hgarth",
+          "location": "Sun Rock Retreat, Stonetalon Mountains",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Enchant Gloves - Agility": {
+      "trainerTier": "Artisan",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide sends you to Annora inside Uldaman for these recipes. Expert trainers do not teach the trainer recipes from 230 onward. There is no verified outdoor pin for her dungeon location.",
+      "people": [
+        {
+          "name": "Annora",
+          "location": "Inside Uldaman",
+          "noPin": 1
+        }
+      ]
+    },
+    "Enchant Bracer - Greater Strength": {
+      "trainerTier": "Artisan",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide sends you to Annora inside Uldaman for these recipes. Expert trainers do not teach the trainer recipes from 230 onward. There is no verified outdoor pin for her dungeon location.",
+      "people": [
+        {
+          "name": "Annora",
+          "location": "Inside Uldaman",
+          "noPin": 1
+        }
+      ]
+    },
+    "Greater Magic Wand": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Enchanting trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Godan",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lavinia Crowe",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Teg Dawnstrider",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lucan Cordell",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Gimble Thistlefuzz",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Taladan",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    }
+  },
+  "engineering": {
+    "Handful of Copper Bolts": {
+      "trainerTier": "Apprentice",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Apprentice Engineering trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Thund",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Graham Van Talen",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Sprite Jumpsprocket",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Jemma Quikswitch",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Rough Copper Bomb": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Engineering trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Nogg",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Franklin Lloyd",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lilliam Sparkspindle",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Trixie Quikswitch",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Coarse Blasting Powder": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Engineering trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Nogg",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Franklin Lloyd",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lilliam Sparkspindle",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Trixie Quikswitch",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Coarse Dynamite": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Engineering trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Nogg",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Franklin Lloyd",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lilliam Sparkspindle",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Trixie Quikswitch",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Flying Tiger Goggles": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Engineering trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Nogg",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Franklin Lloyd",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lilliam Sparkspindle",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Trixie Quikswitch",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Bronze Tube": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Engineering trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Nogg",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Franklin Lloyd",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lilliam Sparkspindle",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Trixie Quikswitch",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Whirring Bronze Gizmo": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Engineering trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Nogg",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Franklin Lloyd",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lilliam Sparkspindle",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Trixie Quikswitch",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Heavy Blasting Powder": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Engineering trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Nogg",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Franklin Lloyd",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lilliam Sparkspindle",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Trixie Quikswitch",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Bronze Framework": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Engineering trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Springspindle Fizzlegear",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Roxxik",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Explosive Sheep": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Engineering trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Springspindle Fizzlegear",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Roxxik",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Iron Grenade": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Engineering trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Springspindle Fizzlegear",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Roxxik",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Silver Contact": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Engineering trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Nogg",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Franklin Lloyd",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lilliam Sparkspindle",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Trixie Quikswitch",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Standard Scope": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Engineering trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Nogg",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Franklin Lloyd",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lilliam Sparkspindle",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Trixie Quikswitch",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Arclight Spanner": {
+      "trainerTier": "Apprentice",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Apprentice Engineering trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Thund",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Graham Van Talen",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Sprite Jumpsprocket",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Jemma Quikswitch",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Solid Blasting Powder": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Engineering trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Springspindle Fizzlegear",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Roxxik",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Mithril Tube": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Engineering trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Springspindle Fizzlegear",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Roxxik",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Gyromatic Micro-Adjustor": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Engineering trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Springspindle Fizzlegear",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Roxxik",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Unstable Trigger": {
+      "trainerTier": "Artisan",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Artisan Engineering trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Buzzek Bracketswing",
+          "location": "Gadgetzan, Tanaris"
+        },
+        {
+          "name": "Kaylaena Springwhisper",
+          "location": "Mount Hyjal"
+        }
+      ]
+    },
+    "Mithril Casing": {
+      "trainerTier": "Artisan",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Artisan Engineering trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Buzzek Bracketswing",
+          "location": "Gadgetzan, Tanaris"
+        },
+        {
+          "name": "Kaylaena Springwhisper",
+          "location": "Mount Hyjal"
+        }
+      ]
+    },
+    "Hi-Explosive Bomb": {
+      "trainerTier": "Artisan",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Artisan Engineering trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Buzzek Bracketswing",
+          "location": "Gadgetzan, Tanaris"
+        },
+        {
+          "name": "Kaylaena Springwhisper",
+          "location": "Mount Hyjal"
+        }
+      ]
+    },
+    "Dense Blasting Powder": {
+      "trainerTier": "Artisan",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Artisan Engineering trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Buzzek Bracketswing",
+          "location": "Gadgetzan, Tanaris"
+        },
+        {
+          "name": "Kaylaena Springwhisper",
+          "location": "Mount Hyjal"
+        }
+      ]
+    }
+  },
+  "first-aid": {
+    "Heavy Linen Bandage": {
+      "trainerTier": "Apprentice",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Apprentice First Aid trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Arnok",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Mary Edras",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Pand Stonebinder",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Shaina Fuller",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Nissa Firestone",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Dannelor",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Wool Bandage": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman First Aid trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Arnok",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Mary Edras",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Pand Stonebinder",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Shaina Fuller",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Nissa Firestone",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Dannelor",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Heavy Wool Bandage": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman First Aid trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Arnok",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Mary Edras",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Pand Stonebinder",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Shaina Fuller",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Nissa Firestone",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Dannelor",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Silk Bandage": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Explicit guide instruction: learn Silk Bandage before leaving the regular trainer",
+      "trainerRecommended": 1,
+      "note": "Learn Silk Bandage from your regular First Aid trainer before visiting the Expert book vendor. The book raises your skill cap; it does not teach this recipe.",
+      "people": [
+        {
+          "name": "Arnok",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Mary Edras",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Pand Stonebinder",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Shaina Fuller",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Nissa Firestone",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Dannelor",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Heavy Mageweave Bandage": {
+      "trainerTier": "Artisan",
+      "trainerEvidence": "Explicit guide instruction: Triage doctor teaches at 240, 260 and 290 respectively",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Artisan First Aid trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Doctor Gustaf VanHowzen",
+          "location": "Theramore, Dustwallow Marsh",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Doctor Gregory Victor",
+          "location": "Hammerfall, Arathi Highlands",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Runecloth Bandage": {
+      "trainerTier": "Artisan",
+      "trainerEvidence": "Explicit guide instruction: Triage doctor teaches at 240, 260 and 290 respectively",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Artisan First Aid trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Doctor Gustaf VanHowzen",
+          "location": "Theramore, Dustwallow Marsh",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Doctor Gregory Victor",
+          "location": "Hammerfall, Arathi Highlands",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Heavy Runecloth Bandage": {
+      "trainerTier": "Artisan",
+      "trainerEvidence": "Explicit guide instruction: Triage doctor teaches at 240, 260 and 290 respectively",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Artisan First Aid trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Doctor Gustaf VanHowzen",
+          "location": "Theramore, Dustwallow Marsh",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Doctor Gregory Victor",
+          "location": "Hammerfall, Arathi Highlands",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Minor Healing Potion": {
+      "trainerTier": "Apprentice",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Apprentice First Aid trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Arnok",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Mary Edras",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Pand Stonebinder",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Shaina Fuller",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Nissa Firestone",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Dannelor",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Healing Potion": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman First Aid trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Arnok",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Mary Edras",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Pand Stonebinder",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Shaina Fuller",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Nissa Firestone",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Dannelor",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Simple Poultice": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman First Aid trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Arnok",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Mary Edras",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Pand Stonebinder",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Shaina Fuller",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Nissa Firestone",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Dannelor",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    }
+  },
+  "leatherworking": {
+    "Embossed Leather Gloves": {
+      "trainerTier": "Apprentice",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Apprentice Leatherworking trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Kamari",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Dan Golthas",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Mak",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Randal Worth",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Gretta Finespindle",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Darianna",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Embossed Leather Pants": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Leatherworking trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Karolek",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Arthur Moore",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Tarn",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Simon Tanner",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Fimble Finespindle",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Faldron",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Fine Leather Belt": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Leatherworking trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Karolek",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Arthur Moore",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Tarn",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Simon Tanner",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Fimble Finespindle",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Faldron",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Hillman's Leather Gloves": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Leatherworking trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Karolek",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Arthur Moore",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Tarn",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Simon Tanner",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Fimble Finespindle",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Faldron",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Dark Leather Belt": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Leatherworking trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Karolek",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Arthur Moore",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Tarn",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Simon Tanner",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Fimble Finespindle",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Faldron",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Cured Light Hide": {
+      "trainerTier": "Apprentice",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Apprentice Leatherworking trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Kamari",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Dan Golthas",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Mak",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Randal Worth",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Gretta Finespindle",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Darianna",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Cured Medium Hide": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Leatherworking trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Karolek",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Arthur Moore",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Tarn",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Simon Tanner",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Fimble Finespindle",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Faldron",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Cured Heavy Hide": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Leatherworking trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Karolek",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Arthur Moore",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Tarn",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Simon Tanner",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Fimble Finespindle",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Faldron",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Barbaric Harness": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Leatherworking trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Telonis",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Una",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Barbaric Shoulders": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Leatherworking trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Telonis",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Una",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Guardian Gloves": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Leatherworking trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Telonis",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Una",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Nightscape Headband": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Leatherworking trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Telonis",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Una",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Nightscape Pants": {
+      "trainerTier": "Artisan",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Artisan Leatherworking trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Drakk Stonehand",
+          "location": "Aerie Peak, The Hinterlands",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Hahrana Ironhide",
+          "location": "Camp Mojache, Feralas",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Heavy Leather": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Leatherworking trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Karolek",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Arthur Moore",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Tarn",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Simon Tanner",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Fimble Finespindle",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Faldron",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    }
+  },
+  "tailoring": {
+    "Woolen Cape": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Tailoring trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Magar",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Rhiannon Davis",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Tepa",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Sellandus",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Jormund Stonebrow",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Me'lynn",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Bolt of Woolen Cloth": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Tailoring trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Magar",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Rhiannon Davis",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Tepa",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Sellandus",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Jormund Stonebrow",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Me'lynn",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Small Silk Pack": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Tailoring trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Magar",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Rhiannon Davis",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Tepa",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Sellandus",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Jormund Stonebrow",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Me'lynn",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Bolt of Silk Cloth": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Tailoring trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Magar",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Rhiannon Davis",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Tepa",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Sellandus",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Jormund Stonebrow",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Me'lynn",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Double-stitched Woolen Shoulders": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Tailoring trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Magar",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Rhiannon Davis",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Tepa",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Sellandus",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Jormund Stonebrow",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Me'lynn",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Bolt of Mageweave": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Explicit guide exclusion of Journeyman trainers, corroborated by player observation",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Tailoring trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Georgio Bolero",
+          "location": "Stormwind",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Josef Gregorian",
+          "location": "Undercity",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Azure Silk Hood": {
+      "trainerTier": "Journeyman",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Journeyman Tailoring trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Magar",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Rhiannon Davis",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Tepa",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Sellandus",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Jormund Stonebrow",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Me'lynn",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Linen Belt": {
+      "trainerTier": "Apprentice",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Apprentice Tailoring trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Snang",
+          "location": "Orgrimmar",
+          "faction": "Horde"
+        },
+        {
+          "name": "Victor Ward",
+          "location": "Undercity",
+          "faction": "Horde"
+        },
+        {
+          "name": "Vhan",
+          "location": "Thunder Bluff",
+          "faction": "Horde"
+        },
+        {
+          "name": "Lawrence Schneider",
+          "location": "Stormwind City",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Uthrar Threx",
+          "location": "Ironforge",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Trianna",
+          "location": "Darnassus",
+          "faction": "Alliance"
+        }
+      ]
+    },
+    "Crimson Silk Vest": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Tailoring trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Georgio Bolero",
+          "location": "Stormwind",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Josef Gregorian",
+          "location": "Undercity",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Crimson Silk Pantaloons": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Tailoring trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Georgio Bolero",
+          "location": "Stormwind",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Josef Gregorian",
+          "location": "Undercity",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Black Mageweave Leggings": {
+      "trainerTier": "Expert",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Expert Tailoring trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Georgio Bolero",
+          "location": "Stormwind",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Josef Gregorian",
+          "location": "Undercity",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Black Mageweave Shoulders": {
+      "trainerTier": "Artisan",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Artisan Tailoring trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Timothy Worthington",
+          "location": "Theramore, Dustwallow Marsh",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Daryl Stack",
+          "location": "Tarren Mill, Hillsbrad Foothills",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Red Mageweave Bag": {
+      "trainerTier": "Artisan",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Artisan Tailoring trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Timothy Worthington",
+          "location": "Theramore, Dustwallow Marsh",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Daryl Stack",
+          "location": "Tarren Mill, Hillsbrad Foothills",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Bolt of Runecloth": {
+      "trainerTier": "Artisan",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Artisan Tailoring trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Timothy Worthington",
+          "location": "Theramore, Dustwallow Marsh",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Daryl Stack",
+          "location": "Tarren Mill, Hillsbrad Foothills",
+          "faction": "Horde"
+        }
+      ]
+    },
+    "Runecloth Belt": {
+      "trainerTier": "Artisan",
+      "trainerEvidence": "Guide section recommendation; not an exhaustive per-NPC teaching list",
+      "trainerRecommended": 1,
+      "note": "The guide recommends Artisan Tailoring trainers for this recipe or part of the route. This is a recipe-teacher recommendation, not a requirement to buy that profession rank. Other trainers may also teach it.",
+      "people": [
+        {
+          "name": "Timothy Worthington",
+          "location": "Theramore, Dustwallow Marsh",
+          "faction": "Alliance"
+        },
+        {
+          "name": "Daryl Stack",
+          "location": "Tarren Mill, Hillsbrad Foothills",
+          "faction": "Horde"
+        }
+      ]
+    }
+  }
+}

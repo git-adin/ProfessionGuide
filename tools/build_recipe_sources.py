@@ -31,6 +31,8 @@ def build(database,extra_roots=()):
         for key in ['Guides','Alternates']:
             for slug,table in extra[key].items(): walk(table,slug)
     overrides=json.loads((ROOT/'tools/recipe_sources.json').read_text(encoding='utf-8'))
+    audit_path=ROOT/'tools/recipe_trainer_overrides.json'
+    audited=json.loads(audit_path.read_text(encoding='utf-8')) if audit_path.exists() else {}
     contacts={}
     for _,row in db.npcs.items(): contacts[row[1]]=row
     result={}
@@ -46,14 +48,14 @@ def build(database,extra_roots=()):
             item=int(tag[1:]); entry['itemID']=item
             entry['kind']='Recipe item'
             entry['note']='Learn from the recipe item. Its acquisition is not yet verified.'
-        override=overrides.get(slug,{}).get(name)
+        override={**audited.get(slug,{}).get(name,{}),**overrides.get(slug,{}).get(name,{})}
         if override: entry.update(override)
         entry['contacts']=[]
         for person in (override or {}).get('people',[]):
             npc=contacts.get(person['name']); contact=dict(person)
             if npc:
                 # Only use NPC locations actually observed in Forever.
-                if npc[7]==1 and npc[3] and npc[3]>0:
+                if not person.get('noPin') and npc[7]==1 and npc[3] and npc[3]>0:
                     contact.update(map=npc[3],x=npc[4],y=npc[5])
                 side={'A':'Alliance','H':'Horde'}.get(npc[6])
                 if side: contact.setdefault('faction',side)
@@ -62,10 +64,11 @@ def build(database,extra_roots=()):
         result.setdefault(slug,{})[spell]=entry
     def encode(value):
         if isinstance(value,str): return json.dumps(value,ensure_ascii=True)
+        if isinstance(value,bool): return 'true' if value else 'false'
         if isinstance(value,(int,float)): return str(value)
         if isinstance(value,list): return '{'+','.join(encode(v) for v in value)+'}'
         return '{'+','.join('['+encode(k)+']='+encode(v) for k,v in value.items())+'}'
-    header='-- SPDX-License-Identifier: GPL-3.0-only\n-- Generated acquisition facts, checked 2026-12-04. See SOURCES.md.\n-- Data: ForeverDB.net (https://foreverdb.net), build 1.60.1.71139.\nlocal _, ns = ...\n'
+    header='-- SPDX-License-Identifier: GPL-3.0-or-later\n-- Generated acquisition facts, checked 2026-12-02. See SOURCES.md.\n-- Data: ForeverDB.net (https://foreverdb.net), build 1.60.1.71139.\nlocal _, ns = ...\n'
     lines=[header,'ns.RecipeSources={']
     for slug,entries in result.items():
         lines.append('['+encode(slug)+']={')

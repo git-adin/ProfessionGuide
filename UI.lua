@@ -90,6 +90,8 @@ function ns.CreateUI()
         if ok then
             local favorites=ns.FavoritePlanRecipes(ns.plan)
             if favorites~="" then ns.status=message.." "..favorites; ns.statusText:SetText(ns.status) end
+            local disenchant=ns.UpdateDisenchantMacro()
+            if disenchant~="" then ns.status=disenchant; ns.statusText:SetText(ns.status) end
         end
     end
     input:SetScript("OnEnterPressed",apply)
@@ -117,6 +119,12 @@ function ns.CreateUI()
         ns.tableHead[i]={label=text(ns.bodyFrame,"GameFontHighlightSmall",col[2],i==1 and "LEFT" or "RIGHT"),x=col[1],title=col[3]}
     end
     ns.notesText=text(ns.bodyFrame,"GameFontHighlight",546)
+    ns.marketButton=button(ns.bodyFrame,"",546,0,0,function()
+        local slug=ns.db.selected
+        local active=ns.SelectedOption(slug,ns.MarketRoutes[slug]).id~="default"
+        ns.SetChoice(slug,"market-route",active and "default" or "dec2026")
+        ns.Render()
+    end)
     ns.optionButton=button(ns.bodyFrame,"Recipe option",546,0,0,function() ns.OpenAlternateMenu() end)
     ns.compareButton=button(ns.bodyFrame,"Compare alternatives",176,0,0,function()
         ns.showComparison=not ns.showComparison; ns.Render()
@@ -136,7 +144,27 @@ function ns.CreateUI()
     ns.notesButton=button(f,"Training & notes",162,20,631,function()
         ns.showNotes=not ns.showNotes; ns.openSpecialization=nil; ns.Render(); ns.scroll:SetVerticalScroll(0)
     end)
-    place(text(f,"GameFontHighlightSmall",265),MUTED.."WoW-Professions.com  /  Forever|r",206,640)
+    ns.sourceCredit=text(f,"GameFontHighlightSmall",265)
+    place(ns.sourceCredit,MUTED.."WoW-Professions.com  /  Forever|r",206,640)
+    ns.disenchantToggle=button(f,"Disenchant macro: Off",245,300,631,function()
+        ns.db.disenchantMacro=not ns.db.disenchantMacro
+        ns.status=ns.db.disenchantMacro and "Disenchant macro updates enabled. Click Plan route to create or update character macros. Review targets in /macro before using."
+            or "Disenchant macro updates disabled. Existing macros remain available."
+        if ns.db.disenchantMacro and next(ns.db.targets) then
+            local message=ns.UpdateDisenchantMacro(); if message~="" then ns.status=message end
+        elseif not ns.db.disenchantMacro then ns.pendingDisenchant=nil end
+        ns.Render()
+    end)
+    ns.disenchantToggle:SetScript("OnEnter",function(self)
+        if GameTooltip then
+            GameTooltip:SetOwner(self,"ANCHOR_TOP"); if GameTooltip.ClearLines then GameTooltip:ClearLines() end
+            GameTooltip:AddLine("Planned disenchant macros")
+            GameTooltip:AddLine("Plan route updates green/blue equipment from saved crafting plans. Items needed as ingredients are excluded.",1,1,1,true)
+            GameTooltip:AddLine("Targets any bag copy of listed item IDs. Review /macro; each disenchant requires your button press.",1,1,1,true)
+            GameTooltip:Show()
+        end
+    end)
+    ns.disenchantToggle:SetScript("OnLeave",function() if GameTooltip then GameTooltip:Hide() end end)
     ns.exportButton=button(f,actionIcon("INV_Misc_Bag_10","Export to ItemFarmingTool"),254,588,631,function()
         ns.Refresh()
         local _,message=ns.Export(ns.plan); ns.status=message; ns.Render()
@@ -181,6 +209,14 @@ function ns.OpenAlternateMenu()
 end
 
 function ns.RenderChoices(slug,step,y)
+    local market=ns.MarketRoutes[slug]
+    if market then
+        local active=ns.SelectedOption(slug,market).id~="default"
+        ns.marketButton:SetText(active and "Market route active • Restore my guide" or "Use December 2026 Horde market route")
+        ns.marketButton:ClearAllPoints(); ns.marketButton:SetPoint("TOPLEFT",0,-y); ns.marketButton:Show()
+        y=y+36
+        if active then return y end
+    end
     local group=ns.GroupForStep(slug,step)
     if not group then return y end
     local option=ns.SelectedOption(slug,group)
@@ -450,7 +486,11 @@ function ns.RenderRecipeSource(slug,recipe,index,y,multiple)
     for _,person in ipairs(card.people) do person:Hide(); person.location:Hide() end
     card.directory:Hide(); card.item:Hide()
     local source=ns.RecipeSource(slug,recipe)
-    local cy=place(card.heading,"Recipe source  "..MUTED..source.kind.."|r"..(multiple and " - "..recipe.name or ""),12,10)+8
+    local sourceLabel=(source.trainerEvidenceType=="published-record" and "Published recipe teachers")
+        or source.trainerTier and ((source.trainerRecommended and "Guide-recommended " or "")..source.trainerTier.." trainer")
+        or (source.trainerUnverified and "Trainer - specific teachers unverified") or source.kind
+    local cy=place(card.heading,"Recipe source  "..MUTED..sourceLabel.."|r"..
+        ((multiple or ns.showNotes) and " - "..recipe.name or ""),12,10)+8
     cy=place(card.note,source.note,12,cy)+8
     for i,entry in ipairs(source.contacts) do
         local person=card.people[i]
@@ -470,7 +510,7 @@ function ns.RenderRecipeSource(slug,recipe,index,y,multiple)
         local location=entry.location..(canPin and (" ("..entry.x..", "..entry.y..")") or " - pin unavailable")
         cy=place(person.location,MUTED..location.."|r",16,cy)+10; person.location:Show()
     end
-    if source.kind=="Trainer" then
+    if source.kind=="Trainer" and not ns.showNotes then
         card.directory:ClearAllPoints(); card.directory:SetPoint("TOPLEFT",12,-cy); card.directory:Show(); cy=cy+30
     elseif source.itemID then
         card.item.itemID=source.itemID
@@ -478,6 +518,21 @@ function ns.RenderRecipeSource(slug,recipe,index,y,multiple)
     end
     card:SetHeight(cy+4); card:ClearAllPoints(); card:SetPoint("TOPLEFT",0,-y); card:Show()
     return y+cy+16
+end
+
+local function recipeRequirementSection(slug,steps,heading)
+    local groups=ns.RecipeRequirementGroups(slug,steps,ns.player)
+    if #groups==0 then return end
+    local lines={heading}
+    for i,group in ipairs(groups) do
+        if i>1 then lines[#lines+1]="" end
+        lines[#lines+1]=group.message
+        for _,recipe in ipairs(group.recipes) do
+            local icon=ns.RecipeIcon(recipe.spell) or ns.ProfessionIcon(slug)
+            lines[#lines+1]="  "..ns.IconTag(icon)..recipe.name
+        end
+    end
+    return table.concat(lines,"\n")
 end
 
 function ns.RenderRecipe(slug,skill)
@@ -492,7 +547,6 @@ function ns.RenderRecipe(slug,skill)
     local icon=ns.ProfessionIcon(slug)
     if step then
         local original=sourceStep(slug,step)
-        if original and original.note and not ns.plan then details[#details+1]=original.note end
         for i,r in ipairs(recipes) do
             local recipe=original and original.recipes and original.recipes[i]
             local recipeIcon=recipe and ns.RecipeIcon(recipe.spell)
@@ -523,8 +577,21 @@ function ns.RenderRecipe(slug,skill)
     local warnings={}
     if ns.plan then for _,w in ipairs(ns.plan.warnings) do warnings[#warnings+1]=w end end
     if ns.player.collapsed then warnings[#warnings+1]="Expand collapsed Skills categories if a profession is missing." end
+    local sections={}
+    if #warnings>0 then sections[#sections+1]=table.concat(warnings,"\n") end
+    if step then
+        sections[#sections+1]=recipeRequirementSection(slug,{step},"Selected step")
+    end
+    if ns.plan then
+        local other={}
+        for _,planned in ipairs(ns.plan.steps) do
+            if planned~=step then other[#other+1]=planned end
+        end
+        sections[#sections+1]=recipeRequirementSection(slug,other,"Other upcoming steps in the plan")
+        if #ns.plan.optionNotes>0 then sections[#sections+1]="Route option notes\n"..table.concat(ns.plan.optionNotes,"\n") end
+    end
     ns.warningText:SetText("")
-    if #warnings>0 then y=place(ns.warningText,"|cffffbf69"..table.concat(warnings,"\n").."|r",0,y)+18 end
+    if #sections>0 then y=place(ns.warningText,"|cffffbf69"..table.concat(sections,"\n\n").."|r",0,y)+18 end
     if ns.choiceDelta then ns.choiceDeltaText:Show(); y=place(ns.choiceDeltaText,MUTED.."Last choice: "..ns.choiceDelta.."|r",0,y)+16 end
     local review=ns.ExportReview(ns.plan)
     if review then ns.exportReviewText:Show(); y=place(ns.exportReviewText,"|cffffbf69"..review.."|r",0,y)+16 end
@@ -788,6 +855,12 @@ function ns.RenderTrainingNotes(slug,skill)
     local height=detailY+card.detail:GetStringHeight()+14
     card:ClearAllPoints(); card:SetPoint("TOPLEFT",0,-y); card:SetHeight(height); card:Show()
     y=y+height+16
+    local specificTrainer=false
+    for i,recipe in ipairs(ns.selectedStep and ns.selectedStep.recipes or {}) do
+        if ns.RecipeTrainerNeedsPriority(slug,skill,recipe) then
+            y=ns.RenderRecipeSource(slug,recipe,i,y,true); specificTrainer=true
+        end
+    end
     y=ns.RenderTrainingQuest(slug,skill,y)
     local specialization=ns.SpecializationNotes[slug]
     if specialization then
@@ -830,7 +903,7 @@ function ns.RenderTrainingNotes(slug,skill)
     if factionLabel=="Faction not detected" then directory=directory.."\nOnly neutral contacts shown until your faction is known." end
     y=place(ns.trainingDirectory,directory,0,y)+12
     ns.earlyTrainingRows=ns.earlyTrainingRows or {}
-    local early=ns.EarlyTrainersFor(slug,skill)
+    local early=specificTrainer and {} or ns.EarlyTrainersFor(slug,skill)
     if #early>0 then
         ns.earlyTrainingTitle=ns.earlyTrainingTitle or text(ns.bodyFrame,"GameFontNormal",546)
         ns.earlyTrainingTitle:Show()
@@ -944,7 +1017,7 @@ function ns.Render(resetInput)
     if resetInput or not ns.targetInput:HasFocus() then ns.targetInput:SetText(target and tostring(target) or "") end
     ns.plan=skill and target and ns.Plan(slug,ns.player,target) or nil
     ns.BuildRoute(slug,skill)
-    ns.alternateMenu:Hide(); ns.optionButton:Hide(); ns.compareButton:Hide(); ns.compareText:Hide(); ns.choiceDeltaText:Hide(); ns.exportReviewText:Hide(); ns.preparedText:Hide()
+    ns.marketButton:Hide(); ns.alternateMenu:Hide(); ns.optionButton:Hide(); ns.compareButton:Hide(); ns.compareText:Hide(); ns.choiceDeltaText:Hide(); ns.exportReviewText:Hide(); ns.preparedText:Hide()
     local content={ns.stepHeading,ns.recipeText,ns.recipeIcon,ns.detailText,ns.warningText,ns.shoppingTitle,ns.materialMessage}
     for _,v in ipairs(content) do v:Hide() end
     for _,v in ipairs(ns.tableHead) do v.label:Hide() end
@@ -983,6 +1056,10 @@ function ns.Render(resetInput)
     local canExport, exportStatus = ns.CanExport()
     ns.exportButton:SetEnabled(canExport and ns.plan~=nil and #ns.plan.materials>0)
     ns.exportButton:SetShown(not ns.IsGathering(slug) and not (ns.showNotes and ns.openSpecialization))
+    local canDisenchant=ns.player.professions.enchanting~=nil
+    ns.disenchantToggle:SetShown(canDisenchant)
+    ns.disenchantToggle:SetText("Disenchant macro: "..(ns.db.disenchantMacro and "On" or "Off"))
+    ns.sourceCredit:SetShown(not canDisenchant)
     ns.statusText:SetText(ns.status or (ns.IsGathering(slug) and "Follow the selected gathering band. Zone maps do not mark exact nodes."
         or (canExport and "ItemFarmingTool connected. Export only when you click. Existing higher goals are preserved." or exportStatus)))
     if ns.db.hidden then ns.frame:Hide() else ns.frame:Show() end

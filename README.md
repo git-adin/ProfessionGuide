@@ -1,4 +1,79 @@
-# ProfessionGuide 0.8.3
+# ProfessionGuide 0.11.0
+
+The December profession review updates Superior Mana Potion to one Sungrass
+and one Blindweed per craft. Recipe options now include Runecloth Bag at
+Tailoring 215, Coarse Grinding Stones through Blacksmithing 85, and Thorium
+Shells at Engineering 285 after a short Thorium Widget step. Compare the
+schematic or pattern price with material savings in your market.
+
+The Workshop lists affected recipes one per line with their icons, under shared
+guidance for the selected step and other upcoming steps. The recipe source card
+shows where the guide recommends learning the selected recipe. Profession rank requirements appear
+when your target exceeds the current rank cap. For Tailoring, character level
+35 applies to Artisan rank training. Imperial Plate recipe quests retain their
+separate character-level and quest prerequisites.
+
+Runed Copper Belt and Silver Rod now list published recipe teachers: Saru
+Steelfury in Orgrimmar for Horde and Bengus Deepforge in Ironforge for Alliance.
+These cards are labeled **Published recipe teachers**, separately from guide
+recommendations and live character verification. Minimum skill is not hardcoded
+because the source records disagree; check the trainer's lesson requirements.
+
+Recipe trainers have been audited across all eight crafting professions and all
+159 acquisition records used by the installed source-guide routes and alternates. Recipe source
+cards now name guide-recommended trainer groups, separately from profession rank
+upgrades. Training & notes gives the selected recipe's contacts priority when the
+general early trainer list would send you elsewhere. First Aid's Silk Bandage and
+Cooking's Goblin Deviled Clams point to regular trainers, rather than rank-book
+vendors; upper bandages point to the Triage doctors. Annora remains an unpinned
+dungeon contact. The directory also includes Shurome and Kaylaena Springwhisper.
+
+The audit provides 101 guide trainer recommendations, two published teacher-list
+assignments, and 56 automatic, vendor, quest and drop acquisitions. Recommendations are not a
+claim that every possible teacher has been verified in game. Internal findings
+and the full recipe inventory are recorded in `TRAINER_AUDIT.md` in the checkout.
+
+The Bolt of Mageweave step now identifies its Expert recipe trainers directly:
+Josef Gregorian in Undercity for Horde and Georgio Bolero in Stormwind for Alliance.
+It explicitly notes that Magar does not teach the recipe. Training & notes places
+this recipe-specific contact above the general directory and hides the unrelated
+early trainer suggestions for that selected step. Rank-up level requirements
+remain separate from where an individual recipe is taught.
+
+At Tailoring 125-140, **Recipe option** now offers **Azure Silk Hood through 140**.
+The hood route budgets 5 crafts for 125-130, 8 for 130-135 and 25 for 135-140,
+allowing for declining skill-up chances. These are planning allowances, not a
+guarantee. Use **Compare alternatives** to compare the full target's supplies;
+cheaper crafts do not always mean cheaper skill points. Selecting hoods updates
+shopping totals immediately. Click **Plan route** to update an enabled disenchant
+macro; farming goals change only when explicitly exported.
+
+## Planned disenchant macros
+
+Characters with Enchanting can enable **Disenchant macro: On** in the Workshop
+footer. Then click **Plan route** on a crafting profession or Enchanting. The addon
+uses your saved targets for currently learned crafting professions to create or
+update character macros named **PG Disenchant1**, **PG Disenchant2**, and so on.
+Review them in `/macro`, drag the desired macros to your action bar, and press
+one to disenchant. Each disenchant requires your input; the addon does not cast.
+
+Only planned equipment confirmed by the client as green or blue is included.
+Items needed as ingredients later in the remaining plans are excluded. The macro
+targets any bag copy of a listed item ID, not just copies you crafted. Review the
+macro targets before use and keep any copies you want out of your carried bags.
+The client can reject items that cannot be disenchanted or exceed your skill.
+
+Plan route (including Enter in its target box) updates the macros. Enabling the
+option also updates existing plans immediately. Missing item data is requested;
+the pending update completes when it arrives, provided the plan is unchanged.
+After changing an alternate or clearing a target, click Plan route again.
+Character macros named PG Disenchant1, PG Disenchant2, and so on are overwritten
+by name, including edited bodies. No saved-body ownership state is used.
+Account-wide macros and other names are untouched. Obsolete numbered character
+pages are disabled, preserving action-bar references. Long lists use pages within
+the 255-character limit. Combat and insufficient character slots require a retry.
+Turning updates off leaves existing macros available. No optional addon is
+required and farming goals are unaffected.
 
 Training shows the Artisan rank quest objectives for Cooking, First Aid and
 Fishing. Supply tables show **In bags**, **Required** and **To get**, with item
@@ -84,9 +159,11 @@ generic logo for legacy recipe spell IDs.
 | `/pg minimap show` / `/pg minimap hide` | Show / hide minimap button |
 | `/pg minimap reset` | Restore minimap button position and show it |
 
-The Working Overtime Legacy Perk can reduce the crafts needed in yellow
-and green recipe bands. The planner uses the standard route estimates, so
-buy materials in smaller batches if your character has the perk.
+## December 2026 Horde market route
+
+In a crafting profession’s recipe view, select **Use December 2026 Horde market route** to plan from your current skill toward your target. **Restore my guide** returns to your saved recipe choices. Each character selects the route independently for each profession.
+
+The route uses the December 4 WoW Forever Horde auction scan and six days of price history. Check current prices and pattern availability before stocking up. The shopping list covers crafting materials; buy any missing patterns separately. For Tailoring, make Azure Silk Hoods through 135, then Small Silk Packs through 140. For First Aid, the low-cost option takes extra crafts for a small saving.
 
 ## Gathering routes
 
@@ -192,7 +269,7 @@ ItemFarmingTool automatically.
 ## Estimates and limitations
 
 The bundled factual route snapshot comes from [WoW-Professions.com's Forever
-guides](https://www.wow-professions.com/forever), refreshed December 4, 2026.
+guides](https://www.wow-professions.com/forever), refreshed November 24, 2026.
 Instructions are condensed and rewritten; this is not the full website, its maps,
 or every informal recipe suggestion. See [SOURCES.md](SOURCES.md).
 

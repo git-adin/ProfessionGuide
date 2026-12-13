@@ -31,6 +31,11 @@ function ns.ChoiceOverrides(slug,group,optionID)
 end
 function ns.GetGuideSteps(slug,choices)
     choices=ns.NormalizeChoices(slug,choices or ns.ActiveChoices(slug))
+    local market=ns.MarketRoutes[slug]
+    if market then
+        local option=ns.SelectedOption(slug,market,choices)
+        if option.id~="default" then return option.blocks[1].steps end
+    end
     local steps={}
     for _,step in ipairs(ns.Guides[slug].steps) do steps[#steps+1]=step end
     for _,group in ipairs(ns.Alternates[slug] or {}) do

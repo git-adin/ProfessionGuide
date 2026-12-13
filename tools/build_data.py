@@ -12,8 +12,9 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--cache-dir',type=Path,default=ROOT/'tools/.source-cache')
-parser.add_argument('--source-date',default='2026-12-04')
+parser.add_argument('--source-date',default='2026-11-24')
 args=parser.parse_args()
+ROUTE_REVIEW_DATE = '2026-12-13'
 SLUGS = ['alchemy','blacksmithing','enchanting','engineering','leatherworking','tailoring','first-aid','cooking']
 items, spells, recipe_icons = {}, {}, {}
 soups = {}
@@ -50,6 +51,9 @@ items.update({'Coarse Thread':2320,'Fine Thread':2321,'Silken Thread':4291,
     'Rough Blasting Powder':4357,'Rough Grinding Stone':3470,'Solid Blasting Powder':10505,
     'Solid Grinding Stone':7966,'Unstable Trigger':10560,'Whirring Bronze Gizmo':4375})
 
+fixed_yields = {'Fire Oil':2,'Stonescale Oil':2,'Rough Copper Bomb':2,
+    'Silver Contact':5,'Hi-Explosive Bomb':4,'Simple Poultice':3}
+
 def recipe(text):
     # Recipe names contain hyphens; use the separator before a numeric reagent.
     m = re.search(r'(\d+)x\s+(.+?)\s+-\s+(\d+\s+.+)', text)
@@ -62,7 +66,7 @@ def recipe(text):
         amount, material = x.groups()
         material = re.sub(r'\s*\(.*', '', material).rstrip('.')
         mats.append({'name':material,'quantity':int(amount)/int(count)})
-    return {'name':name,'spell':spells.get(name,0),'crafts':int(count),'materials':mats,'yield':2 if name in ('Fire Oil','Stonescale Oil') else 1}
+    return {'name':name,'spell':spells.get(name,0),'crafts':int(count),'materials':mats,'yield':fixed_yields.get(name,1)}
 
 guides = {}
 for slug,soup in soups.items():
@@ -74,9 +78,6 @@ for slug,soup in soups.items():
         m=re.fullmatch(r'(\d+)\s*[-–]\s*(\d+)',label.get_text(strip=True))
         if not m: continue
         lo,hi=map(int,m.groups())
-        # The 245–255 table belongs to the optional cheaper branch. The
-        # continuous default below follows the guide's Imperial Plate branch.
-        if slug=='blacksmithing' and (lo,hi)==(245,255): continue
         if (lo,hi) in seen: continue  # first branch is the selected default route
         # First Aid defaults to bandages, not the alternative potion tab.
         if slug=='first-aid' and lo==1 and hi==75: continue
@@ -97,7 +98,7 @@ for slug,soup in soups.items():
                 seen.add((lo,hi))
                 continue
         if r is None:
-            # Nested choices: choose one, except where Engineering requires both recipes.
+            # Nested choices: choose one, except Engineering 135-150 needs both.
             nested=li.find(['ul','ol'])
             choices=[recipe(' '.join(c.get_text(' ',strip=True).split())) for c in nested.find_all('li',recursive=False)] if nested else []
             choices=[c for c in choices if c]
@@ -107,7 +108,7 @@ for slug,soup in soups.items():
                 r=recipe(cells[1].get_text(' ',strip=True)+' - '+materials)
                 choices=[r] if r else []
             if not choices: raise ValueError((slug,lo,'No recipe'))
-            chosen=choices if slug=='engineering' and lo in (135,193) else choices[:1]
+            chosen=choices if slug=='engineering' and lo in (135,190) else choices[:1]
         else: chosen=[r]
         steps.append({'from':lo,'to':hi,'recipes':chosen})
         seen.add((lo,hi))
@@ -176,20 +177,18 @@ for slug,soup in soups.items():
 from alternate_routes import build as build_alternates
 alternates=build_alternates(guides,soups,recipe,items)
 reviewed_notes={
-    ('blacksmithing',126):'Keep 28 Coarse Grinding Stones for the boots and gauntlets. Make only the stones still needed.',
+    ('engineering',135):'Heavy Blasting Powder stops granting skill at 145. Finish this band with Whirring Bronze Gizmos and save the powder for later.',
+    ('blacksmithing',125):'Silvered Bronze Gauntlets require 30 Coarse Grinding Stones. Use any you have left or make the rest before crafting the gauntlets.',
     ('blacksmithing',270):'Radiant Boots and Radiant Leggings require world-drop plans. Compare the other finishing routes if the plans are unavailable or expensive.',
     ('engineering',260):'Buy Schematic: Thorium Widget from Sovik (Orgrimmar) or Gearcutter Cogspinner (Ironforge).',
-    ('engineering',286):'Buy the bind-on-pickup Thorium Tube schematic from Xizzer Fizzbolt in Everlook or Kor\'gar in Riverglades on this character.',
-    ('tailoring',200):'These shoulders require an Artisan trainer; the Expert trainers do not teach them.',
-    ('leatherworking',150):'Keep enough Cured Heavy Hide for Barbaric Shoulders and Guardian Gloves. Make or buy any you still need if you skipped curing at skill 130-143.',
-    ('tailoring',240):'Buy the Runecloth Gloves pattern from Qia in Everlook. She also sells the optional Mooncloth pattern, learnable at 230. Craft Mooncloth at a Moonwell on a four-day cooldown.',
+    ('engineering',280):'Buy the bind-on-pickup Thorium Tube schematic from Xizzer Fizzbolt in Everlook, Winterspring, on this character.',
+    ('tailoring',240):'Runecloth Gloves pattern: Qia, Winterspring.',
     ('tailoring',250):'Runecloth Cuffs pattern: Pexmit, Mount Hyjal (bind on pickup). Optional Horde quest source: Threading a Solution from Kal\'tinzan, Elderwild, Mount Hyjal; level 54 and 6 Bolt of Runecloth. Quest skill requirement is unverified.',
     ('tailoring',280):'Requires the world-drop Runecloth Shoulders pattern. Check availability before buying. Wizardweave Turban is an alternate; Loom recipes require another tailor\'s Loom and Cenarion Circle reputation (see source).',
 }
 for slug,guide in guides.items():
     for step in guide['steps']:
         if (slug,step['from']) in reviewed_notes: step['note']=reviewed_notes[slug,step['from']]
-        if slug=='tailoring' and step['from']>=200: step['level']=35
 all_recipes=[r for g in guides.values() for s in g['steps'] for r in s['recipes']]
 for slug,groups in alternates.items():
     for group in groups:
@@ -211,7 +210,7 @@ def lua(value):
     return json.dumps(value,ensure_ascii=True)
 
 output='-- Recipe facts compiled from WoW-Professions.com, '+args.source_date+'. See SOURCES.md.\nlocal _, ns = ...\n'
-output+='ns.SourceDate = '+json.dumps(args.source_date)+'\n'
+output+='ns.SourceDate = '+json.dumps(max(args.source_date,ROUTE_REVIEW_DATE))+'\n'
 output+='ns.ItemIDs = {\n'+''.join('    ['+json.dumps(k)+']='+str(v)+',\n' for k,v in sorted(items.items()))+'}\n'
 output+='ns.Guides = {\n'
 for slug,g in guides.items():
