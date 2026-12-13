@@ -87,3 +87,65 @@ Remaining qualifications:
 - This audit verifies parity with the selected source, not live auction prices or
   actual skill-up probabilities. In-game validation of the refreshed routes remains
   necessary.
+
+## Tailoring route review, December 4, 2026
+
+Use WoW-Professions as the baseline, with market-dependent choices at 215, 240 and 280. Wowhead's selected planner (`guide=6`) returned HTTP 403. Its accessible page identifies its static table as the separate “Tried & Tested in Forever” route. The comparison below covers that published table. [Wowhead](https://www.wowhead.com/forever/profession-leveling-guides/tailoring) · [WoW-Professions](https://www.wow-professions.com/forever/tailoring-leveling-guide)
+
+The latest saved AuctionPriceLite full scan for market `1:15:Horde` was December 4 at 3:19 p.m. MST (7,112 item prices). Estimates use minimum unit buyouts, cloth converted to bolts at recipe yield, and each guide's craft allowances. They exclude thread, dyes, training, travel and resale. Pattern purchases are identified separately. The scan establishes neither bulk supply at the minimum nor actual skill-up counts.
+
+| Skill | Decision for this scan |
+| --- | --- |
+| 1–140 | Both routes use trainer recipes. Wowhead stretches linen to 75, attractive at 18 copper per linen versus 145 per wool. Make Azure Silk Hoods from 120 to 135, then five Small Silk Packs to 140. Hoods turn yellow at 130 and green at 135. From 125, budget 13 hoods and five packs: 41 silk bolts and 10 Heavy Leather (3.70g), versus 45 bolts and 30 leather (4.55g) for 15 packs. The hybrid also uses 26 more Blue Dye and 17 fewer Fine Thread. The eight yellow crafts are an allowance. Stop on reaching 135. |
+| 140–205 | Follow the crimson silk route. At 160–170 alone Wowhead's four elemental reagents cost 36.09g before mageweave or thread. Ten Crimson Silk Vests use 3.36g of raw silk before dye and thread. |
+| 215–225 | Use the guide's Runecloth Belt alternative. Ten belts use 7.34g of raw cloth versus 14.41g for 17 Red Mageweave Bags. A player selling bags can compare the proceeds separately. |
+| 240–250 | Brightcloth Cloak beats Runecloth Gloves if shopping from scratch. Both use the same bolts and thread. Gold bars cost 2.99g versus 7.81g for leather. The cloak pattern was another 2.11g, still inside the saving. |
+| 250–280 | Get the Cuffs pattern first. Pexmit sells it for 10g. Eligible Horde tailors with the quest prerequisites can turn in six bolts (1.47g in cloth). Compared with Wowhead's boots then cuffs, starting cuffs at 250 saves 10 Ironweb and 48 Rugged Leather while using 22 more bolts, a net 10.64g material saving before thread. |
+| 280–300 | Secure a finishing pattern before buying cloth. For 58 crafts, Turbans cost 162.20g in materials plus 49g for the pattern. Shoulders cost 227.44g plus 1.01g. Each needs another 58 Rune Thread. Turbans win by about 17.24g buying both alternatives from scratch. If the shoulders pattern is already known, the turban pattern still pays at any price below 65.23g for the full band. |
+
+Wowhead's Timbermaw and Venomspew finish costs about 324.95g at the same minima, before 120 Rune Thread and patterns. It also requires reputation and access to another tailor's camp loom. A tailor who already has both can use that route if neither finishing pattern is available. Buy expensive reagents in batches, especially with Working Overtime. WoW-Professions' main shopping list ends at 280.
+## December 13, 2026 profession review
+
+Checked the eight crafting routes and their alternatives against the installed
+ForeverDB recipe snapshot, build 1.60.1.71346, and Blizzard’s hotfix log through
+December 11. Reviewed the field routes for Mining, Herbalism, Skinning, Fishing,
+and Lockpicking against the same hotfix log. The reviewed hotfixes did not call
+for field route changes. The default and alternate release routes contained
+no recipes marked as reputation- or Merchant’s Favor-gated in the snapshot, so
+the writ changes do not change their eligibility.
+
+The installed snapshot contains the December 8 reagent cuts but predates the
+December 11 Superior Mana Potion change. The Alchemy route now budgets one
+Sungrass and one Blindweed per craft based on Blizzard’s notes. Also corrected
+fixed craft yields for Rough Copper Bomb, Silver Contact, Hi-Explosive Bomb,
+and Simple Poultice. Variable outputs were left out of those corrections.
+The Engineering 135–150 note identifies which part of the mixed step still
+grants skill after 145.
+
+The December 13 Horde scan gave the following material estimates from the
+released routes. Pattern and schematic prices are added once. Quotes are minimum
+observed unit prices and do not guarantee stock depth, sale proceeds, or crafting
+results.
+
+| Skill band | Default materials | Alternate with recipe purchase |
+|---|---:|---:|
+| Tailoring 215–225 | 31.01g | Runecloth Bag, 20.26g |
+| Engineering 280–300 | 27.61g | Thorium Shells finish, 16.35g |
+| Blacksmithing 84–95 | 1.52g | Coarse Grinding Stones through 85, 1.50g |
+| Alchemy 250–300 | 16.65g | Superior Mana Potion finish, 47.19g |
+
+The Horde and December 10 Alliance snapshots both favored the new Tailoring
+and Engineering options over their defaults at these quotes. Blacksmithing
+was close on both sides. The cheaper Superior Mana Potion recipe still carried
+a material premium over the armor elixir route. These comparisons retain the
+default routes because recipe availability, local prices, and owned supplies
+can change the result.
+
+Checkout verification passed 109 add-on tests and both package tests. The
+isolated release passed 99 tests, skipped three optional-provider checks, and
+had seven failures already reproduced on 0.10.4. Both release package checks
+passed. Installed six changed files and verified all 27 package entries on
+disk. The captured market-route work stayed in the checkout.
+
+Sources: [Blizzard’s hotfix log](https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-11-2026/2403040/),
+[ForeverDB](https://foreverdb.net), and [December 8 recipe diff](https://wowfdb.com/news/post/31244767/).

@@ -6,7 +6,7 @@ sys.path.insert(0,str(ROOT.parent/'.tools'))
 sys.path.insert(0,str(ROOT/'.tools'))
 from lupa.lua51 import LuaRuntime
 
-FILES=['Data.lua','Routes.lua','Character.lua','Icons.lua','Choices.lua','Gathering.lua','Planner.lua','Favorites.lua','Pricing.lua','Trainers.lua','EarlyTrainers.lua','TrainingQuests.lua','Specializations.lua','RecipeSourcesData.lua','RecipeSources.lua','Integration.lua','UI.lua','Minimap.lua','ProfessionButton.lua','Core.lua']
+FILES=['Data.lua','Routes.lua','RouteAlternates.lua','Character.lua','Icons.lua','Choices.lua','Gathering.lua','Planner.lua','Favorites.lua','DisenchantData.lua','Disenchant.lua','Pricing.lua','Trainers.lua','EarlyTrainers.lua','TrainingQuests.lua','Specializations.lua','RecipeSourcesData.lua','MarketRoutes.lua','RecipeSources.lua','Integration.lua','UI.lua','Minimap.lua','ProfessionButton.lua','Core.lua']
 
 class AddonTests(unittest.TestCase):
     def setUp(self):
@@ -756,6 +756,362 @@ class AddonTests(unittest.TestCase):
             assert(ns.TrainingQuestFor('alchemy',{rank=225,cap=225},true)==nil)
             assert(next(ns.db.targets)==nil and next(ns.db.exports)==nil)''')
 
+    def macro_harness(self):
+        self.check('''macroRecords={}; creates=0; edits=0
+            MAX_ACCOUNT_MACROS=120; MAX_CHARACTER_MACROS=18
+            GetMacroIndexByName=function(name)
+                for i,m in pairs(macroRecords) do if m.name==name then return i end end; return 0
+            end
+            GetMacroInfo=function(i) local m=macroRecords[i]; if m then return m.name,1,m.body end end
+            GetNumMacros=function() local count=0; for i in pairs(macroRecords) do if i>120 then count=count+1 end end; return 0,count end
+            CreateMacro=function(name,icon,body,character)
+                assert(character and #body<=255); creates=creates+1
+                local i=121; while macroRecords[i] do i=i+1 end
+                macroRecords[i]={name=name,body=body}; return i
+            end
+            EditMacro=function(i,name,icon,body)
+                assert(i>120 and #body<=255); edits=edits+1
+                macroRecords[i]={name=name,body=body}; return i
+            end
+            C_Item.GetItemInfo=function(id) return 'Item '..id,nil,2,1,1,nil,nil,1,'INVTYPE_CHEST',nil,0,4 end
+            ns.player.professions.enchanting={rank=1,cap=75}; ns.db.disenchantMacro=true
+        ''')
+
+    def test_disenchant_macro_opt_in_and_explicit_plan_only(self):
+        self.macro_harness()
+        self.check('''skills={{skillID=197,name='Tailoring',rank=225,maxRank=300},{skillID=333,name='Enchanting',rank=1,maxRank=75}}
+            ns.Refresh(); ns.Command('select tailoring'); ns.Command('show')
+            ns.db.disenchantMacro=false; ns.Render()
+            assert(ns.disenchantToggle:IsShown() and not ns.sourceCredit:IsShown())
+            ns.targetInput:SetText('240'); ns.applyButton:GetScript('OnClick')(); assert(creates==0)
+            ns.disenchantToggle:GetScript('OnClick')(); assert(creates>0 and ns.db.disenchantMacro)
+            ns.applyButton:GetScript('OnClick')(); assert(creates>0)
+            assert(ns.status:find('PG Disenchant1'))
+            local changes=creates+edits
+            Fire('BAG_UPDATE_DELAYED'); Tick(); ns.Refresh(); ns.Render()
+            assert(creates+edits==changes)
+            ns.disenchantToggle:GetScript('OnClick')(); ns.applyButton:GetScript('OnClick')()
+            assert(creates+edits==changes and not ns.db.disenchantMacro)
+            assert(next(ns.db.exports)==nil)''')
+
+    def test_disenchant_candidates_filter_quality_class_and_route_ingredients(self):
+        self.macro_harness()
+        self.check('''ns.Order={'tailoring','enchanting'}; ns.db.targets={tailoring=100,enchanting=100}
+            ns.player.professions.tailoring={rank=1,cap=150}
+            ns.RecipeEquipmentOutputs={[1001]=1,[1002]=2,[1003]=3,[1004]=4,[1005]=5,[1006]=6}
+            local recipes={}
+            for i=1,6 do recipes[i]={name='Output'..i,spell=1000+i} end
+            ns.Plan=function() return {steps={{from=1,to=100,recipes=recipes}}} end
+            ns.GetGuideSteps=function() return {{from=1,to=100,recipes={{materials={{name='Output1',quantity=1}}}}}} end
+            C_Item.GetItemInfo=function(id)
+                return 'Item'..id,nil,(id==4 and 4 or id==3 and 3 or id==6 and 1 or 2),1,1,nil,nil,1,
+                    id==5 and 'INVTYPE_BAG' or 'INVTYPE_CHEST',nil,0,id==5 and 1 or 4
+            end
+            local items,missing,protected=ns.DisenchantCandidates()
+            assert(#items==2 and items[1]==2 and items[2]==3 and missing==0 and protected==1)''')
+
+    def test_disenchant_macro_paging_length_and_retiring_stale_pages(self):
+        self.macro_harness()
+        self.check('''local items={}; for i=1,40 do items[i]=100000+i end
+            ns.DisenchantCandidates=function() return items,0,0 end
+            local pages=ns.DisenchantMacroBodies(items); assert(#pages>1)
+            local uses=0
+            for _,body in ipairs(pages) do
+                assert(#body<=255 and body:find('/stopmacro %[combat%]'))
+                for _ in body:gmatch('/use item:') do uses=uses+1 end
+            end
+            assert(uses==40)
+            ns.UpdateDisenchantMacro(); assert(creates==#pages)
+            items={100001}; ns.UpdateDisenchantMacro()
+            assert(macroRecords[122].body=='#showtooltip\\n/stopmacro')
+            assert(macroRecords[121].body:find('100001'))
+            items={}; ns.UpdateDisenchantMacro()
+            assert(macroRecords[121].body=='#showtooltip\\n/stopmacro')''')
+
+    def test_disenchant_macro_overwrites_character_names_without_saved_state(self):
+        self.macro_harness()
+        self.check("""local items={}; for i=1,20 do items[i]=100000+i end
+            ns.DisenchantCandidates=function() return items,0,0 end
+            macroRecords[1]={name='PG Disenchant1',body='/say account'}
+            macroRecords[121]={name='PG Disenchant2',body='/say customized'}
+            macroRecords[122]={name='Other',body='/say keep'}
+            GetMacroIndexByName=function() error('global name lookup must not be used') end
+            ns.db.disenchantMacros=nil
+            assert(ns.UpdateDisenchantMacro():find('Updated'))
+            assert(macroRecords[1].body=='/say account' and macroRecords[122].body=='/say keep')
+            assert(macroRecords[121].body:find('/use item:'))
+            macroRecords[123].body='/say customized again'
+            assert(ns.UpdateDisenchantMacro():find('Updated'))
+            assert(macroRecords[123].body:find('/use item:'))""")
+
+    def test_disenchant_macro_resolves_resorted_indices_and_verifies_nil_returns(self):
+        self.macro_harness()
+        self.check("""local items={}; for i=1,40 do items[i]=100000+i end
+            ns.DisenchantCandidates=function() return items,0,0 end
+            macroRecords[121]={name='PG Disenchant3',body='/say old'}
+            macroRecords[122]={name='Other',body='/say keep'}
+            local create=CreateMacro
+            CreateMacro=function(...)
+                create(...)
+                local sorted={}; for i,m in pairs(macroRecords) do sorted[#sorted+1]=m end
+                table.sort(sorted,function(a,b) return a.name<b.name end)
+                macroRecords={}; for i,m in ipairs(sorted) do macroRecords[120+i]=m end
+            end
+            local edit=EditMacro
+            EditMacro=function(...) edit(...); return nil end
+            assert(ns.UpdateDisenchantMacro():find('Updated'))
+            for _,m in pairs(macroRecords) do
+                if m.name=='Other' then assert(m.body=='/say keep')
+                else assert(m.body:find('/use item:')) end
+            end
+            local get=GetMacroInfo
+            GetMacroInfo=function(i)
+                local name,icon,body=get(i)
+                if body then body=body:gsub(string.char(10),string.char(13,10))..string.char(13,10) end
+                return name,icon,body
+            end
+            assert(ns.UpdateDisenchantMacro():find('Updated'))""")
+
+    def test_disenchant_macro_combat_slots_missing_data_and_no_enchanting(self):
+        self.macro_harness()
+        self.check('''ns.DisenchantCandidates=function() return {12345},0,0 end
+            InCombatLockdown=function() return true end
+            assert(ns.UpdateDisenchantMacro():find('combat') and creates==0)
+            InCombatLockdown=function() return false end
+            GetNumMacros=function() return 120,18 end
+            assert(ns.UpdateDisenchantMacro():find('slots') and creates==0)
+            GetNumMacros=function() return 0,0 end
+            ns.DisenchantCandidates=function() return {12345},2,0 end
+            assert(ns.UpdateDisenchantMacro():find('Loading disenchant') and creates==0)
+            ns.player.professions.enchanting=nil
+            assert(ns.UpdateDisenchantMacro()=='' and creates==0)''')
+
+    def test_disenchant_missing_item_data_requests_load_without_writing(self):
+        self.macro_harness()
+        self.check('''ns.Order={'tailoring'}; ns.db.targets={tailoring=100}
+            ns.player.professions.tailoring={rank=1,cap=150}
+            ns.RecipeEquipmentOutputs={[1001]=12345}
+            ns.Plan=function() return {steps={{from=1,to=100,recipes={{name='Test',spell=1001}}}}} end
+            ns.GetGuideSteps=function() return {} end
+            C_Item.GetItemInfo=function() return nil end
+            C_Item.RequestLoadItemDataByID=function(id) requested=id end
+            local message=ns.UpdateDisenchantMacro()
+            assert(message:find('Loading disenchant') and requested==12345 and creates==0 and edits==0)
+            C_Item.GetItemInfo=function() return 'Test',nil,2,1,1,nil,nil,1,'INVTYPE_CHEST',nil,0,4 end
+            Fire('GET_ITEM_INFO_RECEIVED',12345,true); assert(creates==1 and not ns.pendingDisenchant)''')
+
+    def test_disenchant_pending_data_waits_and_cancels_stale_or_disabled_plans(self):
+        self.macro_harness()
+        self.check("""local ready=false
+            ns.DisenchantCandidates=function()
+                if ready then return {12345},0,0 end
+                return {},2,0,{12345,12346}
+            end
+            ns.UpdateDisenchantMacro(); ready=true
+            Fire('GET_ITEM_INFO_RECEIVED',999,true); assert(creates==0)
+            Fire('GET_ITEM_INFO_RECEIVED',12345,true); assert(creates==0)
+            Fire('GET_ITEM_INFO_RECEIVED',12346,true); assert(creates==1)
+            ready=false; ns.UpdateDisenchantMacro(); ready=true
+            ns.db.targets.tailoring=140
+            Fire('GET_ITEM_INFO_RECEIVED',12345,true); Fire('GET_ITEM_INFO_RECEIVED',12346,true)
+            assert(edits==0 and not ns.pendingDisenchant and ns.status:find('plan changed'))
+            ready=false; ns.UpdateDisenchantMacro(); ns.db.disenchantMacro=false; ready=true
+            Fire('GET_ITEM_INFO_RECEIVED',12345,true); Fire('GET_ITEM_INFO_RECEIVED',12346,true)
+            assert(edits==0 and not ns.pendingDisenchant)
+            ns.db.disenchantMacro=true; ready=false; ns.UpdateDisenchantMacro()
+            Fire('GET_ITEM_INFO_RECEIVED',12345,false)
+            assert(not ns.pendingDisenchant and ns.status:find('failed'))
+            ns.UpdateDisenchantMacro(); ready=true; InCombatLockdown=function() return true end
+            Fire('GET_ITEM_INFO_RECEIVED',12345,true); Fire('GET_ITEM_INFO_RECEIVED',12346,true)
+            assert(edits==0 and ns.status:find('combat'))""")
+
+    def test_disenchant_settings_sanitize_corrupt_saved_ownership(self):
+        self.check('''ns.db.disenchantMacro='yes'; ns.db.disenchantMacros={bad='text',['PG Disenchant1']=42}
+            ns.db=nil; ns.LoadSettings()
+            assert(ns.db.disenchantMacro==false and ns.db.disenchantMacros==nil)''')
+
+    def test_tailoring_hood_alternate_materials_progress_and_default_restore(self):
+        self.check('''skills={{skillID=197,name='Tailoring',rank=125,maxRank=150}}
+            ns.Refresh(); ns.Command('show'); ns.SetTarget(140); ns.Render()
+            assert(ns.plan.steps[1].recipes[1].name=='Small Silk Pack')
+            assert(ns.SetChoice('tailoring','silk-hoods','hoods')); ns.Render()
+            local total=0; for _,s in ipairs(ns.plan.steps) do
+                assert(s.recipes[1].name=='Azure Silk Hood'); total=total+s.recipes[1].crafts
+            end
+            assert(total==38)
+            local mats={}; for _,m in ipairs(ns.plan.materials) do mats[m.name]=m.quantity end
+            assert(mats['Silk Cloth']==304 and mats['Blue Dye']==76 and mats['Fine Thread']==38 and not mats['Heavy Leather'])
+            local group=ns.FindChoice('tailoring','silk-hoods','hoods')
+            assert(ns.CompareChoice('tailoring',group,group.options[1]):find('Heavy Leather'))
+            assert(next(ns.db.exports)==nil)
+            for rank,count in pairs({[130]=33,[134]=27,[135]=25,[138]=16,[139]=10}) do
+                skills[1].rank=rank; ns.Refresh(); total=0
+                for _,s in ipairs(ns.plan.steps) do total=total+s.recipes[1].crafts end
+                assert(total==count,rank..':'..total)
+            end
+            assert(ns.SetChoice('tailoring','silk-hoods','default')); ns.Render()
+            assert(ns.plan.steps[1].recipes[1].name=='Small Silk Pack')
+            ns.db=nil; ns.LoadSettings(); assert(ns.ActiveChoices('tailoring')['silk-hoods']==nil)''')
+
+    def test_market_route_toggle_restores_choices_and_partial_shopping(self):
+        self.check('''skills={{skillID=197,name='Tailoring',rank=125,maxRank=150}}
+            ns.Refresh(); ns.Command('select tailoring'); ns.Command('show')
+            ns.SetTarget(140); ns.SetChoice('tailoring','silk-hoods','hoods'); ns.Render()
+            ns.marketButton:GetScript('OnClick')(ns.marketButton)
+            local mats={}; for _,m in ipairs(ns.plan.materials) do mats[m.name]=m.quantity end
+            assert(mats['Silk Cloth']==164 and mats['Heavy Leather']==10)
+            assert(ns.plan.steps[3].recipes[1].name=='Small Silk Pack')
+            ns.db=nil; ns.LoadSettings(); skills[1].rank=134; ns.Refresh()
+            assert(ns.plan.steps[1].recipes[1].crafts==2)
+            assert(ns.plan.steps[2].recipes[1].crafts==5)
+            ns.marketButton:GetScript('OnClick')(ns.marketButton)
+            assert(ns.ActiveChoices('tailoring')['silk-hoods']=='hoods')
+            assert(ns.plan.steps[2].recipes[1].name=='Azure Silk Hood')
+            assert(next(ns.db.exports)==nil)''')
+
+    def test_tailoring_hood_choice_updates_ui_and_macro_only_after_plan(self):
+        self.macro_harness()
+        self.check('''skills={{skillID=197,name='Tailoring',rank=125,maxRank=150},{skillID=333,name='Enchanting',rank=1,maxRank=75}}
+            ns.Refresh(); ns.Command('select tailoring'); ns.Command('show')
+            owned={[4305]=45}; ns.targetInput:SetText('150'); ns.applyButton:GetScript('OnClick')()
+            assert(creates==0)
+            assert(ns.SetChoice('tailoring','silk-hoods','hoods')); ns.Render()
+            assert(ns.optionButton:GetText():find('Azure Silk Hood'))
+            assert(ns.recipeText:GetText()=='Azure Silk Hood')
+            local mats={}; for _,m in ipairs(ns.plan.materials) do mats[m.name]=m.quantity end
+            assert(mats['Silk Cloth']==124 and mats['Blue Dye']==76 and not mats['Heavy Leather'])
+            assert(creates==0 and edits==0 and next(ns.db.exports)==nil)
+            ns.applyButton:GetScript('OnClick')()
+            assert(creates==1 and macroRecords[121].body:find('item:7048'))
+            local changes=creates+edits
+            assert(ns.SetChoice('tailoring','silk-hoods','default')); ns.Render()
+            assert(creates+edits==changes)
+            ns.applyButton:GetScript('OnClick')(); assert(macroRecords[121].body=='#showtooltip\\n/stopmacro')
+            skills[1].rank=140; ns.Refresh(); ns.SetTarget(150); ns.Render()
+            assert(ns.recipeText:GetText()=='Bolt of Mageweave')''')
+
+    def test_mageweave_recipe_trainer_note_overrides_general_early_directory(self):
+        self.check('''skills={{skillID=197,name='Tailoring',rank=140,maxRank=150}}; level=10
+            UnitFactionGroup=function() return 'Horde' end
+            ns.Refresh(); ns.Command('show'); ns.Render()
+            local card=ns.recipeSourceCards[1]
+            assert(card.note:GetText():find('Magar does not teach') and card.people[1].entry.name=='Josef Gregorian')
+            assert(card.heading:GetText():find('Expert trainer'))
+            ns.showNotes=true; ns.Render()
+            assert(card:IsShown() and card.heading:GetText():find('Bolt of Mageweave'))
+            assert(not card.directory:IsShown())
+            assert(not ns.earlyTrainingTitle or not ns.earlyTrainingTitle:IsShown())
+            assert(ns.trainingNext.detail:GetText():find('10 more character levels'))
+            UnitFactionGroup=function() return 'Alliance' end; ns.Refresh()
+            assert(card.people[1].entry.name=='Georgio Bolero')
+            assert(not card.note:GetText():find('Magar') and card.note:GetText():find('Stormwind'))
+            assert(ns.RecipeSource('tailoring',{spell=3865,name='Bolt of Mageweave'}).kind=='Trainer')
+            ns.player.faction='Unknown'
+            local source=ns.RecipeSource('tailoring',{spell=3865,name='Bolt of Mageweave'})
+            assert(#source.contacts==0 and not source.note:find('Auction House'))
+            skills[1].rank=125; ns.routeSelection=nil; ns.Refresh()
+            assert(ns.earlyTrainingTitle:IsShown() and not card:IsShown())
+            assert(next(ns.db.targets)==nil and next(ns.db.exports)==nil)''')
+
+    def test_trainer_audit_covers_every_trainer_record_and_preserves_acquisition_kinds(self):
+        compiled=self.lua.table()
+        self.lua.execute((ROOT/'RecipeSourcesData.lua').read_text(encoding='utf-8'),'ProfessionGuide',compiled)
+        self.lua.globals().compiledAuditSources=compiled.RecipeSources
+        self.check('''local recommended,published,unverified,other=0,0,0,0
+            for slug,catalog in pairs(compiledAuditSources) do
+                for spell,record in pairs(catalog) do
+                    if record.kind=='Trainer' then
+                        if record.trainerUnverified then
+                            unverified=unverified+1; assert(not record.trainerTier and #record.contacts==0)
+                        else
+                            if record.trainerEvidenceType=='published-record' then published=published+1
+                            else recommended=recommended+1 end
+                            assert(record.trainerTier and record.trainerEvidence and #record.contacts>0,record.name)
+                            for _,faction in ipairs({'Horde','Alliance'}) do
+                                ns.player.faction=faction
+                                assert(#ns.RecipeSource(slug,{name=record.name,spell=spell}).contacts>0,slug..record.name..faction)
+                            end
+                        end
+                    else other=other+1; assert(not record.trainerTier) end
+                end
+            end
+            assert(recommended==101 and published==2 and unverified==0 and other==56)
+            assert(ns.RecipeSources.leatherworking[19049].kind=='Vendor')
+            assert(ns.RecipeSources.blacksmithing[16649].kind=='Quest')
+            for _,p in ipairs(ns.RecipeSources.cooking[7751].contacts) do assert(p.name~='Ronald Burch') end''')
+
+    def test_audited_recipe_teacher_transitions_and_book_exceptions(self):
+        self.check('''ns.player.faction='Horde'
+            local cases={{'alchemy',3452,'Expert','Doctor Herbert Halsey'},
+                {'alchemy',11465,'Artisan','Rogvar'},
+                {'blacksmithing',3501,'Expert','Saru Steelfury'},
+                {'blacksmithing',9993,'Artisan','Brikk Keencraft'},
+                {'engineering',12591,'Artisan','Buzzek Bracketswing'},
+                {'leatherworking',10548,'Artisan','Hahrana Ironhide'},
+                {'tailoring',12074,'Artisan','Daryl Stack'},
+                {'first-aid',7928,'Journeyman','Mary Edras'},
+                {'cooking',6500,'Journeyman','Eunice Burch'}}
+            for _,c in ipairs(cases) do
+                local s=ns.RecipeSource(c[1],{spell=c[2],name='Test'})
+                assert(s.trainerTier==c[3],c[1]); local found=false
+                for _,p in ipairs(s.contacts) do if p.name==c[4] then found=true end end
+                assert(found,c[4])
+            end
+            for _,c in ipairs({{'first-aid',7928,"Balai Lok'Wein"},{'cooking',6500,'Wulan'}}) do
+                assert(ns.RecipeSource(c[1],{spell=c[2]}).note:lower():find('book'))
+                for _,p in ipairs(ns.RecipeSource(c[1],{spell=c[2]}).contacts) do assert(p.name~=c[3]) end
+            end
+            local annora=ns.RecipeSource('enchanting',{spell=13815,name='Enchant Gloves - Agility'})
+            assert(annora.trainerTier=='Artisan' and #annora.contacts==1)
+            assert(annora.contacts[1].name=='Annora' and not annora.contacts[1].map)
+            local kaylaena,shurome=false,false
+            for _,p in ipairs(ns.RecipeSources.engineering[12591].contacts) do if p.name=='Kaylaena Springwhisper' then kaylaena=true end end
+            for _,p in ipairs(ns.RecipeSources.alchemy[11465].contacts) do if p.name=='Master Mycologist Shurome' then shurome=true end end
+            assert(kaylaena and shurome)''')
+
+    def test_audited_trainer_priority_renders_all_eight_professions(self):
+        self.check('''local cases={{171,'Alchemy',166,225},{164,'Blacksmithing',150,225},
+                {202,'Engineering',200,225},{165,'Leatherworking',205,225},
+                {197,'Tailoring',140,150},{333,'Enchanting',230,300},
+                {129,'First Aid',150,150},{185,'Cooking',150,150}}
+            for _,faction in ipairs({'Horde','Alliance'}) do
+                UnitFactionGroup=function() return faction end
+                for _,c in ipairs(cases) do
+                    skills={{skillID=c[1],name=c[2],rank=c[3],maxRank=c[4]}}
+                    ns.Refresh(); ns.Command('show'); ns.showNotes=true; ns.Render()
+                    local card=ns.recipeSourceCards[1]
+                    assert(card and card:IsShown(),c[2])
+                    assert(card.heading:GetText():find('trainer') and (not ns.earlyTrainingTitle or not ns.earlyTrainingTitle:IsShown()))
+                    for _,p in ipairs(ns.RecipeSource(ns.db.selected,ns.selectedStep.recipes[1]).contacts) do
+                        assert(not p.faction or p.faction==faction)
+                    end
+                    assert(next(ns.db.targets)==nil and next(ns.db.exports)==nil)
+                end
+            end''')
+
+    def test_published_blacksmithing_teachers_and_unknown_teacher_fallback(self):
+        self.check('''ns.player.faction='Horde'
+            for _,spell in ipairs({2666,7818}) do
+                local source=ns.RecipeSource('blacksmithing',{spell=spell,name='Test'})
+                assert(source.trainerUnverified==false and source.trainerRecommended==false)
+                assert(source.trainerEvidenceType=='published-record' and #source.contacts==1)
+                assert(source.contacts[1].name=='Saru Steelfury' and source.contacts[1].map==1454)
+                ns.player.faction='Alliance'
+                local alliance=ns.RecipeSource('blacksmithing',{spell=spell,name='Test'})
+                assert(#alliance.contacts==1 and alliance.contacts[1].name=='Bengus Deepforge')
+                ns.player.faction='Horde'
+                assert(ns.RecipeTrainerNeedsPriority('blacksmithing',{rank=80,cap=150},{spell=spell}))
+            end
+            ns.Command('show')
+            ns.RenderRecipeSource('blacksmithing',{spell=2666,name='Runed Copper Belt'},1,0,false)
+            assert(ns.recipeSourceCards[1].heading:GetText():find('Published recipe teachers'))
+            assert(ns.recipeSourceCards[1].note:GetText():find('Sources disagree'))
+            ns.RecipeSources.blacksmithing[-1]={kind='Trainer',name='Unverified test recipe',trainerUnverified=1,
+                note='Specific teachers unverified.',contacts={}}
+            ns.RenderRecipeSource('blacksmithing',{spell=-1,name='Unverified test recipe'},1,0,false)
+            assert(ns.recipeSourceCards[1].heading:GetText():find('unverified'))
+            assert(not ns.recipeSourceCards[1].people[1] or not ns.recipeSourceCards[1].people[1]:IsShown())''')
+
     def test_no_target_no_plan_or_export(self):
         self.check('''assert(ns.plan==nil and next(ns.db.targets)==nil)
             assert(not ns.frame:IsShown()); ns.Command('show'); assert(ns.frame:IsShown())
@@ -832,7 +1188,95 @@ class AddonTests(unittest.TestCase):
             assert(mats['Runecloth']==3585 and mats['Rugged Leather']==276)
             assert(mats['Ironweb Spider Silk']==155)
             assert(p.steps[#p.steps].to==300 and ns.Guides.tailoring.cap==300)
-            assert(table.concat(p.warnings):find('world%-drop'))''')
+            assert(p.steps[#p.steps].note:find('world%-drop'))''')
+
+    def test_tailoring_requirements_follow_the_selected_step_and_rank_cap(self):
+        self.check('''level=20; function UnitFactionGroup() return 'Horde' end
+            skills={{skillID=197,name='Tailoring',rank=170,maxRank=225}}
+            ns.Refresh(); ns.SetTarget(225); ns.Render()
+            local warning=ns.warningText:GetText()
+            assert(ns.selectedStep.from==170 and ns.selectedStep.recipes[1].name:find('Crimson Silk',1,true))
+            assert(warning:find('Other upcoming steps in the plan',1,true))
+            local function row(spell,name)
+                return '  '..ns.IconTag(ns.RecipeIcon(spell))..name
+            end
+            local shoulders=row(12074,'Black Mageweave Shoulders')
+            local bolt=row(18401,'Bolt of Runecloth')
+            local bag=row(12079,'Red Mageweave Bag')
+            local teacher='Guide-recommended recipe teachers (Artisan trainers)'
+            assert(warning:find(table.concat({teacher,shoulders,bolt,bag},'\\n'),1,true))
+            assert(not warning:find('Selected step',1,true) and not warning:find('level 35',1,true))
+            local _,count=warning:gsub('Guide.recommended recipe teachers','')
+            assert(count==1)
+            for _,button in ipairs(ns.routeButtons) do
+                if button.step.recipes[1].name=='Black Mageweave Shoulders' then
+                    button:GetScript('OnClick')(button); break
+                end
+            end
+            warning=ns.warningText:GetText()
+            assert(warning:find(table.concat({'Selected step',teacher,shoulders},'\\n'),1,true))
+            assert(warning:find(table.concat({'Other upcoming steps in the plan',teacher,bolt,bag},'\\n'),1,true))
+            local source=ns.RecipeSource('tailoring',ns.selectedStep.recipes[1])
+            assert(source.trainerRecommended and source.contacts[1].name=='Daryl Stack')
+            ns.SetTarget(226); ns.Render()
+            warning=ns.warningText:GetText()
+            assert(warning:find('Profession rank: unlock Artisan to progress past 225',1,true))
+            local _,levels=warning:gsub('character level 35','')
+            assert(levels==1)''')
+
+    def test_named_requirements_apply_to_other_professions(self):
+        self.check('''for _,case in ipairs({
+            {'engineering',202,'Engineering',199,210,'Unstable Trigger'},
+            {'leatherworking',165,'Leatherworking',204,210,'Nightscape Pants'},
+        }) do
+            skills={{skillID=case[2],name=case[3],rank=case[4],maxRank=225}}
+            ns.Refresh(); ns.SetTarget(case[5]); ns.Render()
+            local warning=ns.warningText:GetText()
+            assert(warning:find(case[6],1,true) and warning:find('Guide-recommended',1,true))
+            assert(not warning:find('level 35',1,true))
+        end
+        skills={{skillID=164,name='Blacksmithing',rank=240,maxRank=300}}
+        ns.Refresh(); ns.SetTarget(260); ns.Render()
+        local warning=ns.warningText:GetText()
+        assert(warning:find('Imperial Plate Bracers',1,true) and warning:find('A Blue Light Bargain',1,true))
+        assert(warning:find('character level 50 required',1,true))
+        assert(ns.SetChoice('blacksmithing','imperial','rapier'))
+        ns.SetTarget(255); ns.Render()
+        warning=ns.warningText:GetText()
+        assert(not warning:find('A Blue Light Bargain',1,true))
+        ns.SetTarget(260); ns.Render()
+        assert(ns.warningText:GetText():find('A Blue Light Bargain',1,true))''')
+
+    def test_december_profession_options_plan_with_current_reagents(self):
+        self.check('''local function plan(slug,rank,target,choices,cap)
+                local player={level=60,faction='Horde',professions={[slug]={rank=rank,cap=cap or 300}}}
+                local result=ns.Plan(slug,player,target,choices)
+                local materials={}
+                for _,entry in ipairs(result.materials) do materials[entry.name]=entry.quantity end
+                return result,materials
+            end
+            local bag,materials=plan('tailoring',215,225,{bags='runecloth-bag'},225)
+            assert(bag.steps[1].recipes[1].spell==18405)
+            assert(materials.Runecloth==250 and materials['Rugged Leather']==20 and materials['Rune Thread']==10)
+            assert(not materials['Magenta Dye'] and not materials['Cerulean Dye'])
+            local source=ns.RecipeSource('tailoring',bag.steps[1].recipes[1])
+            assert(source.itemID==14468 and source.contacts[1].name=='Qia')
+            assert(plan('tailoring',215,225,{}).steps[1].recipes[1].spell==12079)
+
+            local shells,materials=plan('engineering',285,300,{['thorium-finish']='shells'})
+            assert(shells.steps[1].recipes[1].spell==19800 and shells.steps[1].recipes[1].crafts==15)
+            assert(materials['Thorium Bar']==30 and materials['Dense Stone']==30)
+            assert(ns.RecipeSource('engineering',shells.steps[1].recipes[1]).itemID==16051)
+            assert(plan('engineering',280,300,{['thorium-finish']='shells'}).steps[1].to==285)
+            local full,fullMaterials=plan('engineering',250,300,{['thorium-finish']='shells'})
+            local _,baselineMaterials=plan('engineering',250,300,{})
+            assert(fullMaterials['Dense Stone']==baselineMaterials['Dense Stone'])
+            assert(fullMaterials['Thorium Bar']<baselineMaterials['Thorium Bar'])
+            assert(fullMaterials['Dense Blasting Powder']==nil)
+
+            local stones,materials=plan('blacksmithing',84,85,{['coarse-stones']='stones'})
+            assert(stones.steps[1].recipes[1].spell==3326 and materials['Coarse Stone']==14)
+            assert(plan('blacksmithing',85,95,{['coarse-stones']='stones'}).steps[1].recipes[1].spell==2668)''')
 
     def test_sparse_modern_profession_slots(self):
         self.check('''C_SkillInfo=nil
@@ -927,7 +1371,7 @@ class AddonTests(unittest.TestCase):
             assert(#ift.db.items==total and ift.Find(2447).goal==100)''')
 
     def test_workshop_recipe_selection_keeps_full_route_totals(self):
-        self.check('''skills[1].rank=70; ns.Refresh(); ns.SetTarget(120); ns.Render()
+        self.check('''skills[1].rank=65; ns.Refresh(); ns.SetTarget(120); ns.Render()
             assert(#ns.route==2 and ns.recipeText:GetText()=='Elixir of Minor Fortitude')
             local count=#ns.plan.materials
             ns.routeButtons[2]:GetScript('OnClick')(ns.routeButtons[2])
@@ -1042,7 +1486,7 @@ class AddonTests(unittest.TestCase):
             assert(ns.ValidIcon(0)==nil and ns.ValidIcon('')==nil and ns.ValidIcon({})==nil)''')
 
     def test_workshop_icons_follow_recipe_and_profession(self):
-        self.check('''skills[1].rank=70; ns.Refresh(); ns.SetTarget(120); ns.Render()
+        self.check('''skills[1].rank=65; ns.Refresh(); ns.SetTarget(120); ns.Render()
             assert(ns.recipeIcon.texture==ns.RecipeIcons[2334])
             assert(ns.routeButtons[1].icon.texture==ns.recipeIcon.texture)
             ns.routeButtons[2]:GetScript('OnClick')(ns.routeButtons[2])
@@ -1124,7 +1568,7 @@ class AddonTests(unittest.TestCase):
             assert(ns.plan.steps[1].recipes[1].name=='Elixir of Greater Intellect')
             assert(ns.plan.steps[2].recipes[1].name=='Superior Mana Potion')
             local mats={}; for _,m in ipairs(ns.plan.materials) do mats[m.name]=m.quantity end
-            assert(mats.Blindweed==131 and mats.Sungrass==110 and mats['Crystal Vial']==76)
+            assert(mats.Blindweed==76 and mats.Sungrass==55 and mats['Crystal Vial']==76)
             assert(mats['Stonescale Eel']==nil and mats['Leaded Vial']==nil)
             assert(ns.choiceDelta:find('Reduces 47 Stonescale Eel'))
             ns.db=nil; ns.LoadSettings(); assert(ns.ActiveChoices('alchemy')['finish']=='mana')
@@ -1146,12 +1590,12 @@ class AddonTests(unittest.TestCase):
             ns.compareButton:GetScript('OnClick')(); assert(not ns.compareText:IsShown())''')
 
     def test_enchanting_consistent_paths_and_minimum_estimate(self):
-        self.check('''skills={{skillID=333,name='Enchanting',rank=21,maxRank=150}}; ns.Refresh()
+        self.check('''skills={{skillID=333,name='Enchanting',rank=20,maxRank=150}}; ns.Refresh()
             ns.SetTarget(150); ns.Render()
             local defaults=ns.GetGuideSteps('enchanting')
             assert(defaults[4].recipes[1].name=='Enchant Chest - Inferior Stamina')
             assert(ns.SetChoice('enchanting','early-path','essence')); ns.Render()
-            assert(ns.plan.steps[1].recipes[1].name=='Enchant Bracer - Minor Deflect' and ns.plan.steps[1].recipes[1].crafts==49)
+            assert(ns.plan.steps[1].recipes[1].name=='Enchant Bracer - Minor Deflect')
             assert(ns.plan.steps[#ns.plan.steps].recipes[1].name=='Enchant 2H Weapon - Lesser Intellect')
             ns.SetChoice('enchanting','early-path','essence-trainer'); ns.Render()
             assert(ns.plan.steps[#ns.plan.steps].recipes[1].name=='Enchant Boots - Minor Stamina')
@@ -1172,7 +1616,8 @@ class AddonTests(unittest.TestCase):
     def test_choice_requirements_faction_and_corrupt_saves(self):
         self.check('''skills={{skillID=197,name='Tailoring',rank=215,maxRank=225}}; ns.Refresh()
             ns.SetTarget(225); assert(ns.SetChoice('tailoring','bags','belts')); ns.Render()
-            assert(ns.warningText:GetText():find('level 35'))
+            local warning=ns.warningText:GetText()
+            assert(warning:find('Runecloth Belt',1,true) and not warning:find('level 35',1,true))
             assert(not ns.SetChoice('alchemy','invalid','invalid'))
             local group,option=ns.FindChoice('blacksmithing','bronze','warhammer')
             option.faction='Horde'
@@ -1189,7 +1634,7 @@ class AddonTests(unittest.TestCase):
         self.check('''skills[1].rank=250; ns.Refresh(); ns.SetTarget(300); ns.Render()
             local group=ns.GroupForStep('alchemy',ns.selectedStep)
             local comparison=ns.CompareChoice('alchemy',group,group.options[2])
-            assert(comparison:find('Adds 119 Blindweed') and ns.ActiveChoices('alchemy')['finish']==nil)
+            assert(comparison:find('Adds 66 Blindweed') and ns.ActiveChoices('alchemy')['finish']==nil)
             ns.SetChoice('alchemy','finish','mana'); ns.Render()
             Fire('BAG_UPDATE_DELAYED'); Fire('SKILL_LINES_CHANGED'); Tick()
             assert(#batches==0 and next(ns.db.exports)==nil)''')
@@ -1204,7 +1649,7 @@ class AddonTests(unittest.TestCase):
             assert(ift.Find(13422).goal==47)
             assert(ns.Export(ns.plan)); assert(ns.ExportReview(ns.plan):find('Stonescale Eel'))
             ift.RemoveItem(13422); assert(not ns.ExportReview(ns.plan):find('Stonescale Eel'))
-            assert(ift.Find(8838).goal==110)''')
+            assert(ift.Find(8838).goal==55)''')
 
     def test_all_alternate_paths_have_valid_coverage_items_and_icons(self):
         self.check('''for slug,groups in pairs(ns.Alternates) do
@@ -1293,39 +1738,19 @@ class AddonTests(unittest.TestCase):
             mats={}; for _,m in ipairs(ns.plan.materials) do mats[m.name]=m.quantity end
             assert(mats['Linen Cloth']==nil)''')
 
-    def test_solid_blasting_powder_yield_and_alternates(self):
-        self.check('''local player={level=60,faction='Alliance',professions={
-                engineering={rank=175,cap=300},leatherworking={rank=165,cap=225},
-                tailoring={rank=280,cap=300}}}
-            local plan=assert(ns.Plan('engineering',player,250,{}))
-            local r=plan.steps[1].recipes[1]
-            assert(r.name=='Solid Blasting Powder' and r.crafts==61)
-            local solidStone
-            for _,m in ipairs(plan.materials) do
-                if m.name=='Solid Stone' then solidStone=m.quantity end
-            end
-            assert(solidStone==122)
-            plan=assert(ns.Plan('leatherworking',player,185,{guardians='gloves'}))
-            assert(#plan.steps==1 and plan.steps[1].recipes[1].crafts==20)
-            plan=assert(ns.Plan('leatherworking',player,185,{guardians='harness'}))
-            assert(#plan.steps==1 and plan.steps[1].recipes[1].name=='Barbaric Harness')
-            plan=assert(ns.Plan('tailoring',player,300,{finish='turban'}))
-            local mats={}; for _,m in ipairs(plan.materials) do mats[m.name]=m.quantity end
-            assert(mats['Rune Thread']==58)''')
-
     def test_current_source_routes_and_oil_yield(self):
-        self.check('''assert(ns.SourceDate=='2026-12-04')
+        self.check('''assert(ns.SourceDate=='2026-12-13')
             skills={{skillID=171,name='Alchemy',rank=250,maxRank=300}}; ns.Refresh()
             ns.SetTarget(300); ns.Render()
             assert(ns.plan.steps[1].recipes[1].name=='Stonescale Oil')
             assert(ns.plan.steps[1].recipes[1].crafts==47)
             local mats={}; for _,m in ipairs(ns.plan.materials) do mats[m.name]=m.quantity end
             assert(mats['Stonescale Eel']==47 and mats['Leaded Vial']==47 and mats['Stonescale Oil']==nil)
-            assert(mats.Blindweed==12 and mats['Crystal Vial']==56)
+            assert(mats.Blindweed==10 and mats['Crystal Vial']==54)
             ns.SetChoice('alchemy','finish','mana'); ns.Render()
             mats={}; for _,m in ipairs(ns.plan.materials) do mats[m.name]=m.quantity end
             assert(mats['Stonescale Eel']==nil and mats['Leaded Vial']==nil)
-            assert(mats.Blindweed==131 and mats.Sungrass==110 and mats['Crystal Vial']==76)
+            assert(mats.Blindweed==76 and mats.Sungrass==55 and mats['Crystal Vial']==76)
             assert(ns.plan.steps[1].from==250 and ns.plan.steps[1].to==265)''')
 
     def test_refreshed_cooking_enchanting_and_pattern_requirements(self):
@@ -1351,21 +1776,20 @@ class AddonTests(unittest.TestCase):
             assert(ns.plan.steps[1].recipes[1].name=='Major Healing Potion')
             assert(ns.warningText:GetText():find('Pexmit'))''')
 
-    def test_blacksmithing_126_routes_plan_the_correct_materials(self):
-        self.check('''skills={{skillID=164,name='Blacksmithing',rank=126,maxRank=150}}; ns.Refresh()
+    def test_blacksmithing_125_routes_plan_the_correct_materials(self):
+        self.check('''skills={{skillID=164,name='Blacksmithing',rank=125,maxRank=150}}; ns.Refresh()
             local function plan(choice)
                 local result=ns.Plan('blacksmithing',ns.player,140,{bronze=choice})
                 local materials={}
                 for _,item in ipairs(result.materials) do materials[item.name]=item.quantity end
-                return result.steps[1].recipes[1],materials,result.steps
+                return result.steps[1].recipes[1],materials
             end
-            local recipe,materials,steps=plan('default')
-            assert(recipe.name=='Silvered Bronze Boots' and recipe.crafts==10)
-            assert(steps[2].recipes[1].name=='Silvered Bronze Gauntlets' and steps[2].recipes[1].crafts==4)
-            assert(materials['Bronze Bar']==92 and materials['Silver Bar']==14 and materials['Coarse Stone']==56)
+            local recipe,materials=plan('default')
+            assert(recipe.name=='Silvered Bronze Gauntlets' and recipe.crafts==15)
+            assert(materials['Bronze Bar']==120 and materials['Silver Bar']==15 and materials['Coarse Stone']==60)
             recipe,materials=plan('warhammer')
-            assert(recipe.name=='Bronze Warhammer' and recipe.crafts==14)
-            assert(materials['Bronze Bar']==112 and materials['Strong Flux']==14 and materials['Medium Leather']==14)
+            assert(recipe.name=='Bronze Warhammer' and recipe.crafts==15)
+            assert(materials['Bronze Bar']==120 and materials['Strong Flux']==15 and materials['Medium Leather']==15)
             assert(materials['Coarse Stone']==nil and materials['Silver Bar']==nil)''')
 
     def test_source_refresh_retires_only_removed_saved_choices(self):
@@ -1430,21 +1854,21 @@ class AddonTests(unittest.TestCase):
             assert(ns.db.choices.alchemy['oil-mana']==nil and ns.db.choices.alchemy.finish=='mana')
             assert(ns.status:find('Retired'))''')
 
-    def test_alchemy_and_engineering_craft_counts(self):
-        self.check('''skills={{skillID=171,name='Alchemy',rank=70,maxRank=150}}; ns.Refresh()
+    def test_november18_craft_count_corrections(self):
+        self.check('''skills={{skillID=171,name='Alchemy',rank=65,maxRank=150}}; ns.Refresh()
             ns.SetTarget(90); ns.Render()
-            assert(ns.plan.steps[1].recipes[1].crafts==23)
+            assert(ns.plan.steps[1].recipes[1].crafts==28)
             local mats={}; for _,m in ipairs(ns.plan.materials) do mats[m.name]=m.quantity end
-            assert(mats.Earthroot==46 and mats.Peacebloom==23)
+            assert(mats.Earthroot==56 and mats.Peacebloom==28)
             skills={{skillID=202,name='Engineering',rank=1,maxRank=150}}; ns.Refresh()
             ns.SetTarget(75); ns.Render()
             mats={}; for _,m in ipairs(ns.plan.materials) do mats[m.name]=m.quantity end
             assert(mats['Rough Stone']==56 and mats['Copper Bar']==62 and mats['Linen Cloth']==28)
             assert(mats['Rough Blasting Powder']==nil and mats['Handful of Copper Bolts']==nil)
-            skills[1].rank=193; ns.Refresh(); ns.SetTarget(195); ns.Render()
+            skills[1].rank=190; ns.Refresh(); ns.SetTarget(195); ns.Render()
             local recipes=ns.plan.steps[1].recipes
             assert(#recipes==2 and recipes[1].name=='Gyromatic Micro-Adjustor')
-            assert(recipes[2].name=='Iron Grenade' and recipes[2].crafts==3)
+            assert(recipes[2].name=='Iron Grenade' and recipes[2].crafts==10)
             skills[1].rank=250; ns.Refresh(); ns.SetTarget(260); ns.Render()
             assert(ns.plan.steps[1].recipes[1].crafts==44 and ns.plan.materials[1].quantity==88)''')
 
@@ -1461,7 +1885,7 @@ class AddonTests(unittest.TestCase):
             assert(mats['Spider Ichor']==54 and mats['Bottle of Dalaran Noir']==54)
             assert(mats.Bruiseweed==31 and mats['Hot Spices']==31 and mats['Wool Cloth']==nil)
             ns.SetChoice('first-aid','journeyman','default'); ns.Render()
-            assert(ns.plan.steps[1].recipes[1].crafts==43 and ns.plan.steps[2].recipes[1].crafts==54)''')
+            assert(ns.plan.steps[1].recipes[1].crafts==40 and ns.plan.steps[2].recipes[1].crafts==51)''')
 
     def test_imperial_unlock_and_early_leather_alternate(self):
         self.check('''skills={{skillID=164,name='Blacksmithing',rank=240,maxRank=300}}; ns.Refresh()

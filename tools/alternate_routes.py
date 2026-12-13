@@ -38,7 +38,7 @@ def build(guides, soups, recipe, items):
     add('alchemy','finish','Oil or mana finishing path',[[250,300]],'Stonescale Oil, then Greater Defense',
         o('mana','Greater Intellect, then Superior Mana Potion',[b(250,300,
             s(250,265,'21x Elixir of Greater Intellect - 21 Blindweed, 21 Khadgar\'s Whisker, 21 Crystal Vial'),
-            s(265,300,'55x Superior Mana Potion - 110 Sungrass, 110 Blindweed, 55 Crystal Vial'))],
+            s(265,300,'55x Superior Mana Potion - 55 Sungrass, 55 Blindweed, 55 Crystal Vial'))],
           'Changes 250-300 together. Skip Stonescale Oil. Superior Mana recipe: Algernon (Undercity) or Ulthir (Darnassus).'))
     bronze,warhammer=source_alternate('blacksmithing','Silvered Bronze Boots','Bronze Warhammer')
     bronze_start=bronze['from']
@@ -177,8 +177,7 @@ def build(guides, soups, recipe, items):
             s(275,300,'39x Runic Leather Headband - 546 Rugged Leather, 390 Runecloth, 39 Rune Thread'))],
           'Requires the Wicked Leather Headband pattern.'))
     add('tailoring','bags','Bags or belts',[[215,225]],'Mageweave Bag',
-        o('belts','Runecloth Belt',[b(215,225,s(215,225,'10x Runecloth Belt - 30 Bolt of Runecloth, 10 Rune Thread'))],
-          'Requires Artisan Tailoring, even though this step is below 225.',35))
+        o('belts','Runecloth Belt',[b(215,225,s(215,225,'10x Runecloth Belt - 30 Bolt of Runecloth, 10 Rune Thread'))]))
     add('tailoring','finish','Final tailoring recipe',[[280,300]],'Runecloth Shoulders',
         o('turban','Wizardweave Turban',[b(280,300,s(280,300,'58x Wizardweave Turban - 348 Bolt of Runecloth, 232 Dream Dust, 58 Star Ruby, 58 Rune Thread'))],
           'Requires a rare pattern; check availability before buying materials. Both 280-300 options depend on world-drop patterns.'))

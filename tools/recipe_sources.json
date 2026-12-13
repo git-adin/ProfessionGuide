@@ -5,15 +5,15 @@
     "Elixir of Greater Defense": {"kind":"Vendor","note":"Buy Recipe: Elixir of Superior Defense; it teaches Elixir of Greater Defense in Forever.","people":[{"name":"Kor'geld","location":"Orgrimmar","faction":"Horde"},{"name":"Soolie Berryfizz","location":"Ironforge","faction":"Alliance"}]},
     "Superior Mana Potion": {"kind":"Vendor","note":"Recipe: Superior Mana Potion.","people":[{"name":"Algernon","location":"Undercity","faction":"Horde"},{"name":"Ulthir","location":"Darnassus","faction":"Alliance"}]},
     "Philosopher's Stone": {"kind":"Vendor","note":"Recipe: Philosopher's Stone. Keep the stone for transmutes.","people":[{"name":"Alchemist Pestlezugg","location":"Gadgetzan, Tanaris"}]},
-    "Transmute: Iron to Gold": {"kind":"Vendor","note":"Recipe: Transmute Iron to Gold. This transmute has its own one-hour cooldown.","people":[{"name":"Alchemist Pestlezugg","location":"Gadgetzan, Tanaris"}]},
-    "Transmute: Mithril to Truesilver": {"kind":"Vendor","note":"Recipe: Transmute Mithril to Truesilver. This transmute has its own one-hour cooldown.","people":[{"name":"Alchemist Pestlezugg","location":"Gadgetzan, Tanaris"}]}
+    "Transmute: Iron to Gold": {"kind":"Vendor","note":"Recipe: Transmute Iron to Gold.","people":[{"name":"Alchemist Pestlezugg","location":"Gadgetzan, Tanaris"}]},
+    "Transmute: Mithril to Truesilver": {"kind":"Vendor","note":"Recipe: Transmute Mithril to Truesilver.","people":[{"name":"Alchemist Pestlezugg","location":"Gadgetzan, Tanaris"}]}
   },
   "blacksmithing": {
+    "Runed Copper Belt":{"kind":"Trainer","trainerTier":"Recipe","trainerRecommended":false,"trainerUnverified":false,"trainerEvidenceType":"published-record","trainerEvidence":"ForeverDB's Runed Copper Belt teacher list, checked 2026-12-04; listed teachers, not a live character test.","trainerEvidenceURL":"https://foreverdb.net/item/2857","note":"Published recipe-teacher records list Saru Steelfury (Horde) and Bengus Deepforge (Alliance). These contacts identify teachers, not a required profession rank. Sources disagree on minimum skill; check the lesson's requirements with the trainer. Other teachers may also offer it.","people":[{"name":"Saru Steelfury","location":"Orgrimmar","faction":"Horde"},{"name":"Bengus Deepforge","location":"Ironforge","faction":"Alliance"}]},
+    "Silver Rod":{"kind":"Trainer","trainerTier":"Recipe","trainerRecommended":false,"trainerUnverified":false,"trainerEvidenceType":"published-record","trainerEvidence":"ForeverDB's Silver Rod teacher list, checked 2026-12-04; listed teachers, not a live character test.","trainerEvidenceURL":"https://www.foreverdb.app/en/forever/items/6338/silver-rod","note":"Published recipe-teacher records list Saru Steelfury (Horde) and Bengus Deepforge (Alliance). These contacts identify teachers, not a required profession rank. Sources disagree on minimum skill; check the lesson's requirements with the trainer. Other teachers may also offer it.","people":[{"name":"Saru Steelfury","location":"Orgrimmar","faction":"Horde"},{"name":"Bengus Deepforge","location":"Ironforge","faction":"Alliance"}]},
     "Mithril Spurs":{"kind":"World drop","note":"Plans: Mithril Spurs. Check the Auction House; no guaranteed vendor."},
     "Dazzling Mithril Rapier":{"kind":"World drop","note":"Plans: Dazzling Mithril Rapier. Check the Auction House."},
     "Runed Mithril Hammer":{"kind":"World drop","note":"Plans: Runed Mithril Hammer. Check the Auction House."},
-    "Thorium Boots":{"kind":"World drop","itemID":12693,"note":"Plans: Thorium Boots. Check the Auction House."},
-    "Thorium Helm":{"kind":"World drop","itemID":12694,"note":"Plans: Thorium Helm. Check the Auction House."},
     "Thorium Bracers":{"kind":"World drop","note":"Plans: Thorium Bracers. Check the Auction House."},
     "Thorium Belt":{"kind":"World drop","note":"Plans: Thorium Belt. Check the Auction House."},
     "Thorium Leggings":{"kind":"World drop","note":"Plans: Thorium Leggings. Check the Auction House."},
@@ -40,11 +40,6 @@
     "Thorium Shells":{"kind":"World drop","note":"Schematic: Thorium Shells. Check the Auction House."}
   },
   "leatherworking": {
-    "Tooled Leather Boots":{"kind":"Drop","note":"Pattern: Tooled Leather Boots. Recorded drop: Deadwood Shaman in Felwood."},
-    "Tooled Leather Bracers":{"kind":"Drop","note":"Pattern: Tooled Leather Bracers. Recorded drop: Putrid Gargoyle."},
-    "Blue Suede Shoulders":{"kind":"Drop","note":"Pattern: Blue Suede Shoulders. Recorded drop: Scarlet Hunter in Western Plaguelands."},
-    "Wicked Leather Headband":{"kind":"Drop","note":"Pattern: Wicked Leather Headband. Recorded drop: Jadefire Trickster in Felwood."},
-    "Wicked Leather Belt":{"kind":"Drop","note":"Pattern: Wicked Leather Belt. Recorded drop: Ghoul Ravener in Stratholme."},
     "Blue Suede Shoes":{"kind":"Drop","note":"Pattern: Blue Suede Shoes. Recorded drop: Dark Iron Taskmaster. Check the Auction House as an alternative."},
     "Blue Suede Hat":{"kind":"Drop","note":"Pattern: Blue Suede Hat. Recorded drop: Winterfall Den Watcher. Crafting also requires access to someone else's Sewing Machine before Leatherworking 300."},
     "Blue Suede Bracers":{"kind":"Drop","note":"Pattern: Blue Suede Bracers. Recorded drop: Blackrock Soldier in Burning Steppes. Check the Auction House as an alternative."},
@@ -53,6 +48,7 @@
     "Runic Leather Headband":{"kind":"Vendor","note":"Pattern: Runic Leather Headband. Binds when picked up; buy on your leatherworker.","people":[{"name":"Jase Farlane","location":"Light's Hope Chapel, Eastern Plaguelands"}]}
   },
   "tailoring": {
+    "Bolt of Mageweave":{"kind":"Trainer","trainerTier":"Expert","note":"Learn Bolt of Mageweave from an Expert Tailoring trainer, not a Journeyman trainer. Recipe training and the Expert rank upgrade are separate requirements.","factionNotes":{"Horde":"Magar does not teach this recipe. Visit Josef Gregorian in Undercity.","Alliance":"Visit Georgio Bolero in Stormwind City to learn this recipe."},"people":[{"name":"Josef Gregorian","location":"Undercity","faction":"Horde"},{"name":"Georgio Bolero","location":"Stormwind City","faction":"Alliance"}]},
     "Runecloth Gloves":{"kind":"Vendor","note":"Pattern: Runecloth Gloves. Binds when picked up; buy on your tailor.","people":[{"name":"Qia","location":"Everlook, Winterspring"}]},
     "Runecloth Cuffs":{"kind":"Vendor / Quest","note":"Pattern: Runecloth Cuffs. Vendor copy binds when picked up.","hordeNote":"Quest alternative: Threading a Solution, from Kal'tinzan in Elderwild, Mount Hyjal. Level 54, Tailoring, 6 Bolt of Runecloth; complete Final Death and Blight No More first.","people":[{"name":"Pexmit","location":"Mount Hyjal"},{"name":"Kal'tinzan","location":"Elderwild, Mount Hyjal","faction":"Horde"}]},
     "Mooncloth":{"kind":"Vendor","note":"Pattern: Mooncloth. Crafting requires a moonwell.","people":[{"name":"Qia","location":"Everlook, Winterspring"}]},
@@ -68,7 +64,7 @@
     "Heavy Runecloth Bandage":{"kind":"Trainer","note":"Learn at skill 290 from the Triage doctor.","people":[{"name":"Doctor Gregory Victor","location":"Hammerfall, Arathi Highlands","faction":"Horde"},{"name":"Doctor Gustaf VanHowzen","location":"Theramore, Dustwallow Marsh","faction":"Alliance"}]}
   },
   "cooking": {
-    "Brilliant Smallfish":{"kind":"Vendor","note":"Recipe: Brilliant Smallfish.","people":[{"name":"Sewa Mistrunner","location":"Thunder Bluff","faction":"Horde"},{"name":"Naal Mistrunner","location":"Thunder Bluff","faction":"Horde"},{"name":"Lizbeth Cromwell","location":"Undercity","faction":"Horde"},{"name":"Ronald Burch","location":"Undercity","faction":"Horde"},{"name":"Catherine Leland","location":"Stormwind City","faction":"Alliance"}]},
+    "Brilliant Smallfish":{"kind":"Vendor","verification":"Player checked in game on 2026-12-03: in Undercity, Lizbeth Cromwell sells this recipe; Ronald Burch does not.","note":"Recipe: Brilliant Smallfish.","people":[{"name":"Sewa Mistrunner","location":"Thunder Bluff","faction":"Horde"},{"name":"Naal Mistrunner","location":"Thunder Bluff","faction":"Horde"},{"name":"Lizbeth Cromwell","location":"Undercity","faction":"Horde"},{"name":"Catherine Leland","location":"Stormwind City","faction":"Alliance"}]},
     "Longjaw Mud Snapper":{"kind":"Vendor","note":"Recipe: Longjaw Mud Snapper.","people":[{"name":"Harn Longcast","location":"Mulgore","faction":"Horde"},{"name":"Naal Mistrunner","location":"Thunder Bluff","faction":"Horde"},{"name":"Lizbeth Cromwell","location":"Undercity","faction":"Horde"},{"name":"Tharynn Bouden","location":"Goldshire, Elwynn Forest","faction":"Alliance"},{"name":"Tansy Puddlefizz","location":"Ironforge","faction":"Alliance"}]},
     "Rainbow Fin Albacore":{"kind":"Vendor","note":"Recipe: Rainbow Fin Albacore.","people":[{"name":"Shankys","location":"Orgrimmar","faction":"Horde"},{"name":"Ronald Burch","location":"Undercity","faction":"Horde"},{"name":"Catherine Leland","location":"Stormwind City","faction":"Alliance"},{"name":"Heldan Galesong","location":"Darkshore","faction":"Alliance"},{"name":"Kilxx","location":"Ratchet, The Barrens"}]},
     "Bristle Whisker Catfish":{"kind":"Vendor","note":"Recipe: Bristle Whisker Catfish.","people":[{"name":"Naal Mistrunner","location":"Thunder Bluff","faction":"Horde"},{"name":"Ronald Burch","location":"Undercity","faction":"Horde"},{"name":"Catherine Leland","location":"Stormwind City","faction":"Alliance"},{"name":"Lindea Rabonne","location":"Hillsbrad Foothills","faction":"Alliance"},{"name":"Kilxx","location":"Ratchet, The Barrens"}]},
