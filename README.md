@@ -1,4 +1,4 @@
-# ProfessionGuide 0.11.0
+# ProfessionGuide 0.11.1
 
 The December profession review updates Superior Mana Potion to one Sungrass
 and one Blindweed per craft. Recipe options now include Runecloth Bag at

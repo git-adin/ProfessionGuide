@@ -1,5 +1,19 @@
 # Source provenance
 
+## December 14 source review
+
+Restored the Lockpicking alternatives and updated Wulan's vendor map pin
+using ForeverDB 0.90.1 snapshot 2026-12-12.b95c2f4c. The Herbalism guide
+recommends that low-level Alliance characters gather south of Hammerfall.
+Smelting Pants from Gilnid speed up early smelting and do not add Mining
+skill. The Greater Stoneshield Potion alternate needs a separate check of
+the Forever recipe and oil conversion before shipping.
+
+- https://www.wow-professions.com/forever/lockpicking-leveling-guide
+- https://www.wow-professions.com/forever/herbalism-leveling-guide
+- https://www.wowhead.com/forever/item=5199/smelting-pants
+
+
 Disenchant macro update, 2026-12-06: character slots are resolved by name for
 each write. Explicit Plan/enable actions overwrite numbered PG Disenchant pages
 without saved-body ownership checks. Pending item-data updates cancel when plans
