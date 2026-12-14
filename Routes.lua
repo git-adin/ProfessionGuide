@@ -52,7 +52,7 @@ route("herbalism", {
     {1,70,"Gather starter herbs. Enable Find Herbs.","Starting zones", "Starting zones"},
     {70,115,"Gather Mageroyal and Briarthorn; Stranglekelp unlocks at 85.","Loch Modan or Darkshore", "Silverpine Forest"},
     {115,170,"Gather Bruiseweed, Wild Steelbloom and Stranglekelp. Kingsblood needs 125; Liferoot needs 150.","Hillsbrad Foothills or Stonetalon Mountains", "Hillsbrad Foothills or Stonetalon Mountains"},
-    {170,205,"Gather Kingsblood, Liferoot, Fadeleaf and Goldthorn.","Arathi Highlands or Stranglethorn Vale", "Arathi Highlands or Stranglethorn Vale"},
+    {170,205,"Gather Kingsblood, Liferoot, Fadeleaf and Goldthorn. Low-level Alliance characters should gather south of Hammerfall to avoid its guards.","Arathi Highlands or Stranglethorn Vale", "Arathi Highlands or Stranglethorn Vale"},
     {205,230,"Gather Purple Lotus and Firebloom. Train Artisan before leaving town.","Tanaris or Searing Gorge", "Tanaris or Searing Gorge"},
     {230,270,"Gather Sungrass and Purple Lotus; Ghost Mushroom needs 245.","The Hinterlands", "The Hinterlands"},
     {270,300,"Gather high-level herbs, including Dreamfoil and Plaguebloom.","Felwood", "Felwood"},
@@ -73,8 +73,8 @@ route("fishing", {
 })
 route("lockpicking", {
     {1,100,"Practice on quickly respawning boxes.","Practice Lockboxes, north of Lake Everstill in Redridge", "Buccaneer's Strongboxes inside the ship near Ratchet"},
-    {100,150,"Open Waterlogged Footlockers on shore. At 110, you can also open the higher-level ones underwater.","Zoram Strand, Ashenvale", "Zoram Strand, Ashenvale"},
-    {150,225,"Open upstairs footlockers at 150, then downstairs ones at 175. Source reports the downstairs locks give reliable points until 215 and can be used to 225.","Angor Fortress, Badlands", "Angor Fortress, Badlands"},
+    {100,150,"Open Waterlogged Footlockers on shore, or underwater from 110. If Zoram Strand is crowded, try Battered Footlockers at Durnholde Keep or the murloc camps north of Menethil Harbor. Some of those locks require 110.","Zoram Strand, Ashenvale", "Zoram Strand, Ashenvale"},
+    {150,225,"Open upstairs footlockers at 150, then downstairs ones at 175. Downstairs locks can take you to 225. Alternatives are the submerged locks off northwest Desolace, or the Mossy Footlockers around Sunken Temple from 175.","Angor Fortress, Badlands", "Angor Fortress, Badlands"},
     {225,300,"Open Dented Footlockers in the Slag Pit. Lower locks need 200; upper locks need 225. Stay with the upper locks after lower ones stop giving points. Source reports upper locks remain yellow to 290, then green through 300. If the Slag Pit is crowded, open Dented Footlockers at Lost Rigger Cove instead.","The Slag Pit or Lost Rigger Cove", "The Slag Pit or Lost Rigger Cove"},
 })
 
