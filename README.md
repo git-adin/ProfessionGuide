@@ -1,4 +1,4 @@
-# ProfessionGuide 0.11.1
+# ProfessionGuide 0.11.2
 
 The December profession review updates Superior Mana Potion to one Sungrass
 and one Blindweed per craft. Recipe options now include Runecloth Bag at
@@ -159,11 +159,13 @@ generic logo for legacy recipe spell IDs.
 | `/pg minimap show` / `/pg minimap hide` | Show / hide minimap button |
 | `/pg minimap reset` | Restore minimap button position and show it |
 
-## December 2026 Horde market route
+## Seven-day market route
 
-In a crafting profession’s recipe view, select **Use December 2026 Horde market route** to plan from your current skill toward your target. **Restore my guide** returns to your saved recipe choices. Each character selects the route independently for each profession.
+Select **Use market route (7-day median)** in the recipe view for any crafting profession, Cooking or First Aid. **Restore my guide** brings back your saved recipe choices. Each character selects professions independently.
 
-The route uses the December 4 WoW Forever Horde auction scan and six days of price history. Check current prices and pattern availability before stocking up. The shopping list covers crafting materials; buy any missing patterns separately. For Tailoring, make Azure Silk Hoods through 135, then Small Silk Packs through 140. For First Aid, the low-cost option takes extra crafts for a small saving.
+AuctionPriceLite 0.3.8 or later supplies the daily median asks for your faction after full scans. ProfessionGuide compares the remaining portion of each eligible skill range using the median of at least three daily observations in the last seven UTC days. Repeated scans replace that day's observation. A switch requires at least 10% lower median cost and enough current stock at a total buyout no higher than the existing choice. Counts include estimated extra attempts for yellow and green recipes. Unknown recipe items with recorded IDs count once per comparison. Check pattern availability separately before shopping.
+
+The December 2026 Horde route supplies the fallback for each range with incomplete pricing or stock, and for installations without AuctionPriceLite's GetTypicalAsk API. The number shown counts accepted substitutions. Comparisons use the bundled guide and independent alternate blocks. Linked multi-block options remain manual. Field activities use their existing gathering routes.
 
 ## Gathering routes
 

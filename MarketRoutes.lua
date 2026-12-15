@@ -96,10 +96,122 @@ for slug,ranges in pairs(bands) do
     end
     local group={id="market-route",label="Leveling route",ranges={},options={
         {id="default",label="My guide and recipe choices",level=1,note="",blocks={}},
-        {id="dec2026",label="December 2026 Horde market route",level=1,
-            note="Based on six days of WoW Forever Horde prices. Check current material and pattern prices. Craft counts are estimates.",
+        {id="dec2026",label="Seven-day market route",level=1,
+            note="Uses seven days of AuctionPriceLite history with the December 2026 route as fallback.",
             blocks={{from=1,to=300,steps=steps}}},
     }}
     ns.MarketRoutes[slug]=group
     table.insert(ns.Alternates[slug],group)
+end
+
+-- Compare only complete, interchangeable ranges. The saved December route
+-- remains immutable so a missing quote can always restore the original band.
+local cache={}
+function ns.ClearMarketRoutes()
+    cache={}
+end
+
+function ns.MarketStatus(slug)
+    return cache[slug] and cache[slug].status or "December fallback"
+end
+
+local function requirements(slug,steps,player,first,last)
+    local skill=player.professions[slug]
+    local context={level=player.level,faction=player.faction,
+        professions={[slug]={rank=first,cap=skill.cap}}}
+    local plan=ns.Plan(slug,context,last,{},steps)
+    if plan.minimum then return end
+    local quantities={}
+    for _,material in ipairs(plan.materials) do
+        quantities[material.id]=(quantities[material.id] or 0)+material.quantity
+    end
+    for _,step in ipairs(plan.steps) do
+        for _,r in ipairs(step.recipes) do
+            local source=ns.RecipeSources[slug][r.spell]
+            if source and source.itemID and not ns.Safe(IsPlayerSpell,r.spell) then
+                quantities[source.itemID]=1
+            end
+        end
+    end
+    return quantities
+end
+
+local function quote(quantities,prices)
+    if not quantities then return end
+    local typical,buyout=0,0
+    for id,count in pairs(quantities) do
+        if prices[id]==nil then
+            prices[id]=ns.Safe(AuctionPriceLite.GetTypicalAsk,id) or false
+        end
+        local median=prices[id]
+        if type(median)~="number" or median<=0 then return end
+        local cost,found=ns.Safe(AuctionPriceLite.GetItemCost,id,count)
+        if type(cost)~="number" or cost<=0 or found~=count then return end
+        typical=typical+median*count
+        buyout=buyout+cost
+    end
+    return typical,buyout
+end
+
+local function compareRanges(slug,player,target,steps)
+    local rank=player.professions[slug].rank
+    local prices={}
+    local compared,changed=0,0
+    local function consider(first,last,alternative)
+        if first>=target or last<=rank then return end
+        local startIndex,endIndex
+        for i,step in ipairs(steps) do
+            if step.from==first then startIndex=i end
+            if step.to==last then endIndex=i end
+        end
+        if not startIndex or not endIndex then return end
+        local lo,hi=math.max(rank,first),math.min(target,last)
+        local current,stock=quote(requirements(slug,steps,player,lo,hi),prices)
+        if not current or current==0 then return end
+        local proposed,buy=quote(requirements(slug,alternative,player,lo,hi),prices)
+        if not proposed then return end
+        compared=compared+1
+        if proposed>current*0.9 or buy>stock then return end
+        for i=endIndex,startIndex,-1 do table.remove(steps,i) end
+        for i=#alternative,1,-1 do table.insert(steps,startIndex,alternative[i]) end
+        changed=changed+1
+    end
+    local original={}
+    for _,step in ipairs(steps) do original[step.from]=step end
+    for _,step in ipairs(ns.Guides[slug].steps) do
+        if original[step.from]~=step then consider(step.from,step.to,{step}) end
+    end
+    for _,group in ipairs(ns.Alternates[slug]) do
+        if group.id~="market-route" then
+            for _,option in ipairs(group.options) do
+                if #option.blocks==1 and (not option.faction or option.faction==player.faction) then
+                    local block=option.blocks[1]
+                    consider(block.from,block.to,block.steps)
+                end
+            end
+        end
+    end
+    if compared==0 then return "December fallback" end
+    return "7-day market • "..changed.." changed"
+end
+
+function ns.ResolveMarketRoute(slug,player,target)
+    local fallback=ns.MarketRoutes[slug].options[2].blocks[1].steps
+    local skill=player and player.professions[slug]
+    local api=AuctionPriceLite
+    local scan,_,stock=ns.Safe(api and api.GetScanTime)
+    if not skill or not scan or not stock or type(api.GetTypicalAsk)~="function"
+        or type(api.GetItemCost)~="function" then
+        cache[slug]=nil
+        return fallback
+    end
+    local day=math.floor((ns.Safe(GetServerTime) or scan)/86400)
+    local entry=cache[slug]
+    if entry and entry.scan==scan and entry.rank==skill.rank and entry.target==target
+        and entry.day==day and entry.faction==player.faction then return entry.steps end
+    local steps={}
+    for i,step in ipairs(fallback) do steps[i]=step end
+    local status=compareRanges(slug,player,target,steps)
+    cache[slug]={scan=scan,rank=skill.rank,target=target,day=day,faction=player.faction,steps=steps,status=status}
+    return steps
 end

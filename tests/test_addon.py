@@ -228,7 +228,14 @@ class AddonTests(unittest.TestCase):
             assert(c.stockVerified and c.low==555 and c.stepLow==2655)
             AuctionPriceLiteDB.snapshots['1:15:Alliance'].stock[2841]={{101,5}}
             c=ns.CraftCost({materials={{name='Bronze Bar',quantity=5}}},3)
-            assert(c.shortages['Bronze Bar'].found==5 and c.shortages['Bronze Bar'].needed==15)''')
+            assert(c.shortages['Bronze Bar'].found==5 and c.shortages['Bronze Bar'].needed==15)
+            local scan=AuctionPriceLiteDB.snapshots['1:15:Alliance']
+            if AuctionPriceLite.GetTypicalAsk then
+                GetServerTime=function() return 5*86400 end
+                scan.dailyMedians={[3]={[2841]=90},[4]={[2841]=100},[5]={[2841]=130}}
+                assert(AuctionPriceLite.GetTypicalAsk(2841)==100)
+                assert(AuctionPriceLite.GetTypicalAsk(3478)==nil)
+            end''')
 
     def test_training_notes_filter_faction_and_hide_rows(self):
         self.check('''skills={{skillID=164,name='Blacksmithing',rank=131,maxRank=150}}; ns.Refresh()
@@ -952,6 +959,32 @@ class AddonTests(unittest.TestCase):
             assert(ns.SetChoice('tailoring','silk-hoods','default')); ns.Render()
             assert(ns.plan.steps[1].recipes[1].name=='Small Silk Pack')
             ns.db=nil; ns.LoadSettings(); assert(ns.ActiveChoices('tailoring')['silk-hoods']==nil)''')
+
+    def test_market_scan_reprices_saved_route_and_restores_fallback(self):
+        self.check('''skills={{skillID=197,name='Tailoring',rank=215,maxRank=300}}
+            ns.Refresh(); ns.Command('select tailoring'); ns.Command('show'); ns.SetTarget(225)
+            local callback,short,missing
+            EventRegistry={RegisterCallback=function(_,event,fn)
+                assert(event=='AuctionPriceLite.PricesChanged'); callback=fn
+            end}
+            ns.InitPricing()
+            AuctionPriceLite={
+                GetScanTime=function() return 123,true,true end,
+                GetTypicalAsk=function(id)
+                    if missing and id==4338 then return nil end
+                    return id==14047 and 100 or 1
+                end,
+                GetItemCost=function(id,n)
+                    if short and id==4338 then return nil,0 end
+                    return n*(id==14047 and 100 or 1),n
+                end}
+            ns.marketButton:GetScript('OnClick')(ns.marketButton)
+            local function chosen() return ns.plan.steps[1].recipes[1].spell end
+            assert(chosen()==12079)
+            short=true; callback(); Tick(); assert(chosen()==18402)
+            short=false; callback(); Tick(); assert(chosen()==12079)
+            missing=true; callback(); Tick(); assert(chosen()==18402)
+            assert(next(ns.db.exports)==nil)''')
 
     def test_market_route_toggle_restores_choices_and_partial_shopping(self):
         self.check('''skills={{skillID=197,name='Tailoring',rank=125,maxRank=150}}

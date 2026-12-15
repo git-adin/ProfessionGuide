@@ -29,12 +29,14 @@ function ns.ChoiceOverrides(slug,group,optionID)
     if optionID~="default" then for _,conflict in ipairs(group.conflicts or {}) do choices[conflict]=nil end end
     return ns.NormalizeChoices(slug,choices)
 end
-function ns.GetGuideSteps(slug,choices)
+function ns.GetGuideSteps(slug,choices,player,target)
     choices=ns.NormalizeChoices(slug,choices or ns.ActiveChoices(slug))
     local market=ns.MarketRoutes[slug]
     if market then
         local option=ns.SelectedOption(slug,market,choices)
-        if option.id~="default" then return option.blocks[1].steps end
+        if option.id~="default" then
+            return ns.ResolveMarketRoute(slug,player or ns.player,target or (ns.db and ns.db.targets[slug]) or 300)
+        end
     end
     local steps={}
     for _,step in ipairs(ns.Guides[slug].steps) do steps[#steps+1]=step end

@@ -60,6 +60,7 @@ function ns.KnownProfessions()
     return list
 end
 function ns.Refresh()
+    ns.ClearMarketRoutes()
     ns.player=ns.ReadCharacter()
     if not ns.player.professions[ns.db.selected] then ns.db.selected=ns.KnownProfessions()[1] end
     ns.Render()

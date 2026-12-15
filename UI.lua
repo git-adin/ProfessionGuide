@@ -212,7 +212,12 @@ function ns.RenderChoices(slug,step,y)
     local market=ns.MarketRoutes[slug]
     if market then
         local active=ns.SelectedOption(slug,market).id~="default"
-        ns.marketButton:SetText(active and "Market route active • Restore my guide" or "Use December 2026 Horde market route")
+        local label="Use market route (7-day median)"
+        if active then
+            ns.GetGuideSteps(slug)
+            label=ns.MarketStatus(slug).." • Restore my guide"
+        end
+        ns.marketButton:SetText(label)
         ns.marketButton:ClearAllPoints(); ns.marketButton:SetPoint("TOPLEFT",0,-y); ns.marketButton:Show()
         y=y+36
         if active then return y end
