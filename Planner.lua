@@ -9,7 +9,7 @@ function ns.BagCount(name)
     local count=id and ns.Safe(C_Item and C_Item.GetItemCount or GetItemCount,id,false,false,false,false)
     return type(count)=="number" and math.max(0,count) or 0
 end
-function ns.Plan(slug, player, target, choices)
+function ns.Plan(slug, player, target, choices, route)
     choices=ns.NormalizeChoices(slug,choices or ns.ActiveChoices(slug))
     local guide=ns.Guides[slug]
     local skill=player.professions[slug]
@@ -40,7 +40,7 @@ function ns.Plan(slug, player, target, choices)
     for _,step in ipairs(guide.steps) do learn(step) end
     for _,group in ipairs(ns.Alternates[slug] or {}) do
         local option=ns.SelectedOption(slug,group,choices)
-        if option.id~="default" and option.note~="" then
+        if not choices["market-route"] and option.id~="default" and option.note~="" then
             for _,range in ipairs(group.ranges) do
                 if range[2]>skill.rank and range[1]<limit then
                     plan.optionNotes[#plan.optionNotes+1]=option.label.." — "..option.note
@@ -51,7 +51,7 @@ function ns.Plan(slug, player, target, choices)
         for _,opt in ipairs(group.options) do for _,block in ipairs(opt.blocks) do for _,s in ipairs(block.steps) do learn(s) end end end
     end
     local imperialUsed={}
-    for _,s in ipairs(ns.GetGuideSteps(slug,choices)) do
+    for _,s in ipairs(route or ns.GetGuideSteps(slug,choices,player,target)) do
         learn(s)
         if s.to>skill.rank and s.from<limit then
             local lo,hi=math.max(skill.rank,s.from),math.min(limit,s.to)

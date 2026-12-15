@@ -131,11 +131,16 @@ end
 function ns.InitPricing()
     if ns.pricingRegistered or not EventRegistry or type(EventRegistry.RegisterCallback)~="function" then return end
     EventRegistry:RegisterCallback("AuctionPriceLite.PricesChanged",function()
+        ns.ClearMarketRoutes()
         if ns.pricingPending then return end
         ns.pricingPending=true
         local function update()
             ns.pricingPending=nil
-            if ns.db and ns.player and ns.frame and ns.frame:IsShown() then ns.Render() end
+            if not ns.db or not ns.player then return end
+            for slug in pairs(ns.player.professions) do
+                if ns.ActiveChoices(slug)["market-route"] then ns.GetGuideSteps(slug) end
+            end
+            if ns.frame and ns.frame:IsShown() then ns.Render() end
         end
         if C_Timer and C_Timer.After then C_Timer.After(0.1,update) else update() end
     end,ns)
